@@ -28,7 +28,7 @@ Built 2026-10-27 from Hud's Guide To Roblox Success, an Obsidian vault in `Downl
 - [ ] **Your call: make Secret hatches spectacular.** The guide says very rare rolls need an over-the-top reveal. Done when a Secret hatch looks clearly bigger than a Legendary.
 
 ## 4. Performance
-- [ ] **Set MaxDistance ~100** on every BillboardGui and SurfaceGui (stand signs, shop names, leaderboards, upgrade signs, pills in the world). Infinite distance means they all render at once.
+- [x] **Checked 2026-12-01:** of 247 live BillboardGuis and SurfaceGuis in a playtest, only the Boss Arena gate sign was unlimited; set to 250 in Studio. Code caps rock labels 120, pedestal labels 80, hatch labels 150; `ChopPrompt` is limited by its ProximityPrompt; the sky `OwnerTag` stays at 600 on purpose (one per base). Was: **Set MaxDistance ~100** on every BillboardGui and SurfaceGui (stand signs, shop names, leaderboards, upgrade signs, pills in the world). Infinite distance means they all render at once.
 - [ ] **Cap on-screen VFX.** More than ~40 at once kills FPS. Test a Hot Streak + storm + Diamond Rock pile-up on a phone.
 - [ ] **Measure on a phone.** Targets: 30–40+ FPS, client memory under ~1,000 MB, network received under ~100 KB/s. Use the MicroProfiler to find the cause of any spikes.
 - [ ] **Watch memory over a 30-min session.** If it climbs steadily there's a leak (check the EditableMesh slicing and the effects).
