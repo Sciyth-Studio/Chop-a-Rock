@@ -20088,6 +20088,2392 @@
           "vertexColors": true
         }
       }
+    },
+    "Pet/Anaconda": {
+      "parts": {
+        "Anaconda_Belly": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0.0223,
+            0.7903,
+            1.3559
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            235,
+            195,
+            50
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            4.3937,
+            1.5807,
+            4.27
+          ],
+          "size": [
+            4.3937,
+            1.5807,
+            4.27
+          ]
+        },
+        "Anaconda_Pupils": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.6167,
+            -1.472
+          ],
+          "variant": "",
+          "color": [
+            20,
+            20,
+            20
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            1.22,
+            0.4,
+            0.04
+          ],
+          "size": [
+            1.22,
+            0.4,
+            0.04
+          ]
+        },
+        "Anaconda_Eyes": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.6167,
+            -1.44
+          ],
+          "variant": "",
+          "color": [
+            245,
+            245,
+            245
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            1.4,
+            0.58,
+            0.136
+          ],
+          "size": [
+            1.4,
+            0.58,
+            0.136
+          ]
+        },
+        "Anaconda_Spots": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.4207,
+            1.3637
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            88,
+            72,
+            38
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            4.546,
+            1.4357,
+            4.3933
+          ],
+          "size": [
+            4.546,
+            1.4357,
+            4.3933
+          ]
+        },
+        "Anaconda": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.5117,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            140,
+            200,
+            40
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            1.84,
+            1.41,
+            2.784
+          ],
+          "size": [
+            1.84,
+            1.41,
+            2.784
+          ]
+        },
+        "Anaconda_Tongue": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.8967,
+            -1.602
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            240,
+            60,
+            40
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            0.48,
+            0.3,
+            0.78
+          ],
+          "size": [
+            0.48,
+            0.3,
+            0.78
+          ]
+        },
+        "Anaconda_Glow": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.6762,
+            1.4256
+          ],
+          "variant": "",
+          "color": [
+            220,
+            255,
+            60
+          ],
+          "material": "Neon",
+          "meshSize": [
+            3.3004,
+            1.4162,
+            3.1981
+          ],
+          "size": [
+            3.3004,
+            1.4162,
+            3.1981
+          ]
+        },
+        "Anaconda_Coil": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0.0223,
+            1.2531,
+            1.3559
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            140,
+            200,
+            40
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            4.3937,
+            1.8769,
+            4.27
+          ],
+          "size": [
+            4.3937,
+            1.8769,
+            4.27
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Pets.Model_Pet_Anaconda"
+    },
+    "Pet/BigCroc": {
+      "parts": {
+        "BigCroc": {
+          "meshSize": [
+            3.8873,
+            3.354,
+            6.798
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.677,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "vertexColors": true,
+          "size": [
+            3.8873,
+            3.354,
+            6.798
+          ]
+        },
+        "BigCroc_Eyes": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0.0397,
+            2.12,
+            -3.1881
+          ],
+          "variant": "",
+          "color": [
+            245,
+            245,
+            245
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            2.7472,
+            1.0672,
+            0.2502
+          ],
+          "size": [
+            2.7472,
+            1.0672,
+            0.2502
+          ]
+        },
+        "BigCroc_Pupils": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0.0397,
+            2.12,
+            -3.247
+          ],
+          "variant": "",
+          "color": [
+            20,
+            20,
+            20
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            2.416,
+            0.736,
+            0.0736
+          ],
+          "size": [
+            2.416,
+            0.736,
+            0.0736
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Pets.Model_Pet_BigCroc"
+    },
+    "Pet/WoollyMammoth": {
+      "parts": {
+        "WoollyMammoth_Feet": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.2,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            195,
+            98,
+            46
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            1.806,
+            0.4,
+            1.428
+          ],
+          "size": [
+            1.806,
+            0.4,
+            1.428
+          ]
+        },
+        "WoollyMammoth_Ears": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.32,
+            0.08
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            180,
+            88,
+            44
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            2.64,
+            0.92,
+            0.88
+          ],
+          "size": [
+            2.64,
+            0.92,
+            0.88
+          ]
+        },
+        "WoollyMammoth_Ice": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.7498,
+            -0.6485
+          ],
+          "variant": "",
+          "color": [
+            120,
+            220,
+            255
+          ],
+          "material": "Neon",
+          "meshSize": [
+            3.2406,
+            1.7004,
+            1.9565
+          ],
+          "size": [
+            3.2406,
+            1.7004,
+            1.9565
+          ]
+        },
+        "WoollyMammoth_Pupils": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.16,
+            -1.04
+          ],
+          "variant": "",
+          "color": [
+            20,
+            20,
+            20
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            1.22,
+            0.4,
+            0.04
+          ],
+          "size": [
+            1.22,
+            0.4,
+            0.04
+          ]
+        },
+        "WoollyMammoth_Nails": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.1,
+            -0.714
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            245,
+            225,
+            190
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            1.701,
+            0.2,
+            0.126
+          ],
+          "size": [
+            1.701,
+            0.2,
+            0.126
+          ]
+        },
+        "WoollyMammoth_Tail": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.12,
+            1.06
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            195,
+            98,
+            46
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            0.24,
+            0.72,
+            0.4
+          ],
+          "size": [
+            0.24,
+            0.72,
+            0.4
+          ]
+        },
+        "WoollyMammoth_Tusks": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.6405,
+            -1.1113
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            245,
+            225,
+            180
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            3.1276,
+            0.9383,
+            1.2508
+          ],
+          "size": [
+            3.1276,
+            0.9383,
+            1.2508
+          ]
+        },
+        "WoollyMammoth_Eyes": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.16,
+            -1.008
+          ],
+          "variant": "",
+          "color": [
+            245,
+            245,
+            245
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            1.4,
+            0.58,
+            0.136
+          ],
+          "size": [
+            1.4,
+            0.58,
+            0.136
+          ]
+        },
+        "WoollyMammoth": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.16,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            205,
+            105,
+            50
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            2,
+            1.88,
+            1.92
+          ],
+          "size": [
+            2,
+            1.88,
+            1.92
+          ]
+        },
+        "WoollyMammoth_Fur": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.76,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            125,
+            60,
+            38
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            2.14,
+            1.08,
+            2.06
+          ],
+          "size": [
+            2.14,
+            1.08,
+            2.06
+          ]
+        },
+        "WoollyMammoth_Tuft": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0.0281,
+            0.84,
+            1.28
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            120,
+            58,
+            36
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            0.5678,
+            0.704,
+            0.3462
+          ],
+          "size": [
+            0.5678,
+            0.704,
+            0.3462
+          ]
+        },
+        "WoollyMammoth_Trunk": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.6383,
+            -1.238
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            195,
+            98,
+            46
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            0.84,
+            1.0664,
+            1.0547
+          ],
+          "size": [
+            0.84,
+            1.0664,
+            1.0547
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Pets.Model_Pet_WoollyMammoth"
+    },
+    "Pet/FrostYeti": {
+      "parts": {
+        "FrostYeti_Eyes": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0.0097,
+            2.3404,
+            -1.6513
+          ],
+          "variant": "",
+          "color": [
+            245,
+            245,
+            245
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            1.9872,
+            0.8352,
+            0.1958
+          ],
+          "size": [
+            1.9872,
+            0.8352,
+            0.1958
+          ]
+        },
+        "FrostYeti": {
+          "meshSize": [
+            5.5005,
+            4.6204,
+            3.6507
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            2.3102,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "vertexColors": true,
+          "size": [
+            5.5005,
+            4.6204,
+            3.6507
+          ]
+        },
+        "FrostYeti_Pupils": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0.0097,
+            2.3404,
+            -1.6973
+          ],
+          "variant": "",
+          "color": [
+            20,
+            20,
+            20
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            1.728,
+            0.576,
+            0.0576
+          ],
+          "size": [
+            1.728,
+            0.576,
+            0.0576
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Pets.Model_Pet_FrostYeti"
+    },
+    "Pet/BoulderCrab": {
+      "parts": {
+        "BoulderCrab_Shell": {
+          "meshSize": [
+            4.2902,
+            3.0605,
+            3.9012
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            -0.0027,
+            2.2103,
+            0.8702
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "vertexColors": true,
+          "size": [
+            4.2902,
+            3.0605,
+            3.9012
+          ]
+        },
+        "BoulderCrab_Pupils": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            -0.0272,
+            1.72,
+            -1.4217
+          ],
+          "variant": "",
+          "color": [
+            20,
+            20,
+            20
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            1.856,
+            0.608,
+            0.0608
+          ],
+          "size": [
+            1.856,
+            0.608,
+            0.0608
+          ]
+        },
+        "BoulderCrab_Eyes": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            -0.0272,
+            1.72,
+            -1.3731
+          ],
+          "variant": "",
+          "color": [
+            245,
+            245,
+            245
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            2.1296,
+            0.8816,
+            0.2067
+          ],
+          "size": [
+            2.1296,
+            0.8816,
+            0.2067
+          ]
+        },
+        "BoulderCrab": {
+          "meshSize": [
+            4.6055,
+            1.7259,
+            4.8946
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.863,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "vertexColors": true,
+          "size": [
+            4.6055,
+            1.7259,
+            4.8946
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Pets.Model_Pet_BoulderCrab"
+    },
+    "Pet/Pufferfish": {
+      "parts": {
+        "Pufferfish_Spikes": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.4621,
+            0.3034
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            250,
+            232,
+            180
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            2.6,
+            1.6359,
+            1.9132
+          ],
+          "size": [
+            2.6,
+            1.6359,
+            1.9132
+          ]
+        },
+        "Pufferfish_Pupils": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.02,
+            -1.04
+          ],
+          "variant": "",
+          "color": [
+            20,
+            20,
+            20
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            1.22,
+            0.4,
+            0.04
+          ],
+          "size": [
+            1.22,
+            0.4,
+            0.04
+          ]
+        },
+        "Pufferfish_Mouth": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.54,
+            -1
+          ],
+          "variant": "",
+          "color": [
+            255,
+            228,
+            110
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            0.3141,
+            0.3141,
+            0.14
+          ],
+          "size": [
+            0.3141,
+            0.3141,
+            0.14
+          ]
+        },
+        "Pufferfish_Eyes": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.02,
+            -1.008
+          ],
+          "variant": "",
+          "color": [
+            245,
+            245,
+            245
+          ],
+          "material": "SmoothPlastic",
+          "meshSize": [
+            1.4,
+            0.58,
+            0.136
+          ],
+          "size": [
+            1.4,
+            0.58,
+            0.136
+          ]
+        },
+        "Pufferfish_Belly": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.3,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            250,
+            232,
+            170
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            2.024,
+            0.6,
+            1.943
+          ],
+          "size": [
+            2.024,
+            0.6,
+            1.943
+          ]
+        },
+        "Pufferfish": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0.94,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            255,
+            200,
+            30
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            2,
+            1.88,
+            1.92
+          ],
+          "size": [
+            2,
+            1.88,
+            1.92
+          ]
+        },
+        "Pufferfish_Fins": {
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.08,
+            0.69
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            255,
+            140,
+            30
+          ],
+          "material": "Plastic",
+          "meshSize": [
+            2.64,
+            1.12,
+            1.58
+          ],
+          "size": [
+            2.64,
+            1.12,
+            1.58
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Pets.Model_Pet_Pufferfish"
+    },
+    "Geode/BossFrostYeti": {
+      "boundsSize": [
+        5.6255,
+        5.516,
+        5.5924
+      ],
+      "parts": {
+        "Body": {
+          "meshSize": [
+            5.6259,
+            5.516,
+            5.5924
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            2.758,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "vertexColors": true,
+          "size": [
+            5.6259,
+            5.516,
+            5.5924
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Eggs.Model_Egg_BossFrostYeti"
+    },
+    "Geode/BossBoulderCrab": {
+      "boundsSize": [
+        5.5184,
+        5.516,
+        5.1117
+      ],
+      "parts": {
+        "Body": {
+          "meshSize": [
+            5.5185,
+            5.516,
+            5.1119
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            2.758,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "vertexColors": true,
+          "size": [
+            5.5185,
+            5.516,
+            5.1119
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Eggs.Model_Egg_BossBoulderCrab"
+    },
+    "Geode/BossBigCroc": {
+      "boundsSize": [
+        4.6364,
+        5.6763,
+        4.9109
+      ],
+      "parts": {
+        "Body": {
+          "meshSize": [
+            4.6364,
+            5.6766,
+            4.911
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            2.8383,
+            0
+          ],
+          "variant": "Animal Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "vertexColors": true,
+          "size": [
+            4.6364,
+            5.6766,
+            4.911
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Eggs.Model_Egg_BossBigCroc"
+    },
+    "Rock/RuinsSecond": {
+      "parts": {
+        "Pillar": {
+          "meshSize": [
+            9.0136,
+            16.8398,
+            7.6568
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            2.3687,
+            15.5458,
+            0.7649
+          ],
+          "size": [
+            9.0136,
+            16.8398,
+            7.6568
+          ],
+          "vertexColors": true
+        },
+        "Rock": {
+          "meshSize": [
+            17.2421,
+            10.3861,
+            14.6146
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            95,
+            100,
+            90
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            5.193,
+            0
+          ],
+          "size": [
+            17.2421,
+            10.3861,
+            14.6146
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Ruins.Model_RockPreview_RuinsSecond"
+    },
+    "Rock/SavannaFirst": {
+      "parts": {
+        "GrassA": {
+          "meshSize": [
+            6.1788,
+            6.3673,
+            5.614
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            3.8922,
+            3.1836,
+            -2.6794
+          ],
+          "size": [
+            6.1788,
+            6.3673,
+            5.614
+          ],
+          "vertexColors": true
+        },
+        "Rock": {
+          "meshSize": [
+            10.8419,
+            6.4849,
+            9.3045
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            190,
+            150,
+            100
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            3.2424,
+            0
+          ],
+          "size": [
+            10.8419,
+            6.4849,
+            9.3045
+          ]
+        },
+        "GrassTop": {
+          "meshSize": [
+            4.7361,
+            5.1864,
+            4.3293
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            -0.3097,
+            8.3419,
+            0.4507
+          ],
+          "size": [
+            4.7361,
+            5.1864,
+            4.3293
+          ],
+          "vertexColors": true
+        },
+        "GrassB": {
+          "meshSize": [
+            5.5455,
+            5.9693,
+            6.1419
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            -4.9746,
+            2.9847,
+            2.2
+          ],
+          "size": [
+            5.5455,
+            5.9693,
+            6.1419
+          ],
+          "vertexColors": true
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Savanna.Model_RockPreview_SavannaFirst"
+    },
+    "Rock/SavannaSecond": {
+      "parts": {
+        "Acacia": {
+          "meshSize": [
+            15.1212,
+            11.5515,
+            17.0494
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            -1.2,
+            15.0209,
+            0.6
+          ],
+          "size": [
+            15.1212,
+            11.5515,
+            17.0494
+          ],
+          "vertexColors": true
+        },
+        "Rock": {
+          "meshSize": [
+            16.6122,
+            10.5917,
+            15.7916
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            165,
+            100,
+            65
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            5.2959,
+            0
+          ],
+          "size": [
+            16.6122,
+            10.5917,
+            15.7916
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Savanna.Model_RockPreview_SavannaSecond"
+    },
+    "Rock/SwampSecond": {
+      "parts": {
+        "Cattails": {
+          "meshSize": [
+            4.8396,
+            10.2673,
+            5.614
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            -2.3655,
+            16.8783,
+            1.2017
+          ],
+          "size": [
+            4.8396,
+            10.2673,
+            5.614
+          ],
+          "vertexColors": true
+        },
+        "Rock": {
+          "meshSize": [
+            15.3354,
+            12.6958,
+            15.6682
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            85,
+            95,
+            80
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            6.3479,
+            0.0031
+          ],
+          "size": [
+            15.3354,
+            12.6958,
+            15.6682
+          ]
+        },
+        "LilyPads": {
+          "meshSize": [
+            9.1125,
+            1.3522,
+            7.7488
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            -6.6199,
+            0.6761,
+            -8.0707
+          ],
+          "size": [
+            9.1125,
+            1.3522,
+            7.7488
+          ],
+          "vertexColors": true
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Swamp.Model_RockPreview_SwampSecond"
+    },
+    "Rock/VolcanoThird": {
+      "parts": {
+        "Pool": {
+          "meshSize": [
+            6.2005,
+            0.8,
+            6.2961
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "",
+          "color": [
+            255,
+            90,
+            0
+          ],
+          "material": "Neon",
+          "position": [
+            -0.0964,
+            11.1,
+            0
+          ],
+          "size": [
+            6.2005,
+            0.8,
+            6.2961
+          ]
+        },
+        "Rock": {
+          "meshSize": [
+            22.11,
+            13.2,
+            20.2084
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            110,
+            70,
+            55
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            6.6,
+            0
+          ],
+          "size": [
+            22.11,
+            13.2,
+            20.2084
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Volcano.Model_RockPreview_VolcanoThird"
+    },
+    "Rock/RuinsFirst": {
+      "parts": {
+        "Runes": {
+          "meshSize": [
+            8.567,
+            5.66,
+            7.8616
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "",
+          "color": [
+            170,
+            80,
+            255
+          ],
+          "material": "Neon",
+          "position": [
+            -0.0901,
+            4.67,
+            -0.0655
+          ],
+          "size": [
+            8.567,
+            5.66,
+            7.8616
+          ]
+        },
+        "Rock": {
+          "meshSize": [
+            9.2877,
+            9.022,
+            8.5186
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            130,
+            135,
+            120
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            4.511,
+            0
+          ],
+          "size": [
+            9.2877,
+            9.022,
+            8.5186
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Ruins.Model_RockPreview_RuinsFirst"
+    },
+    "Rock/BambooThird": {
+      "parts": {
+        "Roofs": {
+          "meshSize": [
+            12.528,
+            6.72,
+            12.528
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            200,
+            50,
+            40
+          ],
+          "material": "Plastic",
+          "position": [
+            -0.8,
+            21.6368,
+            0.6
+          ],
+          "size": [
+            12.528,
+            6.72,
+            12.528
+          ]
+        },
+        "Rock": {
+          "meshSize": [
+            23.136,
+            13.545,
+            23.0722
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            150,
+            145,
+            130
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            6.7725,
+            0
+          ],
+          "size": [
+            23.136,
+            13.545,
+            23.0722
+          ]
+        },
+        "Window": {
+          "meshSize": [
+            5.696,
+            10.88,
+            5.696
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            110,
+            70,
+            40
+          ],
+          "material": "Plastic",
+          "position": [
+            -0.8,
+            20.6768,
+            0.6
+          ],
+          "size": [
+            5.696,
+            10.88,
+            5.696
+          ]
+        },
+        "Stone": {
+          "meshSize": [
+            7.36,
+            10.56,
+            7.36
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            205,
+            200,
+            185
+          ],
+          "material": "Plastic",
+          "position": [
+            -0.8,
+            17.1568,
+            0.6
+          ],
+          "size": [
+            7.36,
+            10.56,
+            7.36
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Bamboo.Model_RockPreview_BambooThird"
+    },
+    "Rock/RuinsThird": {
+      "parts": {
+        "Fist": {
+          "meshSize": [
+            12.3531,
+            18.9941,
+            9.4125
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            145,
+            145,
+            140
+          ],
+          "material": "Plastic",
+          "position": [
+            -1.7369,
+            19.1663,
+            0.3464
+          ],
+          "size": [
+            12.3531,
+            18.9941,
+            9.4125
+          ]
+        },
+        "Rock": {
+          "meshSize": [
+            23.6396,
+            13.6204,
+            20.4112
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            175,
+            165,
+            140
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            6.8102,
+            0
+          ],
+          "size": [
+            23.6396,
+            13.6204,
+            20.4112
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Ruins.Model_RockPreview_RuinsThird"
+    },
+    "Rock/VolcanoFirst": {
+      "parts": {
+        "Cracks": {
+          "meshSize": [
+            6.4966,
+            3.0493,
+            6.3269
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            35,
+            30,
+            30
+          ],
+          "material": "Plastic",
+          "position": [
+            0.4481,
+            5.5898,
+            -0.1041
+          ],
+          "size": [
+            6.4966,
+            3.0493,
+            6.3269
+          ]
+        },
+        "Rock": {
+          "meshSize": [
+            9.4819,
+            7.5132,
+            9.2985
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            85,
+            80,
+            80
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            3.7566,
+            0
+          ],
+          "size": [
+            9.4819,
+            7.5132,
+            9.2985
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Volcano.Model_RockPreview_VolcanoFirst"
+    },
+    "Rock/SavannaThird": {
+      "parts": {
+        "Mound": {
+          "meshSize": [
+            12.4919,
+            12.09,
+            12.4919
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            -2.0492,
+            17.0641,
+            1.3761
+          ],
+          "size": [
+            12.4919,
+            12.09,
+            12.4919
+          ],
+          "vertexColors": true
+        },
+        "Rock": {
+          "meshSize": [
+            23.7898,
+            12.9444,
+            20.7868
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            140,
+            110,
+            85
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            6.4722,
+            0
+          ],
+          "size": [
+            23.7898,
+            12.9444,
+            20.7868
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Savanna.Model_RockPreview_SavannaThird"
+    },
+    "Rock/VolcanoSecond": {
+      "parts": {
+        "Cracks": {
+          "meshSize": [
+            14.4431,
+            11.6401,
+            14.1735
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "",
+          "color": [
+            255,
+            120,
+            0
+          ],
+          "material": "Neon",
+          "position": [
+            -0.1115,
+            7.2891,
+            0.1886
+          ],
+          "size": [
+            14.4431,
+            11.6401,
+            14.1735
+          ]
+        },
+        "Rock": {
+          "meshSize": [
+            16.365,
+            13.729,
+            15.6669
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            60,
+            50,
+            50
+          ],
+          "material": "Plastic",
+          "position": [
+            0.0001,
+            6.8645,
+            0
+          ],
+          "size": [
+            16.365,
+            13.729,
+            15.6669
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Volcano.Model_RockPreview_VolcanoSecond"
+    },
+    "Rock/SwampThird": {
+      "parts": {
+        "Roots": {
+          "meshSize": [
+            28.5878,
+            18.0926,
+            25.89
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            95,
+            65,
+            40
+          ],
+          "material": "Plastic",
+          "position": [
+            -0.1812,
+            9.0463,
+            0.6726
+          ],
+          "size": [
+            28.5878,
+            18.0926,
+            25.89
+          ]
+        },
+        "Rock": {
+          "meshSize": [
+            25.0638,
+            17.3972,
+            23.959
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            120,
+            115,
+            95
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            8.6986,
+            0
+          ],
+          "size": [
+            25.0638,
+            17.3972,
+            23.959
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Swamp.Model_RockPreview_SwampThird"
+    },
+    "Rock/BambooFirst": {
+      "parts": {
+        "Shoots": {
+          "meshSize": [
+            8.6951,
+            8.02,
+            9.0043
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            1.2378,
+            9.2911,
+            1.9924
+          ],
+          "size": [
+            8.6951,
+            8.02,
+            9.0043
+          ],
+          "vertexColors": true
+        },
+        "Rock": {
+          "meshSize": [
+            10.0029,
+            6.2623,
+            8.8402
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            120,
+            130,
+            125
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            3.1311,
+            0
+          ],
+          "size": [
+            10.0029,
+            6.2623,
+            8.8402
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Bamboo.Model_RockPreview_BambooFirst"
+    },
+    "Rock/SwampFirst": {
+      "parts": {
+        "Cattails": {
+          "meshSize": [
+            3.9283,
+            8.5461,
+            4.7128
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            -3.7587,
+            4.273,
+            -2.3891
+          ],
+          "size": [
+            3.9283,
+            8.5461,
+            4.7128
+          ],
+          "vertexColors": true
+        },
+        "Rock": {
+          "meshSize": [
+            9.4962,
+            6.6341,
+            8.896
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            115,
+            95,
+            70
+          ],
+          "material": "Plastic",
+          "position": [
+            0,
+            3.3171,
+            0
+          ],
+          "size": [
+            9.4962,
+            6.6341,
+            8.896
+          ]
+        },
+        "Mud": {
+          "meshSize": [
+            8.8334,
+            5.1219,
+            9.6234
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            85,
+            60,
+            35
+          ],
+          "material": "Plastic",
+          "position": [
+            -0.7511,
+            4.5486,
+            -0.0474
+          ],
+          "size": [
+            8.8334,
+            5.1219,
+            9.6234
+          ]
+        },
+        "Drips": {
+          "meshSize": [
+            10.1823,
+            3.3871,
+            9.3617
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            85,
+            60,
+            35
+          ],
+          "material": "Plastic",
+          "position": [
+            0.0139,
+            1.6935,
+            0.0105
+          ],
+          "size": [
+            10.1823,
+            3.3871,
+            9.3617
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Swamp.Model_RockPreview_SwampFirst"
+    },
+    "Rock/BambooSecond": {
+      "parts": {
+        "Bamboo": {
+          "meshSize": [
+            5.83,
+            12.5822,
+            5.5312
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Stud",
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "material": "Plastic",
+          "position": [
+            -0.8006,
+            15.8033,
+            1.132
+          ],
+          "size": [
+            5.83,
+            12.5822,
+            5.5312
+          ],
+          "vertexColors": true
+        },
+        "Rock": {
+          "meshSize": [
+            16.3164,
+            10.6085,
+            15.5333
+          ],
+          "orientation": [
+            0,
+            0,
+            0
+          ],
+          "variant": "2022 Inlet",
+          "color": [
+            90,
+            100,
+            95
+          ],
+          "material": "Plastic",
+          "position": [
+            0.006,
+            5.3042,
+            0
+          ],
+          "size": [
+            16.3164,
+            10.6085,
+            15.5333
+          ]
+        }
+      },
+      "model": "ReplicatedStorage.Assets.Models.Rocks.Bamboo.Model_RockPreview_BambooSecond"
     }
   },
   "preview": {

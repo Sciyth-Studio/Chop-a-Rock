@@ -1,5 +1,9 @@
 --!strict
 
+local AnimalDropConfig = require(script.Parent.AnimalDropConfig)
+
+local isAnimal = AnimalDropConfig.DropMode == "Animal"
+
 export type CountsWhile = "Always" | "Training" | "InZone" | "Hatching" | "Chopping"
 
 export type Potion = {
@@ -18,7 +22,7 @@ local potions: { [string]: Potion } = {
 	Luck = {
 		Key = "Luck",
 		DisplayName = "Luck Potion",
-		Effect = "x2 egg luck",
+		Effect = if isAnimal then "x2 animal luck" else "x2 egg luck",
 		Color = Color3.fromRGB(40, 200, 40),
 		Icon = "rbxassetid://136122184424656",
 		CountsWhile = "InZone",
@@ -39,13 +43,13 @@ local potions: { [string]: Potion } = {
 	},
 	Hatch = {
 		Key = "Hatch",
-		DisplayName = "Hatch Potion",
-		Effect = "Eggs hatch x2 faster",
+		DisplayName = if isAnimal then "Double Potion" else "Hatch Potion",
+		Effect = if isAnimal then "2 animals per rock" else "Eggs hatch x2 faster",
 		Color = Color3.fromRGB(255, 200, 0),
-		Icon = "rbxassetid://102090116512531",
-		CountsWhile = "Hatching",
+		Icon = if isAnimal then "rbxassetid://81564621321647" else "rbxassetid://102090116512531",
+		CountsWhile = if isAnimal then "Chopping" else "Hatching",
 		TextStyle = "Gold",
-		PillText = "Hatch Potion",
+		PillText = if isAnimal then "Double Potion" else "Hatch Potion",
 		Order = 3,
 	},
 	Speed = {
@@ -80,6 +84,7 @@ local PotionConfig = {
 	StrengthBonus = 1,
 	LuckMultiplier = 2,
 	HatchSpeed = 2,
+	DoubleCount = 2,
 	SpeedBonus = 8,
 	SpeedSource = "Potion",
 	FocusScale = 1.5,

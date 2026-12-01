@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local AssetRegistry = require(ReplicatedStorage.AssetRegistry)
 local GeodeFallConfig = require(ReplicatedStorage.Config.GeodeFallConfig)
 local VFXEmit = require(ReplicatedStorage.VFX.Emit) :: any
+local ScreenShake = require(ReplicatedStorage.Utils.ScreenShake)
 
 local FallEffects = {}
 
@@ -105,6 +106,9 @@ function FallEffects.SoundAt(key: string, position: Vector3)
 end
 
 function FallEffects.ShakeCamera(position: Vector3, studs: number?, seconds: number?)
+	if not ScreenShake.IsOn() then
+		return
+	end
 	local character = Players.LocalPlayer.Character
 	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
 	local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil

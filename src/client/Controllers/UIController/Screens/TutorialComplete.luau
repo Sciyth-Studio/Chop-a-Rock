@@ -10,15 +10,6 @@ local Types = require(script.Parent.Parent.Types)
 
 local TutorialComplete = {}
 
-local function rewardText(): string
-	for _, boost in MonetizationConfig.Boosts do
-		if boost.Key == MonetizationConfig.TasteBoostKey then
-			return `Free {boost.DisplayName}!`
-		end
-	end
-	return ""
-end
-
 function TutorialComplete.new(context: Types.Context, gui: ScreenGui): Types.Screen
 	local trove = Trove.new()
 	ViewportScale.Bind(gui, trove)
@@ -55,7 +46,7 @@ function TutorialComplete.new(context: Types.Context, gui: ScreenGui): Types.Scr
 		Modal = false,
 		StartsOpen = false,
 		Open = function(_self: Types.Screen)
-			local text = rewardText()
+			local text = MonetizationConfig.TasteText
 			for _, label in labels do
 				label.Text = text
 			end

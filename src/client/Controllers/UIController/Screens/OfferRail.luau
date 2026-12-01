@@ -1,10 +1,11 @@
 --!strict
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local IconConfig = require(ReplicatedStorage.Config.IconConfig)
 local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
-local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local ShopRules = require(ReplicatedStorage.ShopRules)
 local RobuxShopConfig = require(ReplicatedStorage.Config.RobuxShopConfig)
 local ViewportScale = require(ReplicatedStorage.Utils.ViewportScale)
 local Packets = require(ReplicatedStorage.Packets)
@@ -104,75 +105,6 @@ function OfferRail.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			end
 		end)
 	end
-
-	local railBoosts: { { Boost: MonetizationConfig.Boost, Parts: { GuiObject } } } = {}
-	local boosts = container:FindFirstChild("Boosts")
-	if boosts then
-		local railHeight = math.huge
-		for _, boost in MonetizationConfig.Boosts do
-			local name = boost.Key .. "Button"
-			local parts: { GuiObject } = {}
-			for _, child in boosts:GetChildren() do
-				if child:IsA("GuiObject") and string.sub(child.Name, 1, #name) == name then
-					table.insert(parts, child)
-				end
-			end
-			if not boost.IsOnRail then
-				for _, part in parts do
-					part.Visible = false
-					railHeight = math.min(railHeight, part.Position.Y.Offset)
-				end
-				continue
-			end
-			table.insert(railBoosts, { Boost = boost, Parts = parts })
-			local button = ShopCards.Find(boosts, name)
-			local product = boost.Products[1]
-			for _, part in parts do
-				if part:IsA("ImageLabel") then
-					part.Image = RobuxShopConfig.BoostIcons[boost.Key] or IconConfig.Clock
-				end
-			end
-			if button then
-				ShopCards.SetButton(
-					button,
-					`x2 {boost.Key}`,
-					RobuxShopConfig.RailBoostColors[boost.Key] or RobuxShopConfig.BuyColors
-				)
-				local fill = button:FindFirstChild("Fill", true)
-				local gradient = if fill then fill:FindFirstChildOfClass("UIGradient") else nil
-				if gradient and boost.Key == RobuxShopConfig.RailRainbowBoost then
-					gradient.Color = RarityConfig.Rainbow
-					gradient.Rotation = 0
-				end
-				trove:Connect(button.Activated, function()
-					purchases:PromptBoost(boost.Key, 1)
-				end)
-			end
-			ShopPrices.Watch("Product", product.ProductId, product.RobuxPrice, function(price: number)
-				ShopCards.SetText(boosts, name .. "Only", `Only {ShopPrices.Format(price)}`)
-			end)
-		end
-		if boosts:IsA("GuiObject") and railHeight < math.huge then
-			boosts.Size = UDim2.new(boosts.Size.X, UDim.new(0, railHeight))
-		end
-	end
-
-	local trainingController = context.Controllers.TrainingController
-	local function refreshRailBoosts()
-		local isTraining = trainingController ~= nil and trainingController:IsTraining()
-		local isAnyShown = false
-		for _, entry in railBoosts do
-			local isShown = not entry.Boost.OnlyWhileTraining or isTraining
-			isAnyShown = isAnyShown or isShown
-			for _, part in entry.Parts do
-				part.Visible = isShown
-			end
-		end
-		if boosts and boosts:IsA("GuiObject") then
-			boosts.Visible = isAnyShown
-		end
-	end
-	refreshRailBoosts()
 
 	for _, pass in MonetizationConfig.Passes do
 		ShopPrices.Watch("Pass", pass.GamepassId, pass.RobuxPrice, function() end)
@@ -282,7 +214,9 @@ function OfferRail.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			return
 		end
 		for _, boost in MonetizationConfig.Boosts do
-			if boost.Key == key then
+			local isSold = boost.Products[1].ProductId ~= nil
+				and ShopRules.Shows(boost, ShopRules.IsRestricted(Players.LocalPlayer))
+			if boost.Key == key and isSold then
 				endedShown[key] = true
 				local texts = RobuxShopConfig.Texts
 				local short, long = boost.Products[1], boost.Products[2]
@@ -405,7 +339,6 @@ function OfferRail.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			return
 		end
 		lastSecond = clock
-		refreshRailBoosts()
 		local now = workspace:GetServerTimeNow()
 		if clock - lastRotate >= ROTATE_SECONDS or (current and current.EndsAt() <= now) then
 			lastRotate = clock

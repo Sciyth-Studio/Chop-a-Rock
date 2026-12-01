@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local CannonConfig = require(ReplicatedStorage.Config.CannonConfig)
+local ScreenShake = require(ReplicatedStorage.Utils.ScreenShake)
 
 local Shake = {}
 
@@ -27,7 +28,7 @@ function Shake.Play(settings: CannonConfig.Shake): () -> ()
 		end
 		offset = CFrame.identity
 	end
-	if not camera then
+	if not camera or not ScreenShake.IsOn() then
 		return stop
 	end
 	RunService:BindToRenderStep(`{name}Undo`, Enum.RenderPriority.Camera.Value - 1, function()

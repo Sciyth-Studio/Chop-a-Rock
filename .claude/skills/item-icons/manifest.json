@@ -198,6 +198,81 @@
     "objects": {},
     "prefix": "IglooBoulder"
   },
+  "Rock/SwampFirst": {
+    "fbx": "assets/Rocks/Swamp/MuddyRock/MuddyRock.fbx",
+    "objects": {},
+    "prefix": "MuddyRock"
+  },
+  "Rock/SwampSecond": {
+    "fbx": "assets/Rocks/Swamp/ReedyBoulder/ReedyBoulder.fbx",
+    "objects": {},
+    "prefix": "ReedyBoulder"
+  },
+  "Rock/SwampThird": {
+    "fbx": "assets/Rocks/Swamp/RootyBoulder/RootyBoulder.fbx",
+    "objects": {},
+    "prefix": "RootyBoulder"
+  },
+  "Rock/SavannaFirst": {
+    "fbx": "assets/Rocks/Savanna/GrassyRock/GrassyRock.fbx",
+    "objects": {},
+    "prefix": "GrassyRock"
+  },
+  "Rock/SavannaSecond": {
+    "fbx": "assets/Rocks/Savanna/AcaciaBoulder/AcaciaBoulder.fbx",
+    "objects": {},
+    "prefix": "AcaciaBoulder"
+  },
+  "Rock/SavannaThird": {
+    "fbx": "assets/Rocks/Savanna/AnthillBoulder/AnthillBoulder.fbx",
+    "objects": {},
+    "prefix": "AnthillBoulder"
+  },
+  "Rock/BambooFirst": {
+    "fbx": "assets/Rocks/Bamboo/ShootyRock/ShootyRock.fbx",
+    "objects": {},
+    "prefix": "ShootyRock"
+  },
+  "Rock/BambooSecond": {
+    "fbx": "assets/Rocks/Bamboo/BambooBoulder/BambooBoulder.fbx",
+    "objects": {},
+    "prefix": "BambooBoulder"
+  },
+  "Rock/BambooThird": {
+    "fbx": "assets/Rocks/Bamboo/PagodaBoulder/PagodaBoulder.fbx",
+    "objects": {},
+    "prefix": "PagodaBoulder"
+  },
+  "Rock/VolcanoFirst": {
+    "fbx": "assets/Rocks/Volcano/SmokyRock/SmokyRock.fbx",
+    "objects": {},
+    "prefix": "SmokyRock"
+  },
+  "Rock/VolcanoSecond": {
+    "fbx": "assets/Rocks/Volcano/EmberBoulder/EmberBoulder.fbx",
+    "objects": {},
+    "prefix": "EmberBoulder"
+  },
+  "Rock/VolcanoThird": {
+    "fbx": "assets/Rocks/Volcano/CraterBoulder/CraterBoulder.fbx",
+    "objects": {},
+    "prefix": "CraterBoulder"
+  },
+  "Rock/RuinsFirst": {
+    "fbx": "assets/Rocks/Ruins/RuneRock/RuneRock.fbx",
+    "objects": {},
+    "prefix": "RuneRock"
+  },
+  "Rock/RuinsSecond": {
+    "fbx": "assets/Rocks/Ruins/PillarBoulder/PillarBoulder.fbx",
+    "objects": {},
+    "prefix": "PillarBoulder"
+  },
+  "Rock/RuinsThird": {
+    "fbx": "assets/Rocks/Ruins/StatueBoulder/StatueBoulder.fbx",
+    "objects": {},
+    "prefix": "StatueBoulder"
+  },
   "Pet/Champ": {
     "fbx": "assets/Pets/Champ/Champ.fbx",
     "objects": {}
@@ -532,6 +607,42 @@
   },
   "Geode/RuinsB": {
     "fbx": "assets/Eggs/RuinsColumn/RuinsColumn.fbx",
+    "objects": {}
+  },
+  "Pet/Pufferfish": {
+    "fbx": "assets/Pets/Pufferfish/Pufferfish.fbx",
+    "objects": {}
+  },
+  "Pet/WoollyMammoth": {
+    "fbx": "assets/Pets/WoollyMammoth/WoollyMammoth.fbx",
+    "objects": {}
+  },
+  "Pet/Anaconda": {
+    "fbx": "assets/Pets/Anaconda/Anaconda.fbx",
+    "objects": {}
+  },
+  "Pet/BigCroc": {
+    "fbx": "assets/Pets/BigCroc/BigCroc.fbx",
+    "objects": {}
+  },
+  "Pet/BoulderCrab": {
+    "fbx": "assets/Pets/BoulderCrab/BoulderCrab.fbx",
+    "objects": {}
+  },
+  "Pet/FrostYeti": {
+    "fbx": "assets/Pets/FrostYeti/FrostYeti.fbx",
+    "objects": {}
+  },
+  "Geode/BossBigCroc": {
+    "fbx": "assets/Eggs/BossBigCroc/BossBigCroc.fbx",
+    "objects": {}
+  },
+  "Geode/BossBoulderCrab": {
+    "fbx": "assets/Eggs/BossBoulderCrab/BossBoulderCrab.fbx",
+    "objects": {}
+  },
+  "Geode/BossFrostYeti": {
+    "fbx": "assets/Eggs/BossFrostYeti/BossFrostYeti.fbx",
     "objects": {}
   }
 }

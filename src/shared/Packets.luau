@@ -101,6 +101,22 @@ local Packets = {
 	EggRetryChoose = Packet("EggRetryChoose", Packet.NumberU32, Packet.String):RateLimit(5, 1),
 	EggRetryClosed = Packet("EggRetryClosed", Packet.NumberU32),
 	EggDropHeld = Packet("EggDropHeld"):RateLimit(3, 1),
+	AnimalDropped = Packet(
+		"AnimalDropped",
+		Packet.NumberU32,
+		Packet.String,
+		Packet.String,
+		Packet.NumberU8,
+		Packet.Vector3F32,
+		Packet.Vector3F32,
+		Packet.NumberF32,
+		Packet.Boolean8,
+		Packet.String,
+		Packet.String,
+		Packet.Boolean8
+	),
+	AnimalTake = Packet("AnimalTake", Packet.NumberU32):RateLimit(5, 1),
+	AnimalRemoved = Packet("AnimalRemoved", Packet.NumberU32, Packet.Boolean8),
 	ChopEnded = Packet("ChopEnded"),
 	RockSpawnSpots = Packet("RockSpawnSpots", { Packet.Vector3F32 }, { Packet.String }),
 	ChopRoundStart = Packet("ChopRoundStart", Packet.NumberF64):RateLimit(5, 1),
@@ -119,6 +135,15 @@ local Packets = {
 		Packet.NumberF32
 	),
 	BossAttackResult = Packet("BossAttackResult", Packet.NumberU8, Packet.Vector3F32),
+	BossChestPending = Packet("BossChestPending", Packet.Vector3F32),
+	BossChestDrop = Packet("BossChestDrop", Packet.Vector3F32, Packet.NumberF32),
+	BossChestOpen = Packet(
+		"BossChestOpen",
+		Packet.NumberF64,
+		Packet.NumberU8,
+		Packet.String,
+		Packet.NumberU8
+	),
 	ChopResult = Packet(
 		"ChopResult",
 		Packet.NumberU8,
@@ -146,6 +171,15 @@ local Packets = {
 	),
 	TrainingMinigameSlice = Packet("TrainingMinigameSlice", Packet.NumberU16):RateLimit(30, 1),
 	TrainingMinigameScore = Packet("TrainingMinigameScore", Packet.NumberU16, Packet.NumberF64),
+	TrainingRockSpawn = Packet(
+		"TrainingRockSpawn",
+		Packet.NumberU16,
+		Packet.NumberU8,
+		Packet.NumberF32,
+		Packet.NumberF32
+	),
+	TrainingRockTap = Packet("TrainingRockTap", Packet.NumberU16):RateLimit(10, 1),
+	TrainingRockGain = Packet("TrainingRockGain", Packet.NumberU16, Packet.NumberF64),
 	BuyAura = Packet("BuyAura", Packet.NumberU8):Response(Packet.Boolean8):RateLimit(5, 1),
 	EquipCannon = Packet("EquipCannon", Packet.String):Response(Packet.Boolean8):RateLimit(5, 1),
 	CannonLaunch = Packet(
@@ -184,6 +218,7 @@ local Packets = {
 	ClaimAllIndex = Packet("ClaimAllIndex"):Response(Packet.NumberU8):RateLimit(2, 1),
 	SetSetting = Packet("SetSetting", Packet.String, Packet.Boolean8):RateLimit(5, 1),
 	SetVolume = Packet("SetVolume", Packet.String, Packet.NumberU8):RateLimit(20, 1),
+	SetAutoSell = Packet("SetAutoSell", Packet.NumberU8):RateLimit(10, 1),
 	Notify = Packet("Notify", Packet.String, Packet.String, Packet.String),
 	ZoneEntered = Packet("ZoneEntered", Packet.String),
 	AdminRun = Packet("AdminRun", Packet.String, Packet.String):RateLimit(5, 1),
@@ -191,6 +226,8 @@ local Packets = {
 	CannonHintSkip = Packet("CannonHintSkip"):RateLimit(2, 1),
 	BoostEnded = Packet("BoostEnded", Packet.String),
 	SetLuckyGeodeZone = Packet("SetLuckyGeodeZone", Packet.String):RateLimit(4, 1),
+	GrowAllEggs = Packet("GrowAllEggs"):RateLimit(2, 1),
+	OpenHatchPad = Packet("OpenHatchPad", Packet.NumberU8):RateLimit(4, 1),
 	SetGiftTarget = Packet("SetGiftTarget", Packet.NumberF64, Packet.String):RateLimit(4, 1),
 	RobuxShopOpened = Packet("RobuxShopOpened"):RateLimit(3, 1),
 	RobuxShopPrompted = Packet("RobuxShopPrompted", Packet.String, Packet.NumberF64):RateLimit(4, 1),

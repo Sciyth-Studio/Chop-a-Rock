@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GiftPickerConfig = require(ReplicatedStorage.Config.GiftPickerConfig)
 local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
+local ShopRules = require(ReplicatedStorage.ShopRules)
 local RobuxShopConfig = require(ReplicatedStorage.Config.RobuxShopConfig)
 local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local ViewportScale = require(ReplicatedStorage.Utils.ViewportScale)
@@ -77,10 +78,9 @@ function GiftPicker.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			if other:GetAttribute(MonetizationConfig.PassAttributePrefix .. gift.Target) == true then
 				return false, GiftPickerConfig.OwnedText
 			end
-		elseif gift.Kind == "Lucky" then
-			if other:GetAttribute(MonetizationConfig.RandomItemsRestrictedAttribute) == true then
-				return false, GiftPickerConfig.CantReceiveText
-			end
+		end
+		if not ShopRules.Shows(ShopRules.GiftFlags(gift), ShopRules.IsRestricted(other)) then
+			return false, GiftPickerConfig.CantReceiveText
 		end
 		return true, nil
 	end
@@ -190,10 +190,10 @@ function GiftPicker.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			empty.Visible = false
 		end
 		clear(items)
-		local isRestricted = player:GetAttribute(MonetizationConfig.RandomItemsRestrictedAttribute) == true
+		local isRestricted = ShopRules.IsRestricted(player)
 		for index, gift in MonetizationConfig.Gifts do
 			local info = ShopCards.GiftInfo(gift)
-			if not info or (gift.Kind == "Lucky" and isRestricted) then
+			if not info or not ShopRules.GiftShows(gift, isRestricted) then
 				continue
 			end
 			local tray = itemTemplate:Clone()

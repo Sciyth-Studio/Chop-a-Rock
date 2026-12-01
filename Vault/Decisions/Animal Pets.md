@@ -30,6 +30,8 @@ The user chose to replace the rock Pets with animals. They picked natural colour
 
 **Golden and blue tints (user, 2026-11-04; mockup only, not built):** the user wants these versions as a tint over the whole model, not a per-part recolour. Tested in Studio, using the same lerp as `PetModifier.Tint`: yellow (255, 200, 0) at 50% and blue (40, 170, 255) at 70%. The user is fine with how they look, including yellow going cream on pale animals, except on the Tiger and Panther, whose painted bodies ignore the tint and need their own textures. Those were made by applying the same lerp to the body PNG (`assets/Pets/<Name>/<Name>_body_<Gold|Blue>.png`), set on a white part, and tested in the mockup. The user kept the dark gold Panther over a black body with gold spots (2026-11-04): Tiger gold 116221567415516, Tiger blue 128766535826170, Panther gold 84825050852508, Panther blue 82787985839042. King Rex doesn't matter because it can't be modified. How players get these versions, the saved field and the balance are undecided. The Studio mockups were removed the same day.
 
+**Lineup change (user, 2026-11-14):** the Crab, Yeti and Alligator looked like the world bosses, so the Pufferfish, Woolly Mammoth and Anaconda replaced them, and each boss got a Boss Pet. See [[Boss Pets And Replacement Pets]].
+
 This replaces [[Pets Stay Rocks]] and [[Coloured Pets After Forest]] for new Pets. The rock Pets remain in the game until the swap ships. Not built.
 
 Related: [[World 1 Plan]], [[Zone Geodes And Enemies]], [[Bloky Reference]]

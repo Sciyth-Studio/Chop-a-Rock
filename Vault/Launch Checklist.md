@@ -23,7 +23,7 @@ Built 2026-10-27 from Hud's Guide To Roblox Success, an Obsidian vault in `Downl
 ## 3. Session length
 - [ ] **Your call: timed playtime rewards** at 5, 10, 15, 30 and 50 min, shown in the UI with a countdown (owner-recommended). Rewards could be cash scaled to the zone or a short luck boost. None exist in code yet.
 - [ ] **Stop the 20-minute idle kick.** Idle income makes AFK players likely. Reset the timer on input and teleport idle players a minute before the kick. Done when a player left idle for 25 min is still in the server.
-- [ ] **Add "next event in" timers** for Weather, Geode Fall and the Diamond Rock where none are shown yet. Players stay for a countdown.
+- [x] **Done: event timers with hover cards** (`EventTimerConfig`, [[Event Clock]], 2026-11-13). Was: **Add "next event in" timers** for Weather, Geode Fall and the Diamond Rock where none are shown yet. Players stay for a countdown.
 - [ ] **Check the sound mix.** One sound that was too loud cut playtime 20% in an A/B test. Listen for harsh or high-pitched SFX (Master chop, cannon blast, hatch) at default volume.
 - [ ] **Your call: make Secret hatches spectacular.** The guide says very rare rolls need an over-the-top reveal. Done when a Secret hatch looks clearly bigger than a Legendary.
 

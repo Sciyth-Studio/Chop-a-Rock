@@ -156,6 +156,56 @@ Style to copy from the attached sheet:
 Output: one icon centred on a transparent background, square 1024 x 1024, filling about 85% of the frame. Only the object, nothing else.
 ```
 
+## Animal mode icons (2026-11-22, Remove Eggs step 6)
+
+Two new Robux products that borrow icons today: Double Animals uses the Pet icon (Bloky) and Lucky Chop uses the same clover as the 2x Luck pass. Same rules as above: one chat per icon, attach `assets/Icons/Cannon/IconStyleSheet.png`, save into this folder under the filename given.
+
+### DoubleAnimals.png: Double Animals
+
+Used on the Double Animals and Server Double Animals cards and their timer pills. Attach the sheet **and** `assets/Icons/Pet_Fox.png` and `assets/Icons/Pet_Bunny.png` (the first animals players find).
+
+```
+Make one new game icon in exactly the same style as the icons in the attached sheet: two animals popping out of one cracked rock.
+
+The icon:
+- A chunky grey stone rock in the lower half, split open down the middle by a jagged crack, the two halves leaning apart.
+- Out of the gap, side by side, pop the heads and front paws of two cute blocky animals: the orange fox from the second attached image on the left and the white bunny from the third attached image on the right, both looking happy. Copy their colours and their chunky blocky shapes, simplified to fit the icon style.
+- The point is "two animals from one rock", so both animals must be clearly visible and about the same size. No third animal.
+- Two or three small white four-point sparkles just above them, inside the frame.
+
+Style to copy from the attached sheet:
+- Chunky, toy-like 3D shapes in a three-quarter view from slightly above, drawn as flat vector art.
+- Every surface is one flat colour. Side faces are a darker shade of the same colour. One or two crisp, hard-edged white highlight slivers sit on the top edges. No gradients, no texture, no noise.
+- No outline, no drop shadow, no glow halo, no text, no background shapes.
+- Bright, saturated colours, the same strength as the sheet.
+- It must still read clearly when shrunk to 64 x 64 pixels: big simple shapes, few small details.
+Output: one icon centred on a transparent background, square 1024 x 1024, filling about 85% of the frame. Only the object, nothing else.
+```
+
+### LuckyChop.png: Lucky Chop
+
+Used on the Lucky Chop shop card and as the pass's Roblox Store icon. It must not look like the plain clover of the 2x Luck pass. Attach the sheet **and** `assets/Icons/Luck/Clover.png` so the clover matches.
+
+```
+Make one new game icon in exactly the same style as the icons in the attached sheet: a lucky karate chop splitting a rock.
+
+The icon:
+- A chunky grey stone block, split cleanly in two by a straight diagonal cut, the two halves sliding slightly apart.
+- Above the cut, a chunky cartoon hand in a karate-chop pose (flat open hand, fingers together, seen edge-on), skin-tone yellow like a toy figure's hand, coming down into the cut.
+- In front of the rock, lower left, a big bright green four-leaf clover matching the second attached image, about a third of the icon's width, slightly overlapping the rock.
+- One gold four-point star flash where the hand meets the cut, to show a perfect hit.
+
+Style to copy from the attached sheet:
+- Chunky, toy-like 3D shapes in a three-quarter view from slightly above, drawn as flat vector art.
+- Every surface is one flat colour. Side faces are a darker shade of the same colour. One or two crisp, hard-edged white highlight slivers sit on the top edges. No gradients, no texture, no noise.
+- No outline, no drop shadow, no glow halo, no text, no background shapes.
+- Bright, saturated colours, the same strength as the sheet.
+- It must still read clearly when shrunk to 64 x 64 pixels: big simple shapes, few small details.
+Output: one icon centred on a transparent background, square 1024 x 1024, filling about 85% of the frame. Only the object, nothing else.
+```
+
+If the hand makes it too busy at 64 px, re-run it with: "Same icon, but leave out the hand: just the split rock, the star flash and the clover."
+
 ## Probably not needed
 
 ### Server badge

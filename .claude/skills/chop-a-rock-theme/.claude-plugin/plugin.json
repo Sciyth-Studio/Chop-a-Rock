@@ -1,0 +1,1 @@
+{ "name": "chop-a-rock-theme", "version": "0.3.0", "description": "Chop a Rock look: stud-panel greys and a top-down tile-mosaic meadow where the Fox guards a mossy boulder that gets chopped on every commit", "types": "./types/index.d.ts" }

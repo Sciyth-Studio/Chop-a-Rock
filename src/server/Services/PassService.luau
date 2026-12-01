@@ -82,8 +82,8 @@ local function remember(player: Player, key: string)
 	end
 end
 
-local function check(player: Player, pass: MonetizationConfig.Pass, retries: number)
-	local gamepassId = pass.GamepassId
+local function check(player: Player, pass: MonetizationConfig.Pass, retries: number, legacyId: number?)
+	local gamepassId = legacyId or pass.GamepassId
 	if not gamepassId then
 		return
 	end
@@ -95,7 +95,7 @@ local function check(player: Player, pass: MonetizationConfig.Pass, retries: num
 	if not ok then
 		if retries > 0 then
 			task.delay(MonetizationConfig.OwnershipRetrySeconds, function()
-				check(player, pass, retries - 1)
+				check(player, pass, retries - 1, legacyId)
 			end)
 		else
 			warn(`[PassService] Ownership check for {pass.Key} failed for {player.Name}: {result}`)
@@ -179,6 +179,10 @@ function PassService.Start(_self: any)
 		refresh(player)
 		for _, pass in MonetizationConfig.Passes do
 			task.spawn(check, player, pass, 1)
+			local legacyIds: { number } = pass.LegacyGamepassIds or {}
+			for _, legacyId in legacyIds do
+				task.spawn(check, player, pass, 1, legacyId)
+			end
 		end
 	end)
 	trove:Connect(

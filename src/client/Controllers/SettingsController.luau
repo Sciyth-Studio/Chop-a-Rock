@@ -50,6 +50,9 @@ function SettingsController.Start(_self: any)
 	trove:Add(function()
 		Lighting.GlobalShadows = globalShadows
 	end)
+	trove:Add(dataController:Observe({ "Settings", "ScreenShake" }, function(value: any)
+		Players.LocalPlayer:SetAttribute(SettingsConfig.ScreenShakeAttribute, value ~= false)
+	end))
 end
 
 function SettingsController.Destroy(_self: any)

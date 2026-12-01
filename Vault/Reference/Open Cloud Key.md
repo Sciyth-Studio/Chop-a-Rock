@@ -42,3 +42,5 @@ Related: [[Asset Ownership]], [[Chop a Rock]]
 **Animations, 2026-10-27:** `assetType` **Animation** uploads work with an `.rbxmx` KeyframeSequence sent as `type=model/x-rbxm`. They can't be archived. See [[Animation Uploads]].
 
 **Retry Fight, 2026-11-06:** created the same way, id 3729033078, 9 R$ (`MonetizationConfig.RetryFight`). Clover luck icon uploaded as group `Image` 90789156311854 from `assets/Icons/Luck/Clover.png` (converted to RGBA with System.Drawing in pwsh, before Python was installed; since 2026-11-11 `py -3` runs Python 3.14 with pillow, numpy, scipy and requests); state was Reviewing right after upload.
+
+**Remove Eggs step 6, 2026-11-22:** seven developer products (3734903397-3734903425) and two game passes created with `isForSale=false` (Lucky Chop 2093340571, VIP (No Luck) 2093796756) worked first try, so the alt key's dev product and game pass write scopes are confirmed. Send fields with `curl --form-string`; plain `python` isn't on PATH in Bash, use `py -3`.

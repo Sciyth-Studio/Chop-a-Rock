@@ -24,6 +24,7 @@ export type Geode = {
 	BaseKey: string?,
 	MinRarity: string?,
 	GuaranteedModifier: boolean?,
+	BossEgg: boolean?,
 }
 
 export type GeodeSettings = {
@@ -170,7 +171,7 @@ local GeodeConfig: GeodeSettings = {
 			SecondDisplayName = "Barnacle Egg",
 			SplitModelKey = "Model_GeodeSplit_Ocean",
 			Pets = {
-				{ PetKey = "Crab", Weight = 49.4 },
+				{ PetKey = "Pufferfish", Weight = 49.4 },
 				{ PetKey = "Clownfish", Weight = 25 },
 				{ PetKey = "Turtle", Weight = 14 },
 				{ PetKey = "Octopus", Weight = 8 },
@@ -195,7 +196,7 @@ local GeodeConfig: GeodeSettings = {
 				{ PetKey = "Reindeer", Weight = 16 },
 				{ PetKey = "Walrus", Weight = 10 },
 				{ PetKey = "ArcticWolf", Weight = 4.2 },
-				{ PetKey = "Yeti", Weight = 0.6 },
+				{ PetKey = "WoollyMammoth", Weight = 0.6 },
 			},
 		},
 		Swamp = {
@@ -214,7 +215,7 @@ local GeodeConfig: GeodeSettings = {
 				{ PetKey = "Duck", Weight = 25 },
 				{ PetKey = "Snail", Weight = 18 },
 				{ PetKey = "Beaver", Weight = 12 },
-				{ PetKey = "Alligator", Weight = 5.16 },
+				{ PetKey = "Anaconda", Weight = 5.16 },
 				{ PetKey = "Hydra", Weight = 0.84 },
 			},
 		},
@@ -382,6 +383,27 @@ for _, key in baseKeys do
 		Pets = rarePets(geode.Pets),
 		IsSecondLook = true,
 		BaseKey = key,
+	}
+end
+
+for index, boss in
+	{
+		{ "BigCroc", "Big Croc", "Swamp" },
+		{ "BoulderCrab", "Boulder Crab", "Ocean" },
+		{ "FrostYeti", "Frost Yeti", "Snow" },
+	}
+do
+	GeodeConfig.Geodes["Boss" .. boss[1]] = {
+		DisplayName = `{boss[2]} Egg`,
+		TabName = boss[3],
+		Order = 100 + index,
+		Price = 0,
+		HatchSeconds = 300,
+		StrengthRequired = 0,
+		ModelKey = `Model_Egg_Boss{boss[1]}`,
+		SplitModelKey = "Model_GeodeSplit_Basic",
+		Pets = { { PetKey = boss[1], Weight = 1 } },
+		BossEgg = true,
 	}
 end
 

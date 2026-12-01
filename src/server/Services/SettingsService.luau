@@ -1,6 +1,7 @@
 --!strict
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local AutoSell = require(ReplicatedStorage.AutoSell)
 local Packets = require(ReplicatedStorage.Packets)
 local SettingsConfig = require(ReplicatedStorage.Config.SettingsConfig)
 local Trove = require(ReplicatedStorage.Packages.Trove)
@@ -19,6 +20,12 @@ function SettingsService.Start(_self: any)
 			return
 		end
 		services.DataService:Set(player, { "Settings", name }, value)
+	end))
+	trove:Add(Packets.SetAutoSell.OnServerEvent:Connect(function(player: Player, level: number)
+		if type(level) ~= "number" then
+			return
+		end
+		services.DataService:Set(player, { "Settings", SettingsConfig.AutoSellKey }, AutoSell.LevelOf(level))
 	end))
 	trove:Add(Packets.SetVolume.OnServerEvent:Connect(function(player: Player, name: string, percent: number)
 		if type(percent) ~= "number" or not table.find(SettingsConfig.Sliders, name) then

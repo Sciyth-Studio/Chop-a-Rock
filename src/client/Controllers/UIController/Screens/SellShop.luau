@@ -10,6 +10,7 @@ local NumberFormat = require(ReplicatedStorage.Utils.NumberFormat)
 local Packets = require(ReplicatedStorage.Packets)
 local PetConfig = require(ReplicatedStorage.Config.PetConfig)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local PetRarity = require(ReplicatedStorage.PetRarity)
 local RarityRibbon = require(ReplicatedStorage.Utils.RarityRibbon)
 local PetModifier = require(ReplicatedStorage.PetModifier)
 local PetSize = require(ReplicatedStorage.PetSize)
@@ -82,8 +83,8 @@ local function buildPreview(frame: ViewportFrame, modelKey: string, modifier: st
 end
 
 local function rarityRank(petKey: string): number
-	local pet = PetConfig.Pets[petKey]
-	return if pet then table.find(RarityConfig.Order, pet.Rarity) or 0 else 0
+	local rarity = PetRarity.Get(petKey)
+	return if rarity then table.find(RarityConfig.Order, rarity) or 0 else 0
 end
 
 function SellShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
@@ -206,7 +207,7 @@ function SellShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 				frame.Visible = true
 				local ribbon: GuiObject? = find(frame, "RarityBar", "GuiObject", true)
 				if ribbon then
-					RarityRibbon.Paint(ribbon, config.Rarity)
+					RarityRibbon.Paint(ribbon, PetRarity.Get(pet.Key) or config.Rarity)
 				end
 				local modifier = PetModifier.Get(pet.Modifier)
 				local modifierLabel: TextLabel? = find(frame, "Modifier", "TextLabel", true)

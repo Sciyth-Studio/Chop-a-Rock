@@ -1,14 +1,26 @@
 --!strict
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
 local AnalyticsConfig = require(ReplicatedStorage.Config.AnalyticsConfig)
 local CashPackConfig = require(ReplicatedStorage.Config.CashPackConfig)
 local CashPack = require(ReplicatedStorage.Utils.CashPack)
+local EggMigrationConfig = require(ReplicatedStorage.Config.EggMigrationConfig)
 local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
 
 export type Grant = (player: Player, services: { [string]: any }) -> boolean
 
 local Products: { [number]: Grant } = {}
+
+local isAnimal = AnimalDropConfig.DropMode == "Animal"
+
+local function eggProductBoost(player: Player, services: { [string]: any }): boolean
+	return services.BoostService:AddPersonal(
+		player,
+		EggMigrationConfig.RetryBoostKey,
+		EggMigrationConfig.RetryBoostSeconds
+	)
+end
 
 for _, pack in CashPackConfig.Packs do
 	local productId = pack.ProductId
@@ -47,6 +59,9 @@ end
 local retryProductId = MonetizationConfig.RetryFight.ProductId
 if retryProductId then
 	Products[retryProductId] = function(player: Player, services: { [string]: any }): boolean
+		if isAnimal then
+			return eggProductBoost(player, services)
+		end
 		return services.ZoneGeodeService:GrantRetry(player)
 	end
 end
@@ -80,6 +95,9 @@ for _, product in MonetizationConfig.LuckyGeodeProducts do
 			if product.IsFirstOnly then
 				services.DataService:Set(player, { "Offers", MonetizationConfig.FirstLuckyOfferKey }, true)
 			end
+			if isAnimal then
+				task.spawn(services.EggMigrationService.Migrate, services.EggMigrationService, player)
+			end
 			return true
 		end
 	end
@@ -87,6 +105,9 @@ end
 
 for zone, productId in MonetizationConfig.SkipHatch.Products do
 	Products[productId] = function(player: Player, services: { [string]: any }): boolean
+		if isAnimal then
+			return eggProductBoost(player, services)
+		end
 		local geodeService = services.GeodeService
 		local chosenPad = services.PurchaseService:GetSkipHatchPad(player)
 		if chosenPad and geodeService:SkipHatch(player, chosenPad, zone) then
@@ -98,6 +119,16 @@ for zone, productId in MonetizationConfig.SkipHatch.Products do
 			end
 		end
 		return false
+	end
+end
+
+local growAllId = MonetizationConfig.GrowAll.ProductId
+if growAllId then
+	Products[growAllId] = function(player: Player, services: { [string]: any }): boolean
+		if isAnimal then
+			return eggProductBoost(player, services)
+		end
+		return services.GeodeService:GrowAll(player)
 	end
 end
 

@@ -24,6 +24,8 @@ local IconConfig = {
 	Pet = "rbxassetid://109328024320429",
 	Tap = "rbxassetid://127731887777645",
 	Click = "rbxassetid://84772485602702",
+	DoubleAnimals = "rbxassetid://133000669268094",
+	LuckyChop = "rbxassetid://86454022198772",
 }
 
 return IconConfig

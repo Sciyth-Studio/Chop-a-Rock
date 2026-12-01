@@ -580,7 +580,6 @@ def build_yeti():
     fringe(ut, scallops((0, -0.2, 5.4), 2.9, 2.15, 2, 0.6, 0.8, a0=math.pi - 0.2, a1=math.pi + 0.75, seed=4))
     for i, (p0, p1, r) in enumerate((((2.6, 1.0, 8.3), (3.05, 1.35, 10.4), 0.7), ((3.5, 0.8, 7.8), (4.6, 1.15, 9.5), 0.6), ((1.9, 1.7, 8.3), (2.0, 2.3, 9.9), 0.52))):
         ut.detail(crystal(p0, p1, r, rot=i), ICE, both=True)
-    ut.detail(plate((2.05, -1.45, 4.7), (0.6, -1, 0), 0.95, 0.02, inner=0.95, sink=0.6), FRAME, both=True)
 
     hd = b.piece("Head", (0, -1.3, 7.0), "UpperTorso", sym=True)
     hd.ball((0, -1.9, 8.2), (2.5, 2.0, 2.0), FUR, e=2.6)
@@ -619,13 +618,15 @@ def build_yeti():
     ll.ball((1.7, -0.05, 1.95), (1.3, 1.35, 1.0), FUR, e=2.8)
     fringe(ll, scallops((1.7, -0.05, 1.5), 1.2, 1.25, 6, 0.6, 0.6, a0=0.3, a1=math.tau - 0.3 - math.pi * 0.0, seed=10))
     ll.detail(plate((1.7, -1.4, 2.15), (0, -1, 0.1), 0.82, 0.02, inner=0.95, sink=0.5), FRAME)
+    # Back spot (user 2026-11-14): moved from the belly to the back of each leg, level with, opposite and the same size as the knee spot.
+    BACK, BACK_N = (1.7, 1.3, 2.15), (0, 1, 0.1)
+    ll.detail(plate(BACK, BACK_N, 0.82, 0.02, inner=0.95, sink=0.5), FRAME)
     ft = b.piece("LeftFoot", (1.7, 0.0, 1.2), "LeftLowerLeg")
     ft.ball((1.7, -0.35, 0.65), (1.38, 1.65, 0.65), NAVY, e=3.4)
     for dx in (-0.8, 0.0, 0.8):
         ft.ball((1.7 + dx * 1.1, -2.15, 0.45), (0.4, 0.85, 0.45), NAVY, e=3.0)
 
-    b.spot("UpperTorso", (2.05, -1.45, 4.7), (0.6, -1, 0), 0.72, GLOW)
-    b.spot("UpperTorso", (-2.05, -1.45, 4.7), (-0.6, -1, 0), 0.72, GLOW)
+    b.spot("LeftLowerLeg", BACK, BACK_N, 0.62, GLOW)
     b.spot("LeftLowerLeg", (1.7, -1.4, 2.15), (0, -1, 0.1), 0.62, GLOW)
     return b.finish()
 

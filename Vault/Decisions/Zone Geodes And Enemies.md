@@ -2,6 +2,8 @@
 description: 2026-11-03, approved, not built - no Geode Shop or cracking; free geodes spawn in zones guarded by one personal enemy per zone (spam click, launched if you lose, flees once you outgrow it); geodes hatch on 8 base pads and wait to be opened; 8 best Pets pay your account directly; pity, Auto Open and Wild Geodes removed. Full plan in ZoneGeodesPlan.md.
 type: decision
 ---
+
+> **Superseded 2026-11-18 by [[Remove Eggs]]:** eggs are leaving the game (approved, not built). This note describes the egg-era design until that ships.
 # Zone geodes and enemies (2026-11-03)
 
 Approved by the user 2026-11-03. Full plan with every rule, draft number and build step: `ZoneGeodesPlan.md`. Not built. Numbers are starting points until the [[Balance Model]] pass.

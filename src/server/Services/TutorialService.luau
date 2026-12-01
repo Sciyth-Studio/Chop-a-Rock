@@ -20,7 +20,7 @@ local services: { [string]: any } = {}
 local finishing: { [Player]: boolean } = {}
 
 local function logFunnel(player: Player, step: number)
-	local name = Tutorial.Funnel[step]
+	local name = Tutorial.FunnelName(step)
 	if not name then
 		return
 	end

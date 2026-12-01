@@ -101,7 +101,40 @@ local function bumpIcon(state: State)
 	):Play()
 end
 
-local function flyIcon(state: State, from: Vector2, delaySeconds: number)
+local function addAmount(state: State, flyer: Frame, amount: number, size: number): { Tween }
+	local template = state.TextTemplate
+	if not template then
+		return {}
+	end
+	local settings = HudConfig.StrengthPop
+	local scale = state.ScaleOf()
+	local label = template:Clone()
+	label.Name = "Amount"
+	label.Text = `+ {NumberFormat.Compact(amount)}`
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextScaled = true
+	label.TextXAlignment = Enum.TextXAlignment.Right
+	label.AutomaticSize = Enum.AutomaticSize.None
+	label.AnchorPoint = Vector2.new(1, 0.5)
+	label.Size = UDim2.fromScale(4, settings.AmountHeightScale)
+	label.Position = UDim2.new(0, -settings.AmountGapPixels * scale, 0.5, 0)
+	label.ZIndex = settings.ZIndex + 1
+	label.Visible = true
+	Typography.ApplyTextStyle(label, settings.TextStyle)
+	local stroke = label:FindFirstChildWhichIsA("UIStroke")
+	if stroke then
+		stroke.Thickness = math.max(1, size * settings.AmountStrokeScale)
+	end
+	label.Parent = flyer
+	local info = TweenInfo.new(settings.FlySeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+	local fades = { TweenService:Create(label, info, { TextTransparency = 1 }) }
+	if stroke then
+		table.insert(fades, TweenService:Create(stroke, info, { Transparency = 1 }))
+	end
+	return fades
+end
+
+local function flyIcon(state: State, from: Vector2, delaySeconds: number, amount: number)
 	local icon = state.Icon
 	if not icon then
 		return
@@ -130,6 +163,7 @@ local function flyIcon(state: State, from: Vector2, delaySeconds: number)
 		image.Parent = flyer
 	end
 	addImage("Icon", Vector2.zero, icon.ImageColor3, settings.ZIndex + 1)
+	local fades = addAmount(state, flyer, amount, size)
 	flyer.Parent = state.Gui
 
 	local angle = math.random() * 2 * math.pi
@@ -163,6 +197,9 @@ local function flyIcon(state: State, from: Vector2, delaySeconds: number)
 				bumpIcon(state)
 			end)
 			flyTween:Play()
+			for _, fade in fades do
+				fade:Play()
+			end
 		end)
 	end)
 	burstTween:Play()
@@ -209,8 +246,11 @@ function StrengthPop.Play(state: State, gain: number)
 		return
 	end
 	local settings = HudConfig.StrengthPop
-	for index = 1, settings.IconCount do
-		flyIcon(state, from, (index - 1) * settings.StaggerSeconds)
+	local count = math.clamp(math.floor(gain), 1, settings.IconCount)
+	local share = if gain >= 1000 then gain / count else math.floor(gain / count)
+	for index = 1, count do
+		local amount = if index == 1 then gain - share * (count - 1) else share
+		flyIcon(state, from, (index - 1) * settings.StaggerSeconds, amount)
 	end
 end
 

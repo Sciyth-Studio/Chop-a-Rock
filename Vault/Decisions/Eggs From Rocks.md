@@ -2,6 +2,8 @@
 description: 2026-11-06 - new core loop approved in direction - eggs fly out of broken rocks as black eggs, shuffle type (rare egg ~1 in 5) and luck (x1-x3) weighted by chop skill, grabbing one starts an enemy fight played on the chop bar; lose = 1 free retry per 24 h then a Retry developer product; still carried home to hatch pads. Plan in NewLoopPlan.md, not built.
 type: decision
 ---
+
+> **Superseded 2026-11-18 by [[Remove Eggs]]:** eggs are leaving the game (approved, not built). This note describes the egg-era design until that ships.
 # Eggs from rocks (2026-11-06)
 
 Plan: `NewLoopPlan.md` (v3). Not built. Numbers are drafts until the [[Balance Model]] pass.

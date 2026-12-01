@@ -128,3 +128,9 @@ The user approved the fifth pass. Exported with `rb.export_fbx(objs, path, studs
 - Not built yet: knock-back reaction, per-boss signature-move tells (Chomp, Shell Hide, Frost). No boss service plays any of these yet.
 
 Related: [[World Boss Research]], [[Boss Arena]], [[Reuse Pet Eyes]], [[Animation Uploads]]
+
+## Yeti weak spots moved to the back of the legs (user, 2026-11-14)
+- The two belly spots are now on the back of each lower leg, level with, opposite and the same size as the front knee spots (user: "move to the back thighs like the opposite of the front", then "moved them too high" and "they need to be the same size"). The heel and higher back-thigh tries were rejected.
+- `build_bosses.py` makes it with `BACK = (1.7, 1.3, 2.15)`, normal `(0, 1, 0.1)`, frame 0.82, spot 0.62. The torso frame is gone.
+- Studio numbering kept: `WeakSpot1`/`2` = back of left/right leg (centre z +6.5 studs, `Normal` (0, 0.0995, 0.995)), `3`/`4` = knees. `finish()` numbers them L back, L knee, R back, R knee, so swap the names of 2 and 3 before exporting.
+- Re-uploaded as 71663993568209 (raw import `ServerStorage.BossImports.FrostYeti_Import_71663993568209`). Every rig mesh was swapped with `ApplyMesh`, Motor6D C0/C1 recomputed from the saved joint frames, and the spot welds remade onto the lower legs. Old rig kept as `ServerStorage.BossImports.Model_Boss_FrostYeti_BeforeLegSpots`.

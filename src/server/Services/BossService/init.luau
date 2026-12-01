@@ -3,12 +3,14 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local ServerScriptService = game:GetService("ServerScriptService")
 local AnalyticsConfig = require(ReplicatedStorage.Config.AnalyticsConfig)
 local ArenaShare = require(ServerScriptService.Utils.ArenaShare)
 local AssetRegistry = require(ReplicatedStorage.AssetRegistry)
 local BlockJudge = require(ServerScriptService.Utils.BlockJudge)
 local BlockRoundConfig = require(ReplicatedStorage.Config.BlockRoundConfig)
+local BossChestConfig = require(ReplicatedStorage.Config.BossChestConfig)
 local BossConfig = require(ReplicatedStorage.Config.BossConfig)
 local BossHazards = require(ReplicatedStorage.BossHazards)
 local ChopConfig = require(ReplicatedStorage.Config.ChopConfig)
@@ -24,6 +26,7 @@ local Packets = require(ReplicatedStorage.Packets)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 local Tutorial = require(ReplicatedStorage.Tutorial)
 local Attacks = require(script.Attacks)
+local Chest = require(script.Chest)
 local Fight = require(script.Fight)
 local Signature = require(script.Signature)
 local Types = require(script.Types)
@@ -45,6 +48,19 @@ local lastKey: string? = nil
 local scheduleNextRound: (player: Player, session: Types.Session, pause: number) -> ()
 local startAttack: (fight: Types.Fight, kind: number) -> ()
 local knockOut: (fight: Types.Fight, player: Player) -> ()
+local dropChest: (fight: Types.Fight, player: Player, cash: number, name: string) -> ()
+local chests: {
+	[Player]: {
+		Cash: number,
+		Reward: Chest.Reward,
+		Name: string,
+		Position: Vector3?,
+		Yaw: number,
+		WaitingSince: number,
+		IsDropped: boolean,
+	},
+} =
+	{}
 
 local function rootOf(player: Player): BasePart?
 	local character = player.Character
@@ -246,6 +262,115 @@ local function clearFight(fight: Types.Fight, cleanupSeconds: number)
 	end)
 end
 
+local function chestSpot(): (Vector3?, number)
+	local gate = gateCFrame()
+	local spot = arenaSpot()
+	if not gate or not spot then
+		return nil, 0
+	end
+	local flat = Vector3.new(spot.X - gate.Position.X, 0, spot.Z - gate.Position.Z)
+	local inward = if flat.Magnitude > 0.01 then flat.Unit else Vector3.zAxis
+	local above = gate.Position + inward * BossChestConfig.InwardStuds + Vector3.new(0, 30, 0)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	local exclude: { Instance } = {}
+	for _, player in Players:GetPlayers() do
+		if player.Character then
+			table.insert(exclude, player.Character)
+		end
+	end
+	if current then
+		table.insert(exclude, current.Model)
+	end
+	params.FilterDescendantsInstances = exclude
+	local hit = workspace:Raycast(above, Vector3.new(0, -80, 0), params)
+	local ground = if hit then hit.Position else Vector3.new(above.X, spot.Y, above.Z)
+	return ground, math.atan2(inward.X, inward.Z) + math.pi
+end
+
+local function openChest(player: Player)
+	local chest = chests[player]
+	if not chest then
+		return
+	end
+	chests[player] = nil
+	local paid = payWith(player, chest.Cash)
+	Chest.Grant(services, player, chest.Reward)
+	if paid > 0 then
+		services.NotificationService:Notify(
+			player,
+			BossConfig.AnnouncementKind,
+			string.format(BossConfig.WinText, chest.Name, NumberFormat.CompactRock(paid)),
+			IconConfig.Money
+		)
+	end
+	if player.Parent then
+		Packets.BossChestOpen:FireClient(
+			player,
+			paid,
+			chest.Reward.Kind,
+			chest.Reward.Key,
+			chest.Reward.Count
+		)
+	end
+end
+
+local function releaseChest(player: Player)
+	local chest = chests[player]
+	if not chest or chest.IsDropped then
+		return
+	end
+	chest.IsDropped = true
+	if chest.Position then
+		Packets.BossChestDrop:FireClient(player, chest.Position, chest.Yaw)
+	end
+	task.delay(BossChestConfig.OpenDelaySeconds, function()
+		if chests[player] == chest then
+			openChest(player)
+		end
+	end)
+end
+
+local function checkWaitingChests()
+	local now = os.clock()
+	for player, chest in chests do
+		if chest.IsDropped then
+			continue
+		end
+		local root = rootOf(player)
+		local position = chest.Position
+		local isNear = false
+		if root and position then
+			local offset = root.Position - position
+			isNear = Vector2.new(offset.X, offset.Z).Magnitude <= BossChestConfig.TriggerStuds
+		end
+		if isNear or not position or now - chest.WaitingSince >= BossChestConfig.WaitTimeoutSeconds then
+			releaseChest(player)
+		end
+	end
+end
+
+dropChest = function(fight: Types.Fight, player: Player, cash: number, name: string)
+	if chests[player] then
+		openChest(player)
+	end
+	local position, yaw = chestSpot()
+	chests[player] = {
+		Cash = cash,
+		Reward = Chest.Roll(random, bossOf(fight).EggKey),
+		Name = name,
+		Position = position,
+		Yaw = yaw,
+		WaitingSince = os.clock(),
+		IsDropped = false,
+	}
+	if position then
+		Packets.BossChestPending:FireClient(player, position)
+		services.NotificationService:Notify(player, BossConfig.AnnouncementKind, BossChestConfig.WaitingText)
+	end
+	checkWaitingChests()
+end
+
 local function finish(fight: Types.Fight, isWin: boolean, breaker: Player?)
 	if fight.Phase == Phases.Defeated or fight.Phase == Phases.Leaving then
 		return
@@ -291,11 +416,11 @@ local function finish(fight: Types.Fight, isWin: boolean, breaker: Player?)
 		local pending = fight.Pending[player] or 0
 		local isCredited = dealt >= share * BossConfig.WinCreditShare
 		local paid = 0
-		if isWin then
-			paid = payWith(player, pending + (if isCredited then winBonus(player) else 0))
-			if isCredited then
-				services.PotionService:GrantRandom(player, PotionConfig.BossWinCount)
-			end
+		if isWin and isCredited then
+			dropChest(fight, player, pending + winBonus(player), name)
+			continue
+		elseif isWin then
+			paid = payWith(player, pending)
 		elseif fight.IsMad and dealt > 0 then
 			paid = payWith(player, math.floor((pending + winBonus(player)) * BossConfig.AlmostShare + 0.5))
 			if random:NextNumber() < PotionConfig.BossAlmostChance then
@@ -304,11 +429,6 @@ local function finish(fight: Types.Fight, isWin: boolean, breaker: Player?)
 		end
 		local text = if paid <= 0
 			then nil
-			elseif isWin and isCredited then string.format(
-				BossConfig.WinText,
-				name,
-				NumberFormat.CompactRock(paid)
-			)
 			elseif isWin then string.format(BossConfig.EarnedText, name, NumberFormat.CompactRock(paid))
 			else string.format(BossConfig.AlmostText, NumberFormat.CompactRock(paid))
 		if text then
@@ -1070,8 +1190,17 @@ function BossService.Start(_self: any)
 	trove:Add(Packets.ChopRelease.OnServerEvent:Connect(onRelease))
 	trove:Add(Packets.BlockPress.OnServerEvent:Connect(onBlockPress))
 	trove:Add(Packets.ChopLeave.OnServerEvent:Connect(endSession))
+	local chestClock = 0
+	trove:Add(RunService.Heartbeat:Connect(function(dt: number)
+		chestClock += dt
+		if chestClock >= 0.2 then
+			chestClock = 0
+			checkWaitingChests()
+		end
+	end))
 	trove:Add(Players.PlayerRemoving:Connect(function(player: Player)
 		endSession(player)
+		openChest(player)
 		local fight = current
 		if fight then
 			fight.Counted[player] = nil

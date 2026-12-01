@@ -62,7 +62,11 @@ function ViewportScale.Bind(root: Instance, trove: any)
 		local value = ViewportScale.Compute(camera.ViewportSize)
 		for _, uiScale in scales do
 			local multiplier = uiScale:GetAttribute(ScaleConfig.MultiplierAttribute)
+			local minimum = uiScale:GetAttribute(ScaleConfig.MinScaleAttribute)
 			local scaled = if type(multiplier) == "number" then value * multiplier else value
+			if type(minimum) == "number" then
+				scaled = math.max(scaled, minimum)
+			end
 			if uiScale.Scale ~= scaled then
 				uiScale.Scale = scaled
 			end

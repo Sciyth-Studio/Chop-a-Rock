@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local AssetRegistry = require(ReplicatedStorage.AssetRegistry)
 local BossConfig = require(ReplicatedStorage.Config.BossConfig)
 local LowGraphics = require(ReplicatedStorage.Utils.LowGraphics)
+local ScreenShake = require(ReplicatedStorage.Utils.ScreenShake)
 
 local Themes = BossConfig.ArenaThemes
 
@@ -113,6 +114,9 @@ function Effects.Rumble(seconds: number, centre: Vector3)
 		end
 		local focus = camera.Focus.Position - centre
 		if Vector2.new(focus.X, focus.Z).Magnitude > Themes.ShakeRangeStuds then
+			return
+		end
+		if not ScreenShake.IsOn() then
 			return
 		end
 		local amount = Themes.ShakeStuds * (0.4 + 0.6 * (1 - elapsed / seconds))

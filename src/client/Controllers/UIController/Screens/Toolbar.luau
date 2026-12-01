@@ -6,13 +6,22 @@ local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local GeodeConfig = require(ReplicatedStorage.Config.GeodeConfig)
+local PotionConfig = require(ReplicatedStorage.Config.PotionConfig)
 local ToolbarConfig = require(ReplicatedStorage.Config.ToolbarConfig)
 local Tutorial = require(ReplicatedStorage.Tutorial)
 local BaseLevels = require(ReplicatedStorage.Utils.BaseLevels)
 local ViewportScale = require(ReplicatedStorage.Utils.ViewportScale)
+local Icon = require(ReplicatedStorage.Packages.TopbarPlus) :: any
 local Trove = require(ReplicatedStorage.Packages.Trove)
 local PetStacks = require(script.Parent.Parent.PetStacks)
 local Types = require(script.Parent.Parent.Types)
+
+type Popup = {
+	Stack: PetStacks.Stack?,
+	Potion: PotionConfig.Potion?,
+	Count: number,
+	ShowsCount: boolean,
+}
 
 local Toolbar = {}
 
@@ -49,23 +58,21 @@ function Toolbar.new(context: Types.Context, gui: ScreenGui): Types.Screen
 
 	local bar: Frame? = find(gui, "Bar", "Frame")
 	local template: Frame? = find(gui, "SlotTemplate", "Frame")
-	local bagButton: GuiObject? = find(gui, ToolbarConfig.BagButtonName, "GuiObject")
-	local bagClick: GuiButton? = if bagButton then find(bagButton, "Button", "GuiButton") else nil
 
 	local slots: { Frame } = {}
 	local shown: { [number]: PetStacks.Stack } = {}
 
 	local popupRoot: Frame? = find(gui, "PopupRoot", "Frame")
 	local knownPets: { [string]: boolean }? = nil
-	local popupQueue: { PetStacks.Stack } = {}
+	local popupQueue: { Popup } = {}
 	local isPopping = false
 
 	local function playPopups()
 		if isPopping or not popupRoot or not template then
 			return
 		end
-		local stack = table.remove(popupQueue, 1)
-		if not stack then
+		local entry = table.remove(popupQueue, 1)
+		if not entry then
 			return
 		end
 		isPopping = true
@@ -83,9 +90,13 @@ function Toolbar.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		pop.Scale = 0
 		pop.Parent = card
 		card.Parent = popupRoot
-		PetStacks.Paint(card, stack)
+		if entry.Potion then
+			PetStacks.PaintPotion(card, entry.Potion, entry.Count)
+		else
+			PetStacks.Paint(card, entry.Stack)
+		end
 		local count = card:FindFirstChild("Count")
-		if count and count:IsA("GuiObject") then
+		if count and count:IsA("GuiObject") and not entry.ShowsCount then
 			count.Visible = false
 		end
 		local appear = TweenService:Create(
@@ -128,12 +139,33 @@ function Toolbar.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			if not isFirst then
 				local built = PetStacks.Build({ [id] = record })
 				if built[1] then
-					table.insert(popupQueue, built[1])
+					table.insert(popupQueue, { Stack = built[1], Count = 1, ShowsCount = false })
 				end
 			end
 		end
 		playPopups()
 	end
+
+	trove:Add(
+		context.Controllers.UIController.ItemPopup:Connect(function(kind: string, key: string, count: number)
+			if kind == ToolbarConfig.PopupKinds.Potion then
+				local potion = PotionConfig.Potions[key]
+				if potion then
+					table.insert(popupQueue, { Potion = potion, Count = count, ShowsCount = count > 1 })
+				end
+			elseif kind == ToolbarConfig.PopupKinds.Egg and GeodeConfig.Geodes[key] then
+				local built = PetStacks.BuildGeodes(
+					{ [key] = count },
+					nil,
+					BaseLevels.HatchMultiplier(dataController:Get({ "BaseLevel" }))
+				)
+				if built[1] then
+					table.insert(popupQueue, { Stack = built[1], Count = count, ShowsCount = count > 1 })
+				end
+			end
+			playPopups()
+		end)
+	)
 
 	local function refresh()
 		local pets = dataController:Get({ "Pets" })
@@ -203,9 +235,18 @@ function Toolbar.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		end
 	end
 
-	if bagClick then
-		trove:Connect(bagClick.Activated, togglePanel)
-	end
+	local bagIcon = Icon.new()
+		:setName(ToolbarConfig.BagIcon.Name)
+		:setImage(ToolbarConfig.BagIcon.Image)
+		:setCaption(ToolbarConfig.BagIcon.Caption)
+		:setOrder(ToolbarConfig.BagIcon.Order)
+		:setImageScale(ToolbarConfig.BagIcon.ImageScale)
+		:align(ToolbarConfig.BagIcon.Alignment)
+		:oneClick()
+		:bindEvent("selected", togglePanel)
+	trove:Add(function()
+		bagIcon:destroy()
+	end)
 
 	trove:Connect(UserInputService.InputBegan, function(input: InputObject, isProcessed: boolean)
 		if isProcessed or not gui.Enabled then

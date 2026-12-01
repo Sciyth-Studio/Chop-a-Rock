@@ -17,6 +17,8 @@ The master Volume and the Music / SFX on-off cards became two sliders: `MusicVol
 ## Data and behaviour
 - `Settings` data (before 2026-11-13): `Volume` (0-1), `Music`, `SoundEffects`, `LowGraphics` (default off), `Notifications`, `AutoEquip` (default on). `PlayerData.Migrate` turns the old numeric `Music` into `Volume` plus a `Music` boolean. An old `Music = 0` means music off and keeps `Volume` at 1.
 - `SettingsController`: each sound group's volume = base × `Volume`, or 0 when its toggle is off. Low Graphics sets the player attribute `LowGraphics` and turns off `Lighting.GlobalShadows`.
+
+**Screen Shake (2026-11-17):** a fourth toggle, `ScreenShakeRow` / `ScreenShakeToggle`, beside a now half-width `NotificationsRow` (old wide row in `ServerStorage.UIBackup.SettingsNotificationsRowWide20261117`). Data `Settings.ScreenShake` (default true; nil counts as on). `SettingsController` sets the player attribute `ScreenShake`; `Utils/ScreenShake.IsOn()` gates every camera shake: `FallEffects.ShakeCamera` (geode falls, Boss Chest, Starter Egg), chop camera, Diamond Rock, cannon, intro, boss arena rumble, boss attack hits and Hot Streak. UI wiggles (BossBar, ButtonFeel, boss overlays) and the hatch egg wobble are not camera shake and stay on. Code checks pass; not playtested.
 - `Utils/LowGraphics`: `EmitScale()` (0.4) scales chop particle counts and chunk counts in `RockController/Effects`. The cash-pop burst is skipped; the coins stay.
 - Notifications off: `NotificationController:Notify` drops everything, server and client notifications alike.
 - Auto Equip: `PetService.Granted` fires after each new Pet, and `PedestalService` then runs Equip Best.

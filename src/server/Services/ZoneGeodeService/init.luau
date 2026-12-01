@@ -3,6 +3,7 @@
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
 local ChopConfig = require(ReplicatedStorage.Config.ChopConfig)
 local ChopQuality = require(ReplicatedStorage.ChopQuality)
 local EggDropConfig = require(ReplicatedStorage.Config.EggDropConfig)
@@ -17,6 +18,8 @@ local Tutorial = require(ReplicatedStorage.Tutorial)
 local ZoneGeodeConfig = require(ReplicatedStorage.Config.ZoneGeodeConfig)
 local ZoneScale = require(ReplicatedStorage.Utils.ZoneScale)
 local Roll = require(script.Roll)
+local Animals = require(script.Animals)
+local PetRarity = require(ReplicatedStorage.PetRarity)
 
 type State = "Ground" | "Fighting" | "Retry"
 
@@ -41,6 +44,15 @@ local services: { [string]: any } = {}
 
 local owned: { [Player]: { [number]: Geode } } = {}
 local nextId = 0
+local animals: Animals.Context = {
+	Services = services,
+	Random = random,
+	Ground = {},
+	NextId = function(): number
+		nextId += 1
+		return nextId
+	end,
+}
 
 local function rootOf(player: Player): BasePart?
 	local character = player.Character
@@ -162,17 +174,40 @@ local function drop(
 	)
 end
 
-local function landingSpot(player: Player, ground: Vector3, size: number): Vector3
+local function landingSpot(player: Player, ground: Vector3, size: number, turn: number?): Vector3
 	local root = rootOf(player)
 	local away = if root
 		then Vector3.new(root.Position.X - ground.X, 0, root.Position.Z - ground.Z)
 		else Vector3.zero
 	local direction = if away.Magnitude > 1e-3 then away.Unit else Vector3.xAxis
+	direction = CFrame.Angles(0, turn or 0, 0):VectorToWorldSpace(direction)
 	local distance = size / 2 + EggDropConfig.LandDistanceStuds
 	return ground + direction * distance
 end
 
 local function onRockBroken(player: Player, broken: any)
+	if PetRarity.IsAnimalMode() then
+		local delaySeconds = if broken.Quality == ChopQuality.Master
+			then MasterChopConfig.ImpactDelaySeconds + MasterChopConfig.StrikeHoldSeconds
+			else ChopConfig.SlowMoPreImpactSeconds
+		task.delay(delaySeconds, function()
+			local count = services.PotionService:DropCount(player)
+			for index = 1, count do
+				if player.Parent then
+					local turn = if count > 1
+						then math.rad(AnimalDropConfig.DoubleSpreadDegrees) * (index - (count + 1) / 2)
+						else 0
+					Animals.Drop(
+						animals,
+						player,
+						broken,
+						landingSpot(player, broken.Ground, broken.Size, turn)
+					)
+				end
+			end
+		end)
+		return
+	end
 	local data = services.DataService:GetData(player)
 	local zoneConfig = ZoneGeodeConfig.Zones[broken.Zone]
 	if not data or not zoneConfig or #zoneConfig.Looks == 0 then
@@ -480,16 +515,23 @@ end
 
 function ZoneGeodeService.Init(_self: any, registry: { [string]: any })
 	services = registry
+	animals.Services = registry
 end
 
 function ZoneGeodeService.Start(_self: any)
 	trove:Add(services.RockService.RockBroken:Connect(onRockBroken))
 	trove:Add(Packets.ZoneGeodeTake.OnServerEvent:Connect(onTake))
 	trove:Add(Packets.EggDropHeld.OnServerEvent:Connect(onDropHeld))
+	trove:Add(Packets.AnimalTake.OnServerEvent:Connect(function(player: Player, id: number)
+		if not isBusy(player) then
+			Animals.Take(animals, player, id, rootOf(player))
+		end
+	end))
 	trove:Add(Packets.EggRetryChoose.OnServerEvent:Connect(onChoose))
 	trove:Connect(MarketplaceService.PromptProductPurchaseFinished, onPurchaseFinished)
 	trove:Add(Players.PlayerRemoving:Connect(function(player: Player)
 		owned[player] = nil
+		animals.Ground[player] = nil
 	end))
 end
 
@@ -522,6 +564,16 @@ function ZoneGeodeService.SpawnNear(_self: any, player: Player): (boolean, strin
 	if not ground then
 		return false, "no ground in front of you"
 	end
+	if PetRarity.IsAnimalMode() then
+		Animals.Drop(animals, player, {
+			Zone = zone,
+			Skill = 0.5,
+			HadMaster = false,
+			IsGolden = false,
+			Origin = ground.Position + Vector3.yAxis * 6,
+		}, ground.Position)
+		return true, "animal dropped"
+	end
 	local isRare = Roll.IsRare(random, 0)
 	local key = zoneConfig.Looks[if isRare and #zoneConfig.Looks > 1 then 2 else 1]
 	drop(
@@ -538,6 +590,7 @@ end
 function ZoneGeodeService.Destroy(_self: any)
 	trove:Clean()
 	table.clear(owned)
+	table.clear(animals.Ground)
 end
 
 return ZoneGeodeService

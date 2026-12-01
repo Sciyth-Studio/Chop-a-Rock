@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local AuraHint = require(ReplicatedStorage.AuraHint)
 local CannonHint = require(ReplicatedStorage.CannonHint)
+local ChopConfig = require(ReplicatedStorage.Config.ChopConfig)
 local RockHint = require(ReplicatedStorage.RockHint)
 local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local NotificationConfig = require(ReplicatedStorage.Config.NotificationConfig)
@@ -102,7 +103,7 @@ end
 local function releaseKey(): string
 	local kind = device()
 	if kind == "Touch" then
-		return "Tap Chop"
+		return "Tap"
 	elseif kind == "Gamepad" then
 		return "Press R2"
 	end
@@ -153,7 +154,7 @@ local function isNear(target: Targets.Target?): boolean
 end
 
 local function titleFor(step: number): string?
-	local title = Tutorial.Titles[step]
+	local title = Tutorial.TitleOf(step)
 	if not title then
 		return nil
 	end
@@ -180,6 +181,10 @@ local function isHoldingPet(): boolean
 	return tool ~= nil and tool:GetAttribute("PetId") ~= nil
 end
 
+local function walkLine(): string?
+	return if Teleports.IsOutsideForest() then TutorialConfig.WalkToForestText else nil
+end
+
 local function detailFor(step: number, target: Targets.Target?): string?
 	local chopController = controllers.ChopController
 	local near = isNear(target)
@@ -195,11 +200,11 @@ local function detailFor(step: number, target: Targets.Target?): string?
 		end
 		local isEgg = adornee ~= nil and adornee:IsA("Model")
 		if not near then
-			return nil
+			return walkLine()
 		end
 		return if isEgg
 			then `{promptKey(adornee, "Grab", false)} to grab!`
-			else `{promptKey(adornee, "Chop", true)} to chop!`
+			else `{promptKey(adornee, "Chop", ChopConfig.PromptHoldSeconds > 0)} to chop!`
 	elseif step == Tutorial.Place then
 		return nil
 	elseif step == Tutorial.Open and Tutorial.HasPet(controllers.DataController:Get()) then
@@ -219,7 +224,9 @@ local function detailFor(step: number, target: Targets.Target?): string?
 		if chopController:IsMinigameActive() then
 			return `{releaseKey()} in glow!`
 		end
-		return if near then `{promptKey(adornee, "Chop", true)} to chop!` else nil
+		return if near
+			then `{promptKey(adornee, "Chop", ChopConfig.PromptHoldSeconds > 0)} to chop!`
+			else walkLine()
 	end
 	return nil
 end
@@ -616,6 +623,7 @@ end
 
 local function celebrate()
 	controllers.CelebrationEffectController:PlayBurst()
+	controllers.ConfettiController:Celebrate("TutorialComplete", { Silent = true })
 	controllers.UIController:Open(TutorialConfig.CompleteScreen)
 end
 
@@ -649,6 +657,9 @@ function TutorialController.Init(self: any, registry: { [string]: any })
 	self._trove = Trove.new()
 	self._controllers = registry
 	controllers = registry
+	Teleports.Bind(function()
+		return controllers.DataController:Get()
+	end)
 end
 
 function TutorialController.Start(self: any)

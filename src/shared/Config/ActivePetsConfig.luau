@@ -4,6 +4,7 @@ local ShopConfig = require(script.Parent.ShopConfig)
 
 local ActivePetsConfig = {
 	Screen = "ActivePets",
+	ClosesScreen = "GrowingEggs",
 	TitleFormat = "%d/%d Active",
 	StoredFormat = "%d stored",
 	SlotFormat = "+1 Slot $%s",

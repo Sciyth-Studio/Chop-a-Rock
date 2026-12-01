@@ -18,6 +18,7 @@ export type NotificationSettings = {
 	PinPopFromScale: number,
 	PinPopSeconds: number,
 	IconGapPixels: number,
+	MinScreenScale: number,
 }
 
 local NotificationConfig: NotificationSettings = {
@@ -53,6 +54,8 @@ local NotificationConfig: NotificationSettings = {
 	PinPopFromScale = 0.9,
 	PinPopSeconds = 0.25,
 	IconGapPixels = 10,
+	-- Phones scale the 1080p layout down to about 0.36, which made the 36 px text about 13 px.
+	MinScreenScale = 0.6,
 }
 
 for key in WeatherConfig.Modifiers do

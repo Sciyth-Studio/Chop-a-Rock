@@ -1,5 +1,6 @@
 --!strict
 
+local AnimalDropConfig = require(script.Parent.AnimalDropConfig)
 local AuraConfig = require(script.Parent.AuraConfig)
 local BossConfig = require(script.Parent.BossConfig)
 local GeodeConfig = require(script.Parent.GeodeConfig)
@@ -10,6 +11,7 @@ local MonetizationConfig = require(script.Parent.MonetizationConfig)
 local PetConfig = require(script.Parent.PetConfig)
 local PotionConfig = require(script.Parent.PotionConfig)
 local RarityConfig = require(script.Parent.RarityConfig)
+local PetRarity = require(script.Parent.Parent.PetRarity)
 local RockConfig = require(script.Parent.RockConfig)
 local PetSizeConfig = require(script.Parent.PetSizeConfig)
 local ShopConfig = require(script.Parent.ShopConfig)
@@ -63,6 +65,8 @@ export type Limits = {
 
 export type AdminSettings = {
 	UserIds: { number },
+	GroupId: number,
+	RoleIds: { number },
 	AttributeName: string,
 	AutoPresetAttribute: string,
 	WarpModelName: string,
@@ -176,7 +180,10 @@ for _, page in IndexConfig.Pages do
 			local pet = PetConfig.Pets[key]
 			local rock = (RockConfig.Rocks :: any)[key]
 			if page.Kind == "Pets" and pet then
-				table.insert(petChoices, { Value = key, Label = `{pet.DisplayName} ({pet.Rarity})` })
+				table.insert(
+					petChoices,
+					{ Value = key, Label = `{pet.DisplayName} ({PetRarity.Get(key) or pet.Rarity})` }
+				)
 			elseif page.Kind == "Rocks" and rock then
 				table.insert(rockChoices, { Value = key, Label = `{zone.DisplayName}: {rock.DisplayName}` })
 			end
@@ -227,8 +234,31 @@ local tutorialChoices: { Choice } = {
 	{ Value = "Cannon", Label = "Cannon Hint" },
 }
 
+local eggOnlyCommands = {
+	GrantGeode = true,
+	GrantGeodes = true,
+	GrantLuckyGeode = true,
+	StartGeodeFall = true,
+	GeodeFallTimeLeft = true,
+}
+
+local function forDropMode(commands: { Command }): { Command }
+	if AnimalDropConfig.DropMode ~= "Animal" then
+		return commands
+	end
+	local kept: { Command } = {}
+	for _, command in commands do
+		if not eggOnlyCommands[command.Id] then
+			table.insert(kept, command)
+		end
+	end
+	return kept
+end
+
 local AdminConfig: AdminSettings = {
 	UserIds = { 467512659, 169380679 },
+	GroupId = 10962733,
+	RoleIds = { 789527701 },
 	AttributeName = "IsAdmin",
 	AutoPresetAttribute = "AdminAutoPreset",
 	WarpModelName = "AdminWarps",
@@ -241,7 +271,7 @@ local AdminConfig: AdminSettings = {
 	Tabs = { "Setup", "Move", "Player", "Pets", "Geodes", "Chop", "Events", "Shop" },
 	PresetTab = "Setup",
 	WarpTab = "Move",
-	Commands = {
+	Commands = forDropMode({
 		{
 			Id = "SaveSnapshot",
 			Label = "Save Snapshot",
@@ -817,7 +847,7 @@ local AdminConfig: AdminSettings = {
 			Kind = "Button",
 			Alias = "claimx3",
 		},
-	},
+	}),
 	Presets = {
 		{ Id = "Fresh", Label = "Fresh Start" },
 		{

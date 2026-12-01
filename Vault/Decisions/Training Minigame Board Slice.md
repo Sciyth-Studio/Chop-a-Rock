@@ -64,3 +64,6 @@ Related: [[Rebirth Gated By Strength]], [[Training Stand Reference]], [[Tutorial
 - **Bomb icon:** the user's "Bomb 1st 256px" icon from the Free Icon Pack, uploaded as Image under the group (`rbxassetid://90145766680159`, copy in `assets/Icons/SliceBomb/`). `Templates.Bomb` is that icon over eight red copies offset 3 px (the `IconOutline` trick) for a red stroke. A UIStroke would outline the box, not the bomb.
 - Seen in a Play screenshot: the red Play! button, the strength in the panel, the trail (cyan on a save without an aura colour). The user said "ill do testing", so the bonus rate, the slash streak, the bomb icon and the gain pop were not checked by Claude.
 - Bomb doubled in size (user, 2026-10-20): `BombSizeShortSide` 0.13 → 0.26 of the arena short side; the hit radius grows with it.
+
+## Replaced by Rock Break (2026-11-14)
+Disabled (`TrainingMinigameConfig.Enabled = false`), code and UI kept until the user confirms deleting them. See [[Rock Break]].

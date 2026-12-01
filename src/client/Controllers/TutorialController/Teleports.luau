@@ -2,6 +2,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CannonConfig = require(ReplicatedStorage.Config.CannonConfig)
 local TeleportConfig = require(ReplicatedStorage.Config.TeleportConfig)
 local Tutorial = require(ReplicatedStorage.Tutorial)
 local TutorialConfig = require(ReplicatedStorage.Config.TutorialConfig)
@@ -14,13 +15,56 @@ export type Hint = {
 
 local Teleports = {}
 
+local getData: () -> any = function()
+	return nil
+end
+
+local function equippedCannon(): CannonConfig.Cannon?
+	local data = getData()
+	local key = if type(data) == "table" then data.EquippedCannon else nil
+	local owned = if type(data) == "table" then data.Cannons else nil
+	if type(key) ~= "string" or type(owned) ~= "table" or not owned[key] then
+		return nil
+	end
+	for _, cannon in CannonConfig.Cannons do
+		if cannon.Key == key then
+			return cannon
+		end
+	end
+	return nil
+end
+
+local function markerCFrame(name: string): CFrame?
+	local folder = workspace:FindFirstChild(TeleportConfig.PointsFolderName)
+	local marker = if folder then folder:FindFirstChild(name) else nil
+	return if marker and marker:IsA("BasePart") then marker.CFrame else nil
+end
+
+local function isForestGate(id: string): boolean
+	return id == TutorialConfig.ZoneTeleport
+		and not (id == TeleportConfig.LaunchId and equippedCannon() ~= nil)
+end
+
+local function labelFor(id: string): string
+	for _, destination in TeleportConfig.Destinations do
+		if destination.Id == id then
+			return destination.Label
+		end
+	end
+	return id
+end
+
 local function destinationFor(step: number): string?
 	if Tutorial.IsTraining(step) or step == Tutorial.Place or step == Tutorial.Open then
 		return "Base"
-	elseif Tutorial.IsChopping(step) or step == Tutorial.GetGeode then
-		return "Rocks"
 	end
 	return nil
+end
+
+function Teleports.IsOutsideForest(): boolean
+	local from = Targets.RootPosition()
+	local gate = markerCFrame(TutorialConfig.ForestGateMarker)
+	return from ~= nil and gate ~= nil and (from - gate.Position):Dot(gate.LookVector) < 0
 end
 
 local function landingFor(id: string): CFrame?
@@ -29,11 +73,13 @@ local function landingFor(id: string): CFrame?
 		local spawn = if plot then plot:FindFirstChild(TeleportConfig.BaseSpawnName, true) else nil
 		return if spawn and spawn:IsA("BasePart") then spawn.CFrame else nil
 	end
+	local cannon = if id == TeleportConfig.LaunchId then equippedCannon() else nil
+	if cannon then
+		return markerCFrame(cannon.Marker)
+	end
 	for _, destination in TeleportConfig.Destinations do
 		if destination.Id == id then
-			local folder = workspace:FindFirstChild(TeleportConfig.PointsFolderName)
-			local marker = if folder then folder:FindFirstChild(destination.Marker) else nil
-			return if marker and marker:IsA("BasePart") then marker.CFrame else nil
+			return markerCFrame(destination.Marker)
 		end
 	end
 	return nil
@@ -76,6 +122,10 @@ local function shopsFanOpen(): boolean
 	return fan ~= nil and fan:IsA("GuiObject") and fan.Visible
 end
 
+function Teleports.Bind(source: () -> any)
+	getData = source
+end
+
 function Teleports.For(step: number, target: Targets.Target?, verb: string, isForced: boolean?): Hint?
 	local id = destinationFor(step)
 	return if id then Teleports.ForDestination(id, target, verb, isForced) else nil
@@ -92,7 +142,7 @@ function Teleports.IsWorthUsing(id: string?, target: Targets.Target?): boolean
 		return false
 	end
 	local saved = flatDistance(from, target.Position) - flatDistance(landing.Position, target.Position)
-	local isOutsideZone = id == TutorialConfig.ZoneTeleport and isBehind(from, landing)
+	local isOutsideZone = isForestGate(id) and isBehind(from, landing)
 	return isOutsideZone
 		or saved >= TutorialConfig.TeleportSavingStuds * TutorialConfig.CameraTurnTeleportShare
 end
@@ -109,7 +159,7 @@ function Teleports.ForDestination(
 		return nil
 	end
 	local saved = flatDistance(from, target.Position) - flatDistance(landing.Position, target.Position)
-	local isOutsideZone = id == TutorialConfig.ZoneTeleport and isBehind(from, landing)
+	local isOutsideZone = isForestGate(id) and isBehind(from, landing)
 	if saved < TutorialConfig.TeleportSavingStuds and not isOutsideZone and not (isForced and saved > 0) then
 		return nil
 	end
@@ -123,7 +173,7 @@ function Teleports.ForDestination(
 		return if shops then { Button = shops, Text = `{verb} Shops!` } else nil
 	end
 	local button = barButton(id .. TeleportConfig.ButtonSuffix)
-	return if button then { Button = button, Text = `{verb} {id}!` } else nil
+	return if button then { Button = button, Text = `{verb} {labelFor(id)}!` } else nil
 end
 
 return Teleports

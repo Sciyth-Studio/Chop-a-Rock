@@ -8,6 +8,7 @@ export type Boss = {
 	SkinColor: Color3,
 	Signature: number,
 	BigStyle: number,
+	EggKey: string,
 }
 
 local Attacks = table.freeze({
@@ -54,6 +55,7 @@ local bosses: { [string]: Boss } = {
 		SkinColor = Color3.fromRGB(44, 142, 52),
 		Signature = Signatures.Chomp,
 		BigStyle = BigStyles.TailSweep,
+		EggKey = "BossBigCroc",
 	}),
 	BoulderCrab = table.freeze({
 		DisplayName = "Boulder Crab",
@@ -63,6 +65,7 @@ local bosses: { [string]: Boss } = {
 		SkinColor = Color3.fromRGB(238, 72, 26),
 		Signature = Signatures.Shell,
 		BigStyle = BigStyles.BoulderRain,
+		EggKey = "BossBoulderCrab",
 	}),
 	FrostYeti = table.freeze({
 		DisplayName = "Frost Yeti",
@@ -72,6 +75,7 @@ local bosses: { [string]: Boss } = {
 		SkinColor = Color3.fromRGB(168, 205, 242),
 		Signature = Signatures.Frost,
 		BigStyle = BigStyles.IceSpikes,
+		EggKey = "BossFrostYeti",
 	}),
 }
 
@@ -121,7 +125,7 @@ local BossConfig = table.freeze({
 	PerfectHeal = 10,
 	CounterBonus = 1.5,
 	KnockoutSeconds = 5,
-	FinishRatio = 0.1,
+	FinishRatio = 0.05,
 	FinishSeconds = 6,
 	FinishMultiplier = 2,
 	AttackCooldownSeconds = 2.5,

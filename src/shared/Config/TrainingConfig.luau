@@ -21,6 +21,12 @@ export type TrainingSettings = {
 	StandKeyAttribute: string,
 	StandCheckSeconds: number,
 	MaxLingerStuds: number,
+	AutoStart: boolean,
+	AutoStartStuds: number,
+	AutoRearmStuds: number,
+	AutoCheckSeconds: number,
+	StopMoveThreshold: number,
+	HintText: string,
 	SnapDistanceStuds: number,
 	SnapLeftShiftStuds: number,
 	BoardRespawnSeconds: number,
@@ -234,6 +240,14 @@ local TrainingConfig: TrainingSettings = {
 	StandKeyAttribute = "StandKey",
 	StandCheckSeconds = 1,
 	MaxLingerStuds = 15,
+	-- Walking up to your own board starts training; pushing the stick or WASD stops it.
+	-- After a stop you must walk past AutoRearmStuds before it can start again.
+	AutoStart = true,
+	AutoStartStuds = 4.5, -- BaseSpawn is 5 studs from the board, so a teleport home doesn't start training
+	AutoRearmStuds = 9,
+	AutoCheckSeconds = 0.2,
+	StopMoveThreshold = 0.5,
+	HintText = "Walk away to stop",
 	SnapDistanceStuds = 4,
 	SnapLeftShiftStuds = 1,
 	BoardRespawnSeconds = 0.8,

@@ -2,6 +2,8 @@
 description: Geode Fall - server-wide event, one geode per player (max 4) crashes into zones players have reached; since 2026-11-03 the first to press Take gets a Falling Geode item (Rare or better), no chop and no fight; where state lives, pickup and anti-teleport rules, admin commands.
 type: system
 ---
+
+> **Superseded 2026-11-18 by [[Remove Eggs]]:** eggs are leaving the game (approved, not built). This note describes the egg-era design until that ships.
 # Geode Fall
 
 Design and approval: [[Geode Fall Event]]. All numbers are drafts in `GeodeFallConfig`.

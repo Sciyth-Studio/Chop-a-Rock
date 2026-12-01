@@ -225,6 +225,7 @@ function ActivePets.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		StartsOpen = false,
 		Open = function(_self: Types.Screen)
 			isOpen = true
+			context.Close(ActivePetsConfig.ClosesScreen)
 			refresh()
 			gui.Enabled = true
 		end,

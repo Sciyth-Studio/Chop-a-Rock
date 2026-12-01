@@ -36,6 +36,7 @@ local services: { Lifecycle.System } = {
 	require(script.Parent.Services.PotionService),
 	require(script.Parent.Services.OfferService),
 	require(script.Parent.Services.StarterEggService),
+	require(script.Parent.Services.EggMigrationService),
 	require(script.Parent.Services.FreeGiftService),
 	require(script.Parent.Services.ExclusiveService),
 	require(script.Parent.Services.RobuxShopFunnelService),

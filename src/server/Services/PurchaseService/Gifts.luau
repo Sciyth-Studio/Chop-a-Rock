@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local AnalyticsConfig = require(ReplicatedStorage.Config.AnalyticsConfig)
 local CashPackConfig = require(ReplicatedStorage.Config.CashPackConfig)
 local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
+local ShopRules = require(ReplicatedStorage.ShopRules)
 local PetConfig = require(ReplicatedStorage.Config.PetConfig)
 local CashPack = require(ReplicatedStorage.Utils.CashPack)
 
@@ -77,10 +78,16 @@ function Gifts.CanReceive(
 	if not data then
 		return false
 	end
+	if
+		not ShopRules.Shows(
+			ShopRules.GiftFlags(gift),
+			services.PassService:IsRandomItemsRestricted(recipient)
+		)
+	then
+		return false
+	end
 	if gift.Kind == "Pass" then
 		return not services.PassService:Owns(recipient, gift.Target)
-	elseif gift.Kind == "Lucky" then
-		return not services.PassService:IsRandomItemsRestricted(recipient)
 	elseif gift.Kind == "Exclusive" then
 		return data.Exclusives[gift.Target] ~= true
 	end

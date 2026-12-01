@@ -241,6 +241,15 @@ function PurchaseService.PromptSkipHatch(_self: any, player: Player, padIndex: n
 	return true
 end
 
+function PurchaseService.PromptGrowAll(_self: any, player: Player): boolean
+	local productId = MonetizationConfig.GrowAll.ProductId
+	if not productId then
+		return false
+	end
+	MarketplaceService:PromptProductPurchase(player, productId)
+	return true
+end
+
 function PurchaseService.Init(_self: any, services: { [string]: any })
 	registry = services
 end

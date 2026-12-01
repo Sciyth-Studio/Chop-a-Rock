@@ -2,6 +2,9 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
+local AutoSell = require(ReplicatedStorage.AutoSell)
+local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
 local SettingsConfig = require(ReplicatedStorage.Config.SettingsConfig)
 local BlockButton = require(ReplicatedStorage.Utils.BlockButton)
 local ViewportScale = require(ReplicatedStorage.Utils.ViewportScale)
@@ -44,6 +47,45 @@ function Settings.new(context: Types.Context, gui: ScreenGui): Types.Screen
 	local dataController = context.Controllers.DataController
 	local trove = Trove.new()
 	ViewportScale.Bind(gui, trove)
+
+	local autoSellRow = gui:FindFirstChild(SettingsConfig.AutoSellRow, true)
+	if autoSellRow and autoSellRow:IsA("GuiObject") and AnimalDropConfig.DropMode ~= "Animal" then
+		autoSellRow.Visible = false
+		local panel = autoSellRow.Parent
+		if panel and panel:IsA("GuiObject") then
+			panel.Size = UDim2.new(panel.Size.X, UDim.new(0, SettingsConfig.EggModePanelHeight))
+		end
+	end
+	local autoSellButton: TextButton? = find(gui, SettingsConfig.AutoSellToggle, "TextButton")
+	if autoSellButton then
+		local label: TextLabel? = autoSellButton:FindFirstChild("Label", true) :: any
+		local level = 0
+		local function show(value: any)
+			level = AutoSell.LevelOf(value)
+			local rarity = RarityConfig.Rarities[AutoSell.Choices[level] or ""]
+			local colors: MeterColors = if rarity
+				then {
+					Edge = rarity.Color:Lerp(Color3.new(0, 0, 0), 0.25),
+					Center = rarity.Color:Lerp(Color3.new(1, 1, 1), 0.45),
+					Studs = rarity.Color:Lerp(Color3.new(0, 0, 0), 0.5),
+				}
+				else OFF_COLORS
+			BlockButton.Paint(autoSellButton:FindFirstChild("Fill", true), colors)
+			if label and label:IsA("TextLabel") then
+				BlockButton.SetText(
+					label,
+					if rarity then rarity.DisplayName else SettingsConfig.AutoSellOffText
+				)
+			end
+		end
+		trove:Add(dataController:Observe({ "Settings", SettingsConfig.AutoSellKey }, show))
+		trove:Add(autoSellButton.Activated:Connect(function()
+			if dataController:IsLoaded() then
+				show(AutoSell.Next(level))
+				Packets.SetAutoSell:Fire(level)
+			end
+		end))
+	end
 
 	for _, name in SettingsConfig.Toggles do
 		local button: TextButton? = find(gui, name .. "Toggle", "TextButton")
@@ -197,6 +239,9 @@ function Settings.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		:setName("Settings")
 		:setImage(SettingsConfig.TopbarImage)
 		:setCaption(SettingsConfig.TopbarCaption)
+		:setOrder(SettingsConfig.TopbarOrder)
+		:setImageScale(SettingsConfig.TopbarImageScale)
+		:align(SettingsConfig.TopbarAlignment)
 		:oneClick()
 		:bindEvent("selected", function()
 			if isOpen then

@@ -1,14 +1,33 @@
 ---
-description: 5-step first-time tutorial (train, chop, geode, crack, collect, then a 3 s finish) since 2026-10-27, no Skip, followed by a staggered aura hint; server owns the step in PlayerData, client draws pinned notification text, a chest-height arrow ray, teleport-button spotlights, SpotlightUI on buy buttons, a chop-meter pointer and red pad locks. Built 2026-10-16.
+description: 5-step first-time tutorial (train, chop 1 Stone, grab the zone egg, take it home, open it and place the Pet, then a 3 s finish), no Skip, ends with 5 min of 2x Luck and the Starter Egg, followed by staggered hints; server owns the step in PlayerData, client draws one pinned line, a chest-height arrow ray, teleport-button spotlights, a chop-meter pointer and red pad locks. Built 2026-10-16.
 type: system
-updated: 2026-11-09
+updated: 2026-11-15
 ---
 # Tutorial
 
 Plan and decisions: `TutorialSystemPlan.md` (approved 2026-10-16). Pacing rule from the user: a training step lasts at most ~5 s, and a chopping step needs at most 3 rocks.
 
-## Steps
-`Tutorial.luau` (shared) numbers them: Train 1, Chop 2, BuyGeode 3, Crack 4, Collect 5, Final 6, Done 7, then funnel-only milestones AuraBought 8, AuraTrained 9, SecondPet 10, SecondStand 11 (was FirstRebirth until 2026-11-09), Played30Min 12, Played60Min 13 (`Tutorial.LastMilestone`). 2026-10-27 (user, from Hud's Guide via the [[Launch Checklist]]): the aura, train-again and chop-again steps moved out to the staggered [[#Aura hint]], so the core is about a minute. Goals are in `TutorialConfig` (Strength 4). The chop cash goal is `TutorialConfig.GeodePrice` ($150), so changing it moves the step. Since 2026-10-19 the Forest Geode costs $500 everywhere else; during the BuyGeode step a single Forest geode costs `TutorialConfig.GeodePrice` instead (`Tutorial.GeodeCost`, used by `GeodeService/Purchasing` and the Geode Shop's price label, which also watches `Tutorial` data). Buying 3 costs full price. The $150 Forest geode had made hatch-and-sell pay ([[Balance Pass Oct 18]]).
+## Current steps (checked in code 2026-11-15)
+Much of this note below is history (geode buying, Crack/Collect, shop spotlights). What the code does now:
+1. **Train** "Break the boards!" to `TrainGoal` 4 Strength (needs a rep made during the step). Base teleport; TeleportBar and Toolbar hidden unless the Base teleport helps.
+2. **Chop** "Chop a rock!" 1 Stone (`FirstChopRocks`), forced Perfect. **Walk** there: no teleport hint.
+3. **GetGeode** "Grab your egg!" nearest zone geode (coached fight with the zone enemy). Walk, no teleport hint.
+4. **Place** "Take your egg home!" to a hatch pad. Base teleport.
+5. **Open** "Open your egg!", then "Place your Pet!" at the pen (the first Pet goes in your hand).
+6. **Final** "You're ready! Go chop!" for 3 s, then Done: burst, `TutorialComplete` banner "Free 2x Luck!", 5 min Luck Potion timer, [[Starter Egg]].
+
+All shop pads are locked during the tutorial (`Tutorial.IsPadOpen`), so there are no buy-button spotlights in the core tutorial any more.
+
+**Launch button (2026-11-15):** the teleport hint uses each destination's `Label`, so it reads "Click Launch!" (it said "Click Rocks!" after the button was renamed). `Teleports` knows Launch fires your equipped cannon: with one equipped, the landing is that cannon's `Cannon<Zone>` marker, not the Forest gate, so no Launch hint shows for a Forest target and the "outside the zone" rule only applies to the gate. A new player has no cannon, so in the tutorial Launch still lands at `TeleportPoints.Rocks` (42, -205, checked in Studio).
+
+**Walk to the Forest (user 2026-11-15):** "the tutorial should probably ask you to walk to forest instead of pressing the launch button to teleport since the launch doesn't really do that after". The Chop and GetGeode steps no longer spotlight Launch (`Teleports.destinationFor` returns nil for them). While the player is on the lobby side of the gate (behind `TutorialConfig.ForestGateMarker`, the `TeleportPoints.Rocks` marker facing +Z), the line reads `WalkToForestText` "Walk to the Forest!", with the arrow ray and camera turn pointing the way; inside the zone it falls back to the title until near the rock or egg. Bases are about 100-250 studs from the gate. The Launch button stays visible and still works if pressed. The Boulder hint still uses the Launch teleport (`RockHint.TeleportId`). Not playtested.
+
+**Tap to chop:** chop prompt text follows `ChopConfig.PromptHoldSeconds` ("Click to chop", not "Click and hold") in the Chop and GetGeode steps, like the Boulder hint.
+
+**Reward (user 2026-11-15):** 2x Luck instead of 2x Strength. `BoostService` adds `TasteSeconds` (300) to the Luck Potion timer (`PotionConfig.BoostKey(MonetizationConfig.TastePotionKey)`), so it shows the potion pill, gives x2 egg luck and counts down only in a zone (the potion's `CountsWhile = "InZone"`). Banner text is `MonetizationConfig.TasteText`. Still once per profile (`Offers.BoostTaste`). Not playtested.
+
+## Steps (history)
+`Tutorial.luau` (shared) numbered them: Train 1, Chop 2, BuyGeode 3, Crack 4, Collect 5, Final 6, Done 7 (now Train, Chop, GetGeode, Place, Open, Final, Done), then funnel-only milestones AuraBought 8, AuraTrained 9, SecondPet 10, SecondStand 11 (was FirstRebirth until 2026-11-09), Played30Min 12, Played60Min 13 (`Tutorial.LastMilestone`). 2026-10-27 (user, from Hud's Guide via the [[Launch Checklist]]): the aura, train-again and chop-again steps moved out to the staggered [[#Aura hint]], so the core is about a minute. Goals are in `TutorialConfig` (Strength 4). The chop cash goal is `TutorialConfig.GeodePrice` ($150), so changing it moves the step. Since 2026-10-19 the Forest Geode costs $500 everywhere else; during the BuyGeode step a single Forest geode costs `TutorialConfig.GeodePrice` instead (`Tutorial.GeodeCost`, used by `GeodeService/Purchasing` and the Geode Shop's price label, which also watches `Tutorial` data). Buying 3 costs full price. The $150 Forest geode had made hatch-and-sell pay ([[Balance Pass Oct 18]]).
 
 ## Server: `TutorialService`
 - Owns `Tutorial = { Step, Taps, Furthest }` in `PlayerData`. New profiles start at 1. Old profiles with any progress are migrated to Done in `PlayerData.Migrate`. `DataService:ResetData` restarts it, and admin presets set Done unless the preset is fresh.
@@ -33,7 +52,7 @@ Plan and decisions: `TutorialSystemPlan.md` (approved 2026-10-16). Pacing rule f
 ## Client: `TutorialController`
 - `init` pins two notifications through `NotificationController:Pin(id, "Tutorial", text, order)`: the title with progress ("Break the boards! 2/4", "$87/$150") and the detail.
   - Pins never time out, bypass the Notifications setting, and sit at the top of the `Notifications` container.
-  - Detail text adapts to the device: "Press E", "Tap Train" or "Press X" for training; "Hold E to chop a Stone" then "Press E when the line is in the glowing zone!" (gamepad R2, touch "Tap Chop").
+  - Detail text adapts to the device: "Press E", "Tap Train" or "Press X" for training; "Hold E to chop a Stone" then "Press E when the line is in the glowing zone!" (gamepad R2, touch "Tap", a screen tap since 2026-11-15).
   - While the tutorial runs it hides `MenuButtons`, `WeatherPill`, `DiamondRockPill`, `HotStreakBar` and `TrainingHint` by taking them out of PlayerGui (`Parent = nil`) and puts them back at Done. The `TeleportBar` stays visible since 2026-10-19.
 - `Teleports` (2026-10-19, user: "use teleport buttons as much as possible"): each step has a teleport (Train/Crack/Collect → Base, Chop → Rocks, BuyGeode → Geode). When it would save at least `TeleportSavingStuds` (40) of walking, or for Rocks whenever the player is behind the `TeleportPoints.Rocks` marker (lobby side of the gateway; the nearest Stone can be closer to the base through the zone wall), the spotlight goes on that bar button, the detail reads "Click Rocks to teleport there!" ("Tap" on touch), and the ground arrows hide. Shop teleports spotlight `ShopsButton` ("Click Shops at the top!") until the fan is open, then the `GeodeOption` slot (`AuraOption` for the aura hint).
 - `Layout` keeps the pinned text under the bar while the tutorial runs: it offsets `Notifications.Container` to `NotificationGapPixels` below the bar, or below the lowest Shops fan slot while the fan is open, so the fan never covers "Click Aura to teleport there!". It leaves the text in place while Shop, GeodeStand or SellShop is open, and restores it at Done. The bar keeps DisplayOrder 0 so shop panels and the hatch reveal draw over it (a 2026-10-19 try at 11 put the bar over the panels).

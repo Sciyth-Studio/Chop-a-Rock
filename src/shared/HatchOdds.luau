@@ -1,5 +1,6 @@
 --!strict
 
+local AnimalDropConfig = require(script.Parent.Config.AnimalDropConfig)
 local GeodeConfig = require(script.Parent.Config.GeodeConfig)
 local LuckConfig = require(script.Parent.Config.LuckConfig)
 local PetConfig = require(script.Parent.Config.PetConfig)
@@ -66,6 +67,72 @@ function HatchOdds.Chances(geodeKey: string, luck: number, minRarity: string?): 
 		end
 	end
 	return chances
+end
+
+function HatchOdds.AnimalChances(zoneKey: string, luck: number): { Chance }
+	local chances: { Chance } = {}
+	local zone = AnimalDropConfig.Zones[zoneKey]
+	if not zone then
+		return chances
+	end
+	local fixed = 0
+	local restWeight = 0
+	for _, animal in zone.Animals do
+		if animal.OneIn and animal.OneIn > 0 then
+			fixed += 1 / animal.OneIn
+		else
+			restWeight += math.max(animal.RestWeight or 0, 0)
+		end
+	end
+	local rest = math.max(1 - fixed, 0)
+	local luckyShare = 0
+	local bases: { number } = {}
+	for index, animal in zone.Animals do
+		local base = if animal.OneIn and animal.OneIn > 0
+			then 1 / animal.OneIn
+			elseif restWeight > 0 then rest * math.max(animal.RestWeight or 0, 0) / restWeight
+			else 0
+		bases[index] = base
+		if index >= AnimalDropConfig.LuckyFrom then
+			luckyShare += base
+		end
+	end
+	local factor = math.max(luck, 1) * zone.ZoneLuck
+	if luckyShare > 0 and luckyShare * factor > AnimalDropConfig.MaxLuckyShare then
+		factor = AnimalDropConfig.MaxLuckyShare / luckyShare
+	end
+	local plainScale = if luckyShare < 1 then (1 - luckyShare * factor) / (1 - luckyShare) else 0
+	for index, animal in zone.Animals do
+		local scale = if index >= AnimalDropConfig.LuckyFrom then factor else plainScale
+		table.insert(chances, { PetKey = animal.PetKey, Chance = bases[index] * scale })
+	end
+	return chances
+end
+
+function HatchOdds.AnimalLuckyShare(zoneKey: string, luck: number): number
+	local share = 0
+	for index, entry in HatchOdds.AnimalChances(zoneKey, luck) do
+		if index >= AnimalDropConfig.LuckyFrom then
+			share += entry.Chance
+		end
+	end
+	return share
+end
+
+function HatchOdds.RollAnimal(random: Random, zoneKey: string, luck: number): string?
+	local roll = random:NextNumber()
+	local cumulative = 0
+	local fallback: string? = nil
+	for _, entry in HatchOdds.AnimalChances(zoneKey, luck) do
+		if entry.Chance > 0 then
+			cumulative += entry.Chance
+			fallback = entry.PetKey
+			if roll < cumulative then
+				return entry.PetKey
+			end
+		end
+	end
+	return fallback
 end
 
 function HatchOdds.LuckyShare(geodeKey: string, luck: number): number

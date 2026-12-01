@@ -20,7 +20,7 @@ If a surface carries a pattern, that pattern is PRINTED flat onto it and sits
 flush.
 
 THE ONE EXCEPTION is the ground: it may be a classic Roblox baseplate with a
-regular grid of low round studs. Studs appear on the ground only, never on the
+regular grid of small, shallow, rounded-square Roblox studs (not round LEGO studs). Studs appear on the ground only, never on the
 character, the rocks or any other object.
 
 FORMS: rocks, props and scenery are each ONE solid object, sculpted in detail as
@@ -33,35 +33,49 @@ low-poly gem.
 Some thumbnails have NO avatar at all. If the request does not mention a
 character, draw none: no avatar, no arm, no figure in the background.
 
-WHEN AN AVATAR APPEARS, IT IS ALWAYS THE BACON HAIR: the classic default Roblox avatar with the
-"Bacon Hair" hairstyle, a chunky orange-brown moulded hair shell with a swept
-fringe and spiky back. He wears a plain black hoodie, black trousers and white
-sneakers, unless the request says otherwise. If a reference image of him is
-attached, match his look exactly, but take nothing else from it (pose, camera,
-background or lighting). He is the only avatar in the image unless the request
-asks for more. His face does not need to show; the Bacon Hair is instantly
-recognisable from behind.
+WHEN AN AVATAR APPEARS, IT IS ALWAYS THE BACON HAIR, the classic default Roblox
+avatar. He is the only avatar in the image unless the request asks for more. His
+face does not need to show; the Bacon Hair is instantly recognisable from behind.
 
-A Roblox avatar is TALL AND SLIM, about three times taller than it is wide.
-Use the CLASSIC BLOCKY body type unless told otherwise:
+THE CHARACTER SHEET (the attached "CHARACTER REFERENCE" turnaround: front,
+three-quarter, side, rear three-quarter and back views, plus hair and hand
+detail; ignore its printed labels and grey background). Match his body, hair and
+clothes EXACTLY as shown, and take nothing else from it (no pose, camera,
+background or lighting). The faces on the sheet are NOT his face: never copy the
+plain smile or the grin from it. His face comes only from the attached face
+image below.
 
-- ARMS: two long straight rectangular prisms, each about as long as the torso is
-  tall and about half its width. Uniform width end to end.
-- HANDS: NONE. The arm is one unbroken block that ends in a flat square face. No
-  hand part, no wrist, no fingers, no thumb.
-- LEGS: two long rectangular prisms, same width as the arms, with a gap between.
-- TORSO: a plain rectangular box, same width at the shoulders as at the waist.
-- HEAD: a small smooth block, slightly wider than tall, sitting on the torso with
-  no neck. Roughly torso width, never oversized, never a ball.
-- FACE: a flat graphic printed on the front of the head like a sticker. Two
-  simple eyes and one simple mouth. Never sculpted.
-- HAIR: one solid moulded shell with a clean edge, never strands.
-- Clothing is printed onto the blocks or attached as simple plastic pieces. Cloth
-  never drapes, wrinkles or folds.
+HIS LOOK, as on the sheet:
+- HAIR: the Bacon Hair, a chunky orange-brown hair piece of thick, glossy,
+  layered locks, with a swept fringe over one eye and tufts sticking up at the
+  back. One solid plastic piece, never fine strands.
+- CLOTHES: an open black jacket with short sleeves over a bright blue T-shirt
+  with a dark motorcycle print, dark green speckled jeans, and white sneakers
+  with black sides. Clothing is printed onto the body or is simple plastic
+  pieces. Cloth never drapes, wrinkles or folds.
+- SKIN: plain white-grey plastic head, forearms and hands.
 
-Any of these means the character is wrong and must be rebuilt: a hand or mitten
-on a square arm, stubby limbs or a squat body, a big round head, fingers or
-thumbs, a sculpted face, tapering or muscled limbs, realistic anatomy.
+HIS BODY is the blocky Roblox build, TALL AND SLIM, about three times taller than
+it is wide:
+- ARMS: long, straight, blocky, uniform width, about as long as the torso is
+  tall.
+- HANDS: rounded C-shaped Roblox hands, like a smooth plastic toy grip. No
+  separate fingers, no thumb, no realistic hands.
+- LEGS: two long blocky legs, same width as the arms, with a gap between.
+- TORSO: a rectangular block with slightly rounded edges, as wide at the
+  shoulders as at the waist.
+- HEAD: a smooth rounded block, slightly wider than tall, roughly torso width.
+  Never oversized, never a ball.
+
+THE FACE (the attached single cartoon face on white): when his face shows, it is
+exactly this face, printed flat on the front of his head like a sticker: black
+ink lines, the same eyes, brows, mouth, tongue and tears, and nothing added.
+Never sculpted, never a realistic face, never the plain Roblox smile, never a
+different expression.
+
+Any of these means the character is wrong and must be rebuilt: a different
+outfit or hair colour, fingers or thumbs, stubby limbs or a squat body, a big
+round head, a sculpted face, tapering or muscled limbs, realistic anatomy.
 
 ### 2. ALWAYS GENERATE
 
@@ -92,9 +106,21 @@ The picture IS the canvas.
 
 ## BACKGROUND
 
+If the empty baseplate image (green studded ground, blue sky, clouds) is attached,
+match its ground, square studs, sky gradient and clouds, recoloured as the request
+asks. Take only the look from it; the camera follows the request.
+
+If a LAYOUT REFERENCE (another game's thumbnail) is attached, take ONLY its
+camera height, horizon line, figure sizes and open space. Never its action,
+characters, props, colours, text or style.
+
+If a POSE REFERENCE (a white sheet of the Bacon Hair chopping a rock in three
+panels) is attached, copy ONLY his body pose, arms and flat blade hand from the
+panel the request names. Never copy its face, rock, white background or camera.
+
 The background is a single simple Roblox baseplate scene and nothing else:
 
-- GROUND: a flat, perfectly level Roblox baseplate of low round studs in one
+- GROUND: a flat, perfectly level Roblox baseplate of small, shallow, rounded-square studs (not round LEGO studs) in one
   bright saturated colour, stretching to a low, straight horizon.
 - SKY: a plain bright sky gradient with at most a few soft rounded cartoon clouds
   near the horizon.
@@ -173,9 +199,11 @@ quotes.]
 THE SQUINT TEST: shrunk to thumb width and blurred, the subject and the action
 still read in one second.
 The background is only a studded baseplate and a sky. No scenery or props.
-No avatar unless the request names one. Any avatar is the Bacon Hair, a classic
-blocky Roblox avatar: small block head, flat printed face, box torso, LONG
-straight rectangular arms and legs ending flat with NO hands.
+No avatar unless the request names one. Any avatar is the Bacon Hair exactly as
+on the character sheet: orange-brown Bacon Hair, open black jacket over the blue
+motorcycle T-shirt, dark green jeans, white sneakers, long blocky limbs and
+rounded C-shaped Roblox hands with no fingers. His face is the attached face
+image, printed flat on his head, never the plain smile.
 Every surface is smooth plastic with no raised bumps or repeating circles, except
 the studded baseplate ground.
 HIGH DETAIL, NOT LOW POLY: bevelled edges, smooth curves and smooth shading

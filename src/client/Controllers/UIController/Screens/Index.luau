@@ -9,6 +9,7 @@ local IndexRewards = require(ReplicatedStorage.IndexRewards)
 local LuckConfig = require(ReplicatedStorage.Config.LuckConfig)
 local PetConfig = require(ReplicatedStorage.Config.PetConfig)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local PetRarity = require(ReplicatedStorage.PetRarity)
 local RockConfig = require(ReplicatedStorage.Config.RockConfig)
 local BlockButton = require(ReplicatedStorage.Utils.BlockButton)
 local ItemIcons = require(ReplicatedStorage.Utils.ItemIcons)
@@ -119,8 +120,8 @@ local function rarityOf(page: IndexConfig.Page, key: string): RarityConfig.Rarit
 	if page.Kind ~= "Pets" then
 		return nil
 	end
-	local pet = PetConfig.Pets[key]
-	return if pet then RarityConfig.Rarities[pet.Rarity] else nil
+	local rarity = PetRarity.Get(key)
+	return if rarity then RarityConfig.Rarities[rarity] else nil
 end
 
 function Index.new(context: Types.Context, gui: ScreenGui): Types.Screen

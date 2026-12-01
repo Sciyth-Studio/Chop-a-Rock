@@ -4,8 +4,11 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local IndexRewards = require(ReplicatedStorage.IndexRewards)
 local MenuButtonConfig = require(ReplicatedStorage.Config.MenuButtonConfig)
+local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
+local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
 local ViewportScale = require(ReplicatedStorage.Utils.ViewportScale)
 local Trove = require(ReplicatedStorage.Packages.Trove)
+local ShopPrices = require(script.Parent.Parent.ShopPrices)
 local Types = require(script.Parent.Parent.Types)
 
 local MenuButtons = {}
@@ -73,6 +76,99 @@ function MenuButtons.new(context: Types.Context, gui: ScreenGui): Types.Screen
 				end
 			end
 		end))
+	end
+
+	local offerSettings = MenuButtonConfig.TrainingOffer
+	local replaced = gui:FindFirstChild(offerSettings.Replaces .. MenuButtonConfig.ButtonSuffix, true)
+	local offerButton = gui:FindFirstChild(offerSettings.Button .. MenuButtonConfig.ButtonSuffix, true)
+	local offerClick = if offerButton
+		then offerButton:FindFirstChild(MenuButtonConfig.ClickButtonName)
+		else nil
+	local boost: MonetizationConfig.Boost? = nil
+	for _, candidate in MonetizationConfig.Boosts do
+		if candidate.Key == offerSettings.Key then
+			boost = candidate
+		end
+	end
+	local pass: MonetizationConfig.Pass? = nil
+	for _, candidate in MonetizationConfig.Passes do
+		if candidate.Key == offerSettings.Key then
+			pass = candidate
+		end
+	end
+	local product = if boost then boost.Products[offerSettings.BoostProductIndex] else nil
+	if
+		replaced
+		and replaced:IsA("GuiObject")
+		and offerButton
+		and offerButton:IsA("GuiObject")
+		and offerClick
+		and offerClick:IsA("GuiButton")
+		and product
+		and pass
+	then
+		local purchases = context.Controllers.PurchaseController
+		local trainingController = context.Controllers.TrainingController
+		local boostPrice = product.RobuxPrice
+		local passPrice = pass.RobuxPrice
+		ShopPrices.Watch("Product", product.ProductId, product.RobuxPrice, function(price: number)
+			boostPrice = price
+		end)
+		ShopPrices.Watch("Pass", pass.GamepassId, pass.RobuxPrice, function(price: number)
+			passPrice = price
+		end)
+
+		local fill = offerButton:FindFirstChild("Fill", true)
+		local gradient = if fill then fill:FindFirstChildOfClass("UIGradient") else nil
+		if gradient then
+			gradient.Color = RarityConfig.Rainbow
+			gradient.Rotation = 0
+		end
+
+		local function setText(name: string, text: string)
+			for _, labelName in { name, name .. "Shadow" } do
+				local label = offerButton:FindFirstChild(labelName)
+				if label and label:IsA("TextLabel") then
+					label.Text = text
+				end
+			end
+		end
+		setText("Label", offerSettings.Title)
+
+		local function isSellingPass(): boolean
+			return purchases:GetBoostSecondsLeft(offerSettings.Key) > 0
+		end
+
+		local function refreshOffer()
+			local isTraining = trainingController ~= nil and trainingController:IsTraining()
+			local isShown = isTraining and not purchases:OwnsPass(offerSettings.Key)
+			offerButton.Visible = isShown
+			replaced.Visible = not isShown
+			if not isShown then
+				return
+			end
+			local priceText = if isSellingPass()
+				then string.format(offerSettings.PassPriceFormat, ShopPrices.Format(passPrice))
+				else string.format(offerSettings.BoostPriceFormat, ShopPrices.Format(boostPrice))
+			setText(offerSettings.PriceLabelName, priceText)
+		end
+
+		trove:Connect(offerClick.Activated, function()
+			if isSellingPass() then
+				purchases:PromptPass(offerSettings.Key)
+			else
+				purchases:PromptBoost(offerSettings.Key, offerSettings.BoostProductIndex)
+			end
+		end)
+		refreshOffer()
+		trove:Add(task.spawn(function()
+			while true do
+				task.wait(offerSettings.RefreshSeconds)
+				refreshOffer()
+			end
+		end))
+	else
+		warn(`[MenuButtons] Missing training offer button in {gui:GetFullName()}`)
 	end
 
 	return {

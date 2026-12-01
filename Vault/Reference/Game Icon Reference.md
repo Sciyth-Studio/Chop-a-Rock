@@ -18,3 +18,19 @@ The thumbnail prompt is `assets/Icons/GameThumbnail/GameThumbnailPrompt.md` (202
 
 ![[Thumbnail Reference 1 vs 999999.webp]]
 Take the **structure**: a diagonal white split line, the weak version small on a green baseplate under a blue sky on the left, the maxed version huge and being sliced on the right with a purple baseplate and a sunset sky, and the numbers in the top corners. Leave out the training dummy and the sword.
+
+## Background plate
+The standalone baseplate + sky prompt (no subjects, for use as an image-gen reference) is `assets/Icons/Background/BaseplateBackgroundPrompt.md` (2026-11-15). It has a purple + sunset variant for the maxed side of split thumbnails, with the same camera and horizon height.
+
+Gotcha (2026-11-15): "low round studs" gets you big round LEGO studs with gaps between them. Describe Roblox studs as tiny, shallow, rounded SQUARES packed edge to edge (lighter top-left edge, darker bottom-right edge) and say "NOT LEGO". The first run also had only 3 clouds; ask for about 10 to 14 clouds of mixed sizes.
+The accepted plate is `assets/Icons/Background/BaseplateBackground.webp` (2026-11-15, second run): square studs and about 15 clouds. Attach it as the background reference for future icons and thumbnails.
+
+## Idea patterns (roclicks.gg, 2026-11-15)
+https://roclicks.gg/resources/thumbnails/idea-patterns lists 30 thumbnail patterns in six groups: progression, contrast/versus, scale, reward/rarity, threat, character/humour. Its rules for picking a set:
+- Round 1 covers at least one progression, versus, scale, reward and threat idea.
+- Every idea shows a real mechanic; promising things the game lacks gets demoted and players leave.
+- Titles are 4 words or fewer.
+- No two ideas share a camera and palette, because round 1 tests directions, not variations.
+- Round 2 only spins variations off the round-1 winner.
+Pattern tips: a collection grid needs one gold hero in the centre; giants need "COLOSSAL, 50x taller"; use one arrow at most; price tags stay smaller than the title.
+Round 1 ideas: `assets/Icons/GameThumbnail/ThumbnailIdeas.md`.

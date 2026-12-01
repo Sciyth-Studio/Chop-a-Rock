@@ -36,18 +36,23 @@ export type StarterEggSettings = {
 	LandedText: string,
 	ReadyNoticeText: string,
 	BagFullText: string,
+	SpotPartName: string,
 }
+
+local AnimalDropConfig = require(script.Parent.AnimalDropConfig)
+
+local isAnimal = AnimalDropConfig.DropMode == "Animal"
 
 local StarterEggConfig: StarterEggSettings = {
 	Key = "StarterEgg",
-	DisplayName = "Mystery Egg",
+	DisplayName = if isAnimal then "Mystery Rock" else "Mystery Egg",
 	MysteryText = "???",
 	ReadyText = "Ready!",
-	PromptText = "Open",
+	PromptText = if isAnimal then "Chop" else "Open",
 	PetKey = "Capybara",
 	HatchSeconds = 900,
-	ModelKey = "Model_Egg_RuinsRune",
-	Scale = 1.8,
+	ModelKey = if isAnimal then "Model_Rock_RuinsThird" else "Model_Egg_RuinsRune",
+	Scale = if isAnimal then 0.35 else 1.8,
 	ModifierKey = "Eclipsed",
 	DropRangeStuds = 120,
 	MarkerLeadSeconds = 2.5,
@@ -71,9 +76,14 @@ local StarterEggConfig: StarterEggSettings = {
 	LabelHeightStuds = 2,
 	LabelMaxDistance = 400,
 	FallingText = "Something is falling on your base...",
-	LandedText = "A Mystery Egg landed on your base! Stay 15 min to open it",
-	ReadyNoticeText = "Your Mystery Egg is ready to open!",
-	BagFullText = "Bag full! Sell Pets to open it",
+	LandedText = if isAnimal
+		then "A Mystery Rock landed on your base! Stay 15 min to chop it"
+		else "A Mystery Egg landed on your base! Stay 15 min to open it",
+	ReadyNoticeText = if isAnimal
+		then "Your Mystery Rock is ready to chop!"
+		else "Your Mystery Egg is ready to open!",
+	BagFullText = if isAnimal then "Bag full! Sell Pets to chop it" else "Bag full! Sell Pets to open it",
+	SpotPartName = "MysteryRockSpot",
 }
 
 return table.freeze(StarterEggConfig)

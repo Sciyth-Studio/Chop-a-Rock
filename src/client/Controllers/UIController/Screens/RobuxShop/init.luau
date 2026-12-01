@@ -10,7 +10,10 @@ local LuckConfig = require(ReplicatedStorage.Config.LuckConfig)
 local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
 local PetConfig = require(ReplicatedStorage.Config.PetConfig)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
+local PetRarity = require(ReplicatedStorage.PetRarity)
 local RobuxShopConfig = require(ReplicatedStorage.Config.RobuxShopConfig)
+local ShopRules = require(ReplicatedStorage.ShopRules)
 local HatchOdds = require(ReplicatedStorage.HatchOdds)
 local PetModifier = require(ReplicatedStorage.PetModifier)
 local CashPack = require(ReplicatedStorage.Utils.CashPack)
@@ -145,6 +148,18 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		end
 		local current = player:GetAttribute(LuckConfig.LuckAttribute)
 		local luck = if type(current) == "number" then current else 1
+		if PetRarity.IsAnimalMode() then
+			local zone = AnimalDropConfig.Zones[baseKey]
+			local floorAnimal = if zone then zone.Animals[AnimalDropConfig.LuckyFrom] else nil
+			local floorRarity = if floorAnimal then RarityConfig.Rarities[floorAnimal.Rarity] else nil
+			return string.format(
+				texts.AnimalLuckOdds,
+				if floorRarity then floorRarity.DisplayName else luckyFloor,
+				geode.TabName,
+				NumberFormat.Percent(HatchOdds.AnimalLuckyShare(baseKey, luck)),
+				NumberFormat.Percent(HatchOdds.AnimalLuckyShare(baseKey, luck + extraLuck))
+			)
+		end
 		return string.format(
 			texts.LuckOdds,
 			luckyFloor,
@@ -163,7 +178,25 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		return if baseKey then GeodeOrder.LuckyKey(baseKey) else nil
 	end
 
+	local function chopLuckOdds(): string?
+		if purchases:OwnsPass("LuckyChop") then
+			return luckOdds(0)
+		end
+		local current = player:GetAttribute(LuckConfig.LuckAttribute)
+		local luck = if type(current) == "number" then current else 1
+		return luckOdds(luck * (MonetizationConfig.LuckyChopMultiplier - 1))
+	end
+
+	local function gate(tray: GuiObject, flags: ShopRules.Flags)
+		table.insert(refreshers, function()
+			tray.Visible = ShopRules.Shows(flags, ShopRules.IsRestricted(player))
+		end)
+	end
+
 	local function buildLucky()
+		if ShopRules.IsAnimalMode() then
+			return
+		end
 		local tray, inner = card("LuckyCard", "Lucky", true)
 		if not tray or not inner then
 			return
@@ -245,17 +278,30 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 				< (table.find(RobuxShopConfig.ServerBoostOrder, b.Key) or 99)
 		end)
 		for _, boost in serverBoosts do
+			if boost.AnimalOnly and not ShopRules.IsAnimalMode() then
+				continue
+			end
+			local isDouble = boost.Key == RobuxShopConfig.DoubleKey
 			local paletteName = if boost.Key == "Luck"
 				then "Lime"
 				elseif boost.Key == "Cash" then "Green"
+				elseif isDouble then "Gold"
 				else "Orange"
 			local tray, inner = card("WideCard", paletteName, false)
 			if not tray or not inner then
 				continue
 			end
-			Cards.SetText(inner, "Title", string.format(texts.ServerTitle, boost.Key))
+			gate(tray, boost)
+			local blurb = if isDouble
+				then texts.DoubleServerBlurb
+				else string.format(texts.ServerBlurb, string.lower(boost.Key))
+			Cards.SetText(
+				inner,
+				"Title",
+				if isDouble then boost.DisplayName else string.format(texts.ServerTitle, boost.Key)
+			)
 			Cards.SetText(inner, "Big", string.format(texts.ServerBig, boost.Seconds // 60))
-			Cards.SetText(inner, "Blurb", string.format(texts.ServerBlurb, string.lower(boost.Key)))
+			Cards.SetText(inner, "Blurb", blurb)
 			Cards.SetText(inner, "Headline", "")
 			Cards.SetText(inner, "Ribbon", "")
 			Cards.SetIcon(inner, RobuxShopConfig.ServerBoostIcons[boost.Key] or IconConfig.ServerBadge, true)
@@ -264,9 +310,12 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			Cards.SetVisible(inner, "Worth", false)
 			details(
 				inner,
-				boost.DisplayName .. ": " .. string.format(texts.ServerBlurb, string.lower(boost.Key)),
-				if boost.Key == "Luck"
+				boost.DisplayName .. ": " .. blurb,
+				if isDouble
 					then function(): string?
+						return texts.DoubleOdds
+					end
+					elseif boost.Key == "Luck" then function(): string?
 						local endsAt = workspace:GetAttribute(
 							MonetizationConfig.ServerBoostEndsAttributePrefix .. boost.Key
 						)
@@ -296,13 +345,22 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 
 	local function buildBoosts()
 		for _, boost in MonetizationConfig.Boosts do
-			local paletteName = if boost.Key == "Cash" then "Green" else "Orange"
+			if boost.AnimalOnly and not ShopRules.IsAnimalMode() then
+				continue
+			end
+			local isDouble = boost.Key == RobuxShopConfig.DoubleKey
+			local paletteName = if boost.Key == "Cash" then "Green" elseif isDouble then "Gold" else "Orange"
 			local tray, inner = card("WideCard", paletteName, false)
 			if not tray or not inner then
 				continue
 			end
-			Cards.SetText(inner, "Title", string.format(texts.BoostTitle, boost.Key))
-			Cards.SetText(inner, "Big", texts.BoostBig)
+			gate(tray, boost)
+			Cards.SetText(
+				inner,
+				"Title",
+				if isDouble then boost.DisplayName else string.format(texts.BoostTitle, boost.Key)
+			)
+			Cards.SetText(inner, "Big", if isDouble then texts.DoubleBig else texts.BoostBig)
 			Cards.SetText(
 				inner,
 				"Blurb",
@@ -313,7 +371,13 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			Cards.SetIcon(inner, RobuxShopConfig.BoostIcons[boost.Key] or IconConfig.Clock, true)
 			Cards.SetVisible(inner, "Perks", false)
 			Cards.SetVisible(inner, "Worth", false)
-			Cards.SetVisible(inner, "DetailsButton", false)
+			if isDouble then
+				details(inner, `{boost.DisplayName}: {texts.DoubleBlurb}`, function(): string?
+					return texts.DoubleOdds
+				end)
+			else
+				Cards.SetVisible(inner, "DetailsButton", false)
+			end
 			local short = Cards.Find(inner, "AltButton")
 			local long = Cards.Find(inner, "BuyButton")
 			if short and long then
@@ -364,12 +428,14 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		return nil
 	end
 
-	local function buildVip()
-		local pass = findPass("VIP")
+	local function buildVipCard(pass: MonetizationConfig.Pass)
 		local tray, inner = card("WideCard", "Gold", true)
-		if not pass or not tray or not inner then
+		if not tray or not inner then
 			return
 		end
+		table.insert(refreshers, function()
+			tray.Visible = ShopRules.VipFor(ShopRules.IsRestricted(player)) == pass
+		end)
 		Cards.SetText(inner, "Title", texts.VipTitle)
 		Cards.SetText(inner, "Headline", texts.VipHeadline)
 		Cards.SetText(inner, "Ribbon", "")
@@ -378,12 +444,16 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		Cards.SetVisible(inner, "Big", false)
 		Cards.SetVisible(inner, "Blurb", false)
 		Cards.SetVisible(inner, "AltButton", false)
-		details(inner, `{pass.DisplayName}: {pass.Blurb}`, passLuckOdds)
+		local isLuckFree = pass.Key == MonetizationConfig.Vip.LuckFreePassKey
+		details(inner, `{pass.DisplayName}: {pass.Blurb}`, if isLuckFree then nil else passLuckOdds)
 		local perks = inner:FindFirstChild("Perks")
 		local perkTemplate = if perks then perks:FindFirstChild("PerkTemplate") else nil
 		if perks and perks:IsA("GuiObject") and perkTemplate then
 			perks.Visible = true
-			for index, perk in RobuxShopConfig.VipPerks do
+			local perkList: { { Text: string, Icon: string } } = if isLuckFree
+				then RobuxShopConfig.LuckFreeVipPerks
+				else RobuxShopConfig.VipPerks
+			for index, perk in perkList do
 				local row = perkTemplate:Clone()
 				if row:IsA("GuiObject") then
 					row.Visible = true
@@ -398,7 +468,9 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		local includes: { string } = pass.Includes or {}
 		for _, included in includes do
 			local includedPass = findPass(included)
-			separate += if includedPass then includedPass.RobuxPrice else 0
+			if included ~= MonetizationConfig.Vip.PassKey and includedPass then
+				separate += includedPass.RobuxPrice
+			end
 		end
 		Cards.SetText(inner, "Worth", Prices.Format(separate))
 		local buy = Cards.Find(inner, "BuyButton")
@@ -415,6 +487,17 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			end
 		end)
 		add(tray)
+	end
+
+	local function buildVip()
+		local plain = findPass("VIP")
+		if plain then
+			buildVipCard(plain)
+		end
+		local luckFree = findPass(MonetizationConfig.Vip.LuckFreePassKey)
+		if luckFree and luckFree.GamepassId then
+			buildVipCard(luckFree)
+		end
 	end
 
 	local function buildExclusives()
@@ -461,13 +544,14 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		end
 		local grid = gridTemplate:Clone()
 		for index, pass in MonetizationConfig.Passes do
-			if pass.Includes then
+			if pass.Includes or (pass.AnimalOnly and not ShopRules.IsAnimalMode()) then
 				continue
 			end
 			local tray, inner = card("PassCard", RobuxShopConfig.PassPalettes[pass.Key] or "Sky", false)
 			if not tray or not inner then
 				continue
 			end
+			gate(tray, pass)
 			tray.LayoutOrder = index
 			Cards.SetText(inner, "Title", pass.DisplayName)
 			Cards.SetText(inner, "Blurb", pass.Blurb)
@@ -476,7 +560,10 @@ function RobuxShop.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			details(
 				inner,
 				`{pass.DisplayName}: {pass.Blurb}`,
-				if pass.Key == "Luck" then passLuckOdds else nil
+				if pass.Key == "Luck"
+					then passLuckOdds
+					elseif pass.Key == "LuckyChop" then chopLuckOdds
+					else nil
 			)
 			local buy = Cards.Find(inner, "BuyButton")
 			onClick(buy, function()

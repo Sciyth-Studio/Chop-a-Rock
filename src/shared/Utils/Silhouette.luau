@@ -12,12 +12,13 @@ export type Saved = {
 
 local Silhouette = {}
 
-function Silhouette.Apply(model: Model): Saved
+function Silhouette.Apply(model: Model, color: Color3?): Saved
+	local tint = color or EggDropConfig.SilhouetteColor
 	local saved: Saved = { Parts = {}, Meshes = {}, Hidden = {}, Faded = {} }
 	for _, descendant in model:GetDescendants() do
 		if descendant:IsA("BasePart") then
 			saved.Parts[descendant] = { Color = descendant.Color, Material = descendant.Material }
-			descendant.Color = EggDropConfig.SilhouetteColor
+			descendant.Color = tint
 			descendant.Material = Enum.Material.SmoothPlastic
 			if descendant:IsA("MeshPart") and descendant.TextureID ~= "" then
 				saved.Meshes[descendant] = descendant.TextureID

@@ -12,6 +12,7 @@ local HotStreakConfig = require(ReplicatedStorage.Config.HotStreakConfig)
 local IndexConfig = require(ReplicatedStorage.Config.IndexConfig)
 local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local PetRarity = require(ReplicatedStorage.PetRarity)
 local RockConfig = require(ReplicatedStorage.Config.RockConfig)
 local PetSizeConfig = require(ReplicatedStorage.Config.PetSizeConfig)
 local GeodeConfig = require(ReplicatedStorage.Config.GeodeConfig)
@@ -331,7 +332,13 @@ local Commands: { [string]: Types.Handler } = {
 		end
 		local pet = PetConfig.Pets[grant.PetKey]
 		local trait = if grant.Trait then ` + {grant.Trait} {grant.TraitValue}` else ""
-		notify(context, player, `{pet.DisplayName} ({pet.Rarity}){trait}{if grant.IsNew then " New" else ""}`)
+		notify(
+			context,
+			player,
+			`{pet.DisplayName} ({PetRarity.Get(grant.PetKey) or pet.Rarity}){trait}{if grant.IsNew
+				then " New"
+				else ""}`
+		)
 	end,
 	GrantGeode = function(context: Types.Context, player: Player, _argument: string)
 		local geodeKey = zoneGeode(context, player)

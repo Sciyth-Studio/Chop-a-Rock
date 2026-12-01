@@ -3,6 +3,8 @@ description: 2026-11-05 — replaces the Robux starter pack offer. After the tut
 type: system
 updated: 2026-11-05
 ---
+
+> **Superseded 2026-11-18 by [[Remove Eggs]]:** eggs are leaving the game (approved, not built). This note describes the egg-era design until that ships.
 # Starter Egg
 
 User, 2026-11-05: "remove the starter pack offer ... the pet from that should still stay, but now after the tutorial ... an egg with a 15 min timer falls from the sky and onto the players plot. the egg is guaranteed to give the pet from the starter pack, but they have to stay 15 mins to see what it is and run my time up. egg also needs to be cool as hell and larger than normal". It's a retention hook: the free reward makes players stay 15 minutes, and they don't know what's inside.

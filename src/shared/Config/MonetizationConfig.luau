@@ -1,6 +1,9 @@
 --!strict
 
 local IconConfig = require(script.Parent.IconConfig)
+local AnimalDropConfig = require(script.Parent.AnimalDropConfig)
+
+local isAnimal = AnimalDropConfig.DropMode == "Animal"
 
 export type Pass = {
 	Key: string,
@@ -9,6 +12,11 @@ export type Pass = {
 	GamepassId: number?,
 	RobuxPrice: number,
 	Includes: { string }?,
+	LegacyGamepassIds: { number }?,
+	HasLuck: boolean?,
+	AnimalOnly: boolean?,
+	EggOnly: boolean?,
+	RestrictedOnly: boolean?,
 }
 
 export type BoostProduct = {
@@ -22,7 +30,10 @@ export type Boost = {
 	DisplayName: string,
 	Products: { BoostProduct },
 	OnlyWhileTraining: boolean?,
-	IsOnRail: boolean?,
+	HasLuck: boolean?,
+	AnimalOnly: boolean?,
+	EggOnly: boolean?,
+	RestrictedOnly: boolean?,
 }
 
 export type ServerBoost = {
@@ -31,6 +42,10 @@ export type ServerBoost = {
 	ProductId: number?,
 	RobuxPrice: number,
 	Seconds: number,
+	HasLuck: boolean?,
+	AnimalOnly: boolean?,
+	EggOnly: boolean?,
+	RestrictedOnly: boolean?,
 }
 
 export type LuckyGeodeProduct = {
@@ -133,6 +148,7 @@ export type VipBase = {
 
 export type VipSettings = {
 	PassKey: string,
+	LuckFreePassKey: string,
 	Base: VipBase,
 	ChatTag: string,
 	TagColor: string,
@@ -146,13 +162,15 @@ export type MonetizationSettings = {
 	OwnershipRetrySeconds: number,
 	PassMultiplierBonus: { [string]: number },
 	BackpackBonus: number,
+	LuckyChopMultiplier: number,
 	Boosts: { Boost },
 	BoostBonus: number,
 	BoostCapSeconds: number,
 	BoostSaveSeconds: number,
 	BoostEndsAttributePrefix: string,
 	BoostPausedAttributePrefix: string,
-	TasteBoostKey: string,
+	TastePotionKey: string,
+	TasteText: string,
 	TasteSeconds: number,
 	TasteOfferKey: string,
 	ServerBoosts: { ServerBoost },
@@ -166,6 +184,7 @@ export type MonetizationSettings = {
 	FirstLuckyOfferKey: string,
 	RandomItemsRestrictedAttribute: string,
 	SkipHatch: SkipHatchProduct,
+	GrowAll: RetryFightProduct,
 	RetryFight: RetryFightProduct,
 	StarterPack: StarterPack,
 	OfflineClaim: OfflineClaim,
@@ -182,6 +201,7 @@ export type MonetizationSettings = {
 local MonetizationConfig: MonetizationSettings = {
 	Vip = {
 		PassKey = "VIP",
+		LuckFreePassKey = "VIPNoLuck",
 		Base = {
 			PartColors = {
 				BasePlot_Floor = Color3.fromRGB(214, 198, 160),
@@ -197,7 +217,11 @@ local MonetizationConfig: MonetizationSettings = {
 				BasePlot_Pad6 = Color3.fromRGB(230, 170, 20),
 				BasePlot_Pad7 = Color3.fromRGB(230, 170, 20),
 				BasePlot_Pad8 = Color3.fromRGB(230, 170, 20),
-				BasePlot_Pen = Color3.fromRGB(214, 198, 160),
+				BasePlot_Pad9 = Color3.fromRGB(230, 170, 20),
+				BasePlot_Pad10 = Color3.fromRGB(230, 170, 20),
+				BasePlot_Pad11 = Color3.fromRGB(230, 170, 20),
+				BasePlot_Pad12 = Color3.fromRGB(230, 170, 20),
+				BasePlot_Pen = Color3.fromRGB(70, 165, 45),
 				BasePlot_PenSide = Color3.fromRGB(255, 190, 0),
 				BasePlot_FencePosts = Color3.fromRGB(255, 190, 0),
 				BasePlot_FenceRails = Color3.fromRGB(255, 190, 0),
@@ -214,9 +238,12 @@ local MonetizationConfig: MonetizationSettings = {
 		{
 			Key = "Luck",
 			DisplayName = "2x Luck",
-			Blurb = "Twice the luck on every egg you hatch",
+			Blurb = if isAnimal
+				then "Twice the chance of every rare animal"
+				else "Twice the luck on every egg you hatch",
 			GamepassId = 2052498180,
 			RobuxPrice = 299,
+			HasLuck = true,
 		},
 		{
 			Key = "Strength",
@@ -245,9 +272,32 @@ local MonetizationConfig: MonetizationSettings = {
 			Blurb = "Every pass, a VIP tag and a gold name",
 			GamepassId = 2053344170,
 			RobuxPrice = 799,
-			Includes = { "Luck", "Strength", "Cash", "Backpack" },
+			Includes = if isAnimal
+				then { "Luck", "Strength", "Cash", "Backpack", "LuckyChop" }
+				else { "Luck", "Strength", "Cash", "Backpack" },
+			HasLuck = true,
+		},
+		{
+			Key = "LuckyChop",
+			DisplayName = "Lucky Chop",
+			Blurb = "x3 luck on every Perfect and Master chop",
+			GamepassId = 2093340571,
+			RobuxPrice = 199,
+			LegacyGamepassIds = { 2053686145 },
+			HasLuck = true,
+			AnimalOnly = true,
+		},
+		{
+			Key = "VIPNoLuck",
+			DisplayName = "VIP",
+			Blurb = "2x Strength, 2x Cash, Big Backpack, a VIP tag and a gold name",
+			GamepassId = 2093796756,
+			RobuxPrice = 399,
+			Includes = { "Strength", "Cash", "Backpack", "VIP" },
+			RestrictedOnly = true,
 		},
 	},
+	LuckyChopMultiplier = 3,
 	PassAttributePrefix = "Pass",
 	OwnershipRetrySeconds = 30,
 	PassMultiplierBonus = {
@@ -268,11 +318,20 @@ local MonetizationConfig: MonetizationSettings = {
 			Key = "Strength",
 			DisplayName = "2x Strength",
 			OnlyWhileTraining = true,
-			IsOnRail = true,
 			Products = {
 				{ ProductId = 3722325242, RobuxPrice = 19, Seconds = 900 },
 				{ ProductId = 3722325247, RobuxPrice = 59, Seconds = 3600 },
 			},
+		},
+		{
+			Key = "Double",
+			DisplayName = "Double Animals",
+			Products = {
+				{ ProductId = 3734903397, RobuxPrice = 19, Seconds = 900 },
+				{ ProductId = 3734903400, RobuxPrice = 59, Seconds = 3600 },
+			},
+			HasLuck = true,
+			AnimalOnly = true,
 		},
 	},
 	BoostBonus = 1,
@@ -280,7 +339,8 @@ local MonetizationConfig: MonetizationSettings = {
 	BoostSaveSeconds = 30,
 	BoostEndsAttributePrefix = "BoostEnds",
 	BoostPausedAttributePrefix = "BoostPaused",
-	TasteBoostKey = "Strength",
+	TastePotionKey = "Luck",
+	TasteText = "Free 2x Luck!",
 	TasteSeconds = 300,
 	TasteOfferKey = "BoostTaste",
 	ServerBoosts = {
@@ -304,6 +364,16 @@ local MonetizationConfig: MonetizationSettings = {
 			ProductId = 3722325266,
 			RobuxPrice = 169,
 			Seconds = 900,
+			HasLuck = true,
+		},
+		{
+			Key = "Double",
+			DisplayName = "Server Double Animals",
+			ProductId = 3734903403,
+			RobuxPrice = 99,
+			Seconds = 900,
+			HasLuck = true,
+			AnimalOnly = true,
 		},
 	},
 	ServerBoostBonus = 1,
@@ -339,6 +409,10 @@ local MonetizationConfig: MonetizationSettings = {
 		},
 		RobuxPrice = 9,
 		PadCount = 12,
+	},
+	GrowAll = {
+		ProductId = 3731503926,
+		RobuxPrice = 29,
 	},
 	StarterPack = {
 		ProductId = 3722325285,
@@ -390,6 +464,20 @@ local MonetizationConfig: MonetizationSettings = {
 				Icon = IconConfig.Strength,
 			},
 			{
+				Source = "Server",
+				Key = "Double",
+				Text = "Server Double Animals",
+				TextStyle = "Gold",
+				Icon = IconConfig.DoubleAnimals,
+			},
+			{
+				Source = "Personal",
+				Key = "Double",
+				Text = "Double Animals",
+				TextStyle = "Gold",
+				Icon = IconConfig.DoubleAnimals,
+			},
+			{
 				Source = "Personal",
 				Key = "Cash",
 				Text = "2x Cash",
@@ -435,10 +523,14 @@ local MonetizationConfig: MonetizationSettings = {
 		{ Key = "Pass_Cash", Kind = "Pass", Target = "Cash", ProductId = 3722325310 },
 		{ Key = "Pass_Backpack", Kind = "Pass", Target = "Backpack", ProductId = 3722325315 },
 		{ Key = "Pass_VIP", Kind = "Pass", Target = "VIP", ProductId = 3722325318 },
+		{ Key = "Pass_LuckyChop", Kind = "Pass", Target = "LuckyChop", ProductId = 3734903419 },
+		{ Key = "Pass_VIPNoLuck", Kind = "Pass", Target = "VIPNoLuck", ProductId = 3734903425 },
 		{ Key = "Boost_Cash_15", Kind = "Boost", Target = "Cash", Index = 1, ProductId = 3722325325 },
 		{ Key = "Boost_Cash_60", Kind = "Boost", Target = "Cash", Index = 2, ProductId = 3722325327 },
 		{ Key = "Boost_Strength_15", Kind = "Boost", Target = "Strength", Index = 1, ProductId = 3722325334 },
 		{ Key = "Boost_Strength_60", Kind = "Boost", Target = "Strength", Index = 2, ProductId = 3722325339 },
+		{ Key = "Boost_Double_15", Kind = "Boost", Target = "Double", Index = 1, ProductId = 3734903410 },
+		{ Key = "Boost_Double_60", Kind = "Boost", Target = "Double", Index = 2, ProductId = 3734903414 },
 		{ Key = "Lucky_1", Kind = "Lucky", Target = "Lucky", Index = 2, ProductId = 3722325346 },
 		{ Key = "Lucky_3", Kind = "Lucky", Target = "Lucky", Index = 3, ProductId = 3722325351 },
 		{ Key = "Lucky_10", Kind = "Lucky", Target = "Lucky", Index = 4, ProductId = 3722325354 },

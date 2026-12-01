@@ -17,6 +17,7 @@ local Trove = require(ReplicatedStorage.Packages.Trove)
 local TextStyleConfig = require(ReplicatedStorage.Config.TextStyleConfig)
 local Typography = require(ReplicatedStorage.Utils.Typography)
 local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
+local ZoneAt = require(ReplicatedStorage.Utils.ZoneAt)
 local ZoneScale = require(ReplicatedStorage.Utils.ZoneScale)
 local Arrows = require(script.Arrows)
 local Audio = require(script.Audio)
@@ -25,6 +26,7 @@ local Hitstop = require(script.Hitstop)
 local Launch = require(script.Launch)
 local Motion = require(script.Motion)
 local Sleep = require(script.Sleep)
+local SleepMusic = require(script.SleepMusic)
 local Sequence = require(script.Sequence)
 local Wander = require(script.Wander)
 
@@ -46,6 +48,7 @@ local shownSleep: { [string]: string } = {}
 local folder: Folder? = nil
 local dataController: any = nil
 local uiController: any = nil
+local confettiController: any = nil
 local chopController: any = nil
 local musicController: any = nil
 local musicTrove: TroveInstance? = nil
@@ -185,6 +188,11 @@ local function addLabel(model: Model, zone: string, height: number)
 	gui.Adornee = adornee
 	gui.MaxDistance = EnemyConfig.LabelMaxDistance
 	local labelScale = EnemyConfig.LabelScale
+		* math.clamp(
+			height / EnemyConfig.LabelReferenceHeight,
+			EnemyConfig.LabelMinSizeScale,
+			EnemyConfig.LabelMaxSizeScale
+		)
 	gui.Size = UDim2.new(
 		gui.Size.X.Scale * labelScale,
 		gui.Size.X.Offset * labelScale,
@@ -455,6 +463,9 @@ local function onFightEnded(zone: string, result: string)
 	end
 	if result == "Won" then
 		Audio.Play(EnemyConfig.WinSoundKey)
+		if confettiController then
+			confettiController:Celebrate("GuardianWin")
+		end
 	elseif result == "Lost" then
 		Audio.Play(EnemyConfig.LoseSoundKey)
 	end
@@ -600,6 +611,9 @@ local function step(dt: number)
 			Effects.Slam(enemy.Position)
 		end
 	end
+	local here = if feet then enemies[ZoneAt(feet)] else nil
+	local isSleepingHere = here ~= nil and here.IsKnockedOut and fight == nil
+	SleepMusic.Update(isSleepingHere, if here then here.OutLeft else 0, musicController)
 end
 
 function EnemyController.GetFight(_self: any): FightView?
@@ -619,6 +633,7 @@ function EnemyController.Init(self: any, controllers: { [string]: any })
 	musicController = controllers.MusicController
 	dataController = controllers.DataController
 	uiController = controllers.UIController
+	confettiController = controllers.ConfettiController
 	chopController = controllers.ChopController
 end
 
@@ -641,6 +656,7 @@ function EnemyController.Start(self: any)
 end
 
 function EnemyController.Destroy(self: any)
+	SleepMusic.Stop()
 	stopDanger()
 	unbindInput()
 	for _, owned: any in { launchTrove, stageTrove, screensTrove, arrowTrove, musicTrove } do

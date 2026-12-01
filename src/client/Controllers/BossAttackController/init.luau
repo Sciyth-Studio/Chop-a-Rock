@@ -16,6 +16,7 @@ local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local MovementLock = require(ReplicatedStorage.Utils.MovementLock)
 local Packets = require(ReplicatedStorage.Packets)
 local Trove = require(ReplicatedStorage.Packages.Trove)
+local ScreenShake = require(ReplicatedStorage.Utils.ScreenShake)
 local Visuals = require(script.Visuals)
 
 type TroveInstance = typeof(Trove.new())
@@ -244,7 +245,7 @@ local function startAttack(boss: Model)
 		if fromFrame and alpha < 1 then
 			frame = fromFrame:Lerp(frame, eased)
 		end
-		if os.clock() < shakeUntil then
+		if os.clock() < shakeUntil and ScreenShake.IsOn() then
 			local intensity = BossFxConfig.Results.ShakeIntensity
 			frame = frame
 				* CFrame.new(

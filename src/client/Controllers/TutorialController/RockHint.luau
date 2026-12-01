@@ -1,6 +1,7 @@
 --!strict
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ChopConfig = require(ReplicatedStorage.Config.ChopConfig)
 local NumberFormat = require(ReplicatedStorage.Utils.NumberFormat)
 local SharedHint = require(ReplicatedStorage.RockHint)
 local TutorialConfig = require(ReplicatedStorage.Config.TutorialConfig)
@@ -41,7 +42,7 @@ function RockHint.View(data: any, helpers: CannonHint.Helpers): CannonHint.View
 	return {
 		Title = `Chop {rock.DisplayName}s! {SharedHint.PayoutMultiple()}x cash!`,
 		Detail = if helpers.IsNear(target)
-			then `{helpers.PromptKey(adornee, "Chop", true)} to chop!`
+			then `{helpers.PromptKey(adornee, "Chop", ChopConfig.PromptHoldSeconds > 0)} to chop!`
 			else nil,
 		Target = target,
 		Teleport = settings.TeleportId,

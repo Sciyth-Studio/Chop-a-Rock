@@ -1,6 +1,9 @@
 --!strict
 
+local AnimalDropConfig = require(script.Parent.AnimalDropConfig)
 local ShopConfig = require(script.Parent.ShopConfig)
+
+local isAnimal = AnimalDropConfig.DropMode == "Animal"
 
 export type Tab = {
 	Key: string,
@@ -32,6 +35,32 @@ export type PetsSettings = {
 	PotionStack: string,
 }
 
+local tabs: { Tab } = {
+	{
+		Key = "Pets",
+		Title = "Pets",
+		Icon = "rbxassetid://105543628272239",
+		EmptyText = if isAnimal then "No Pets yet! Chop rocks to find them" else "No Pets yet! Hatch an egg",
+		NoMatchText = "No Pets found",
+	},
+}
+if not isAnimal then
+	table.insert(tabs, {
+		Key = "Eggs",
+		Title = "Eggs",
+		Icon = "rbxassetid://88606902814397",
+		EmptyText = "No eggs! Chop rocks to find them",
+		NoMatchText = "No eggs found",
+	})
+end
+table.insert(tabs, {
+	Key = "Potions",
+	Title = "Potions",
+	Icon = "rbxassetid://136122184424656",
+	EmptyText = "No potions! Beat a boss to get some",
+	NoMatchText = "No potions found",
+})
+
 local PetsConfig: PetsSettings = {
 	Palette = {
 		Affordable = ShopConfig.Palette.Green,
@@ -42,35 +71,13 @@ local PetsConfig: PetsSettings = {
 		FieldOfView = 30,
 		CameraPadding = 0.85,
 	},
-	EmptyText = "No Pets yet! Hatch an egg",
+	EmptyText = if isAnimal then "No Pets yet! Chop rocks to find them" else "No Pets yet! Hatch an egg",
 	NoMatchText = "No Pets found",
 	TabsName = "Tabs",
 	TabPrefix = "Tab",
 	ActiveColorAttribute = "ActiveColor",
 	IdleTabColor = Color3.fromRGB(70, 70, 76),
-	Tabs = {
-		{
-			Key = "Pets",
-			Title = "Pets",
-			Icon = "rbxassetid://105543628272239",
-			EmptyText = "No Pets yet! Hatch an egg",
-			NoMatchText = "No Pets found",
-		},
-		{
-			Key = "Eggs",
-			Title = "Eggs",
-			Icon = "rbxassetid://88606902814397",
-			EmptyText = "No eggs! Chop rocks to find them",
-			NoMatchText = "No eggs found",
-		},
-		{
-			Key = "Potions",
-			Title = "Potions",
-			Icon = "rbxassetid://136122184424656",
-			EmptyText = "No potions! Beat a boss to get some",
-			NoMatchText = "No potions found",
-		},
-	},
+	Tabs = tabs,
 	PotionCountFormat = "Potions: %d",
 	PotionTimeText = "Lasts 10 min",
 	PotionStack = "potion:",

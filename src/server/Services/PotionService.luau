@@ -3,6 +3,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
 local Packets = require(ReplicatedStorage.Packets)
 local PotionConfig = require(ReplicatedStorage.Config.PotionConfig)
 local Trove = require(ReplicatedStorage.Packages.Trove)
@@ -123,6 +124,14 @@ function PotionService.LuckMultiplier(_self: any, player: Player): number
 	return if isActive(player, "Luck") then PotionConfig.LuckMultiplier else 1
 end
 
+function PotionService.DropCount(_self: any, player: Player): number
+	if AnimalDropConfig.DropMode ~= "Animal" then
+		return 1
+	end
+	local isDouble = isActive(player, "Hatch") or services.BoostService:GetBonus(player, "Double") > 0
+	return if isDouble then PotionConfig.DoubleCount else 1
+end
+
 function PotionService.FocusScale(_self: any, player: Player): number
 	return if isActive(player, "Focus") then PotionConfig.FocusScale else 1
 end
@@ -140,7 +149,7 @@ local function tick()
 			PotionConfig.SpeedSource,
 			if isActive(player, "Speed") then PotionConfig.SpeedBonus else 0
 		)
-		if isCounting(player, "Hatch") then
+		if AnimalDropConfig.DropMode ~= "Animal" and isCounting(player, "Hatch") then
 			local carry = (hatchCarry[player] or 0) + elapsed * (PotionConfig.HatchSpeed - 1)
 			local whole = math.floor(carry)
 			hatchCarry[player] = carry - whole

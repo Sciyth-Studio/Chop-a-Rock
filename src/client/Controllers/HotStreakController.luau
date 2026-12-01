@@ -10,6 +10,7 @@ local HotStreakConfig = require(ReplicatedStorage.Config.HotStreakConfig)
 local LowGraphics = require(ReplicatedStorage.Utils.LowGraphics)
 local Signal = require(ReplicatedStorage.Packages.Signal)
 local Trove = require(ReplicatedStorage.Packages.Trove)
+local ScreenShake = require(ReplicatedStorage.Utils.ScreenShake)
 
 type TroveInstance = typeof(Trove.new())
 
@@ -250,7 +251,9 @@ local function stepCameraFx()
 			1 - (elapsed - HotStreakConfig.FovPunchInSeconds) / HotStreakConfig.FovPunchOutSeconds
 		)
 	camera.FieldOfView = fx.BaseFov + fx.FovDegrees * curve
-	local decay = math.max(0, 1 - elapsed / HotStreakConfig.ShakeSeconds) * fx.ShakeStuds
+	local decay = if ScreenShake.IsOn()
+		then math.max(0, 1 - elapsed / HotStreakConfig.ShakeSeconds) * fx.ShakeStuds
+		else 0
 	fx.Applied = CFrame.new(
 		(math.random() * 2 - 1) * decay,
 		(math.random() * 2 - 1) * decay,

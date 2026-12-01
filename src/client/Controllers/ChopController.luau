@@ -26,6 +26,7 @@ local GoldenRockConfig = require(ReplicatedStorage.Config.GoldenRockConfig)
 local Signal = require(ReplicatedStorage.Packages.Signal)
 local ToolbarConfig = require(ReplicatedStorage.Config.ToolbarConfig)
 local Trove = require(ReplicatedStorage.Packages.Trove)
+local ScreenShake = require(ReplicatedStorage.Utils.ScreenShake)
 
 type TroveInstance = typeof(Trove.new())
 
@@ -121,6 +122,9 @@ local function moveCamera(target: CFrame?, seconds: number)
 end
 
 local function startShake(intensity: number, duration: number)
+	if not ScreenShake.IsOn() then
+		return
+	end
 	shakeStart = os.clock()
 	shakeIntensity = intensity
 	shakeDuration = duration
@@ -449,10 +453,13 @@ local function bindRelease()
 				return Enum.ContextActionResult.Sink
 			end
 			return Enum.ContextActionResult.Pass
-		end, true, Enum.KeyCode.E, Enum.KeyCode.Space, Enum.KeyCode.ButtonR2)
-		ContextActionService:SetTitle(RELEASE_ACTION, if isBlockRound then "Block" else "Chop")
+		end, false, Enum.KeyCode.E, Enum.KeyCode.Space, Enum.KeyCode.ButtonR2)
 		mouseRelease = UserInputService.InputBegan:Connect(function(input: InputObject, isProcessed: boolean)
-			if not isProcessed and input.UserInputType == Enum.UserInputType.MouseButton1 then
+			local inputType = input.UserInputType
+			if
+				not isProcessed
+				and (inputType == Enum.UserInputType.MouseButton1 or inputType == Enum.UserInputType.Touch)
+			then
 				press()
 			end
 		end)

@@ -21,7 +21,7 @@ PetKeyMigration.Map = table.freeze({
 	Coco = "Tiger",
 	Tiki = "Gorilla",
 	Bloomy = "Panther",
-	Drip = "Crab",
+	Drip = "Pufferfish",
 	Bubbly = "Clownfish",
 	Shelly = "Turtle",
 	Reefy = "Octopus",
@@ -32,9 +32,12 @@ PetKeyMigration.Map = table.freeze({
 	Cozy = "Reindeer",
 	Stacky = "Walrus",
 	Climby = "ArcticWolf",
-	Starry = "Yeti",
+	Starry = "WoollyMammoth",
 	Champ = "Capybara",
 	Kingy = "KingRex",
+	Crab = "Pufferfish",
+	Yeti = "WoollyMammoth",
+	Alligator = "Anaconda",
 } :: { [string]: string })
 
 local function moveCounts(counts: any)

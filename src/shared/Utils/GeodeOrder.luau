@@ -8,7 +8,12 @@ local GeodeOrder = {}
 local function sorted(isRobuxOnly: boolean): { string }
 	local keys: { string } = {}
 	for key, geode in GeodeConfig.Geodes do
-		if not geode.IsFalling and not geode.IsSecondLook and (geode.RobuxOnly == true) == isRobuxOnly then
+		if
+			not geode.IsFalling
+			and not geode.IsSecondLook
+			and not geode.BossEgg
+			and (geode.RobuxOnly == true) == isRobuxOnly
+		then
 			table.insert(keys, key)
 		end
 	end

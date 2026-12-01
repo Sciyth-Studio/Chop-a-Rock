@@ -3,6 +3,7 @@
 local HatchOdds = require(script.Parent.HatchOdds)
 local IndexConfig = require(script.Parent.Config.IndexConfig)
 local PetConfig = require(script.Parent.Config.PetConfig)
+local PetRarity = require(script.Parent.PetRarity)
 local RockConfig = require(script.Parent.Config.RockConfig)
 
 export type Claim = {
@@ -184,7 +185,10 @@ function IndexRewards.CashMultiplier(index: any): number
 end
 
 function IndexRewards.OneIn(geodeKey: string, petKey: string, luck: number): number?
-	for _, entry in HatchOdds.Chances(geodeKey, luck) do
+	local chances: { HatchOdds.Chance } = if PetRarity.IsAnimalMode()
+		then HatchOdds.AnimalChances(geodeKey, luck)
+		else HatchOdds.Chances(geodeKey, luck)
+	for _, entry in chances do
 		if entry.PetKey == petKey and entry.Chance > 0 then
 			return math.max(1, math.floor(1 / entry.Chance + 0.5))
 		end

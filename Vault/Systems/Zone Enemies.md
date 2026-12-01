@@ -81,3 +81,8 @@ Related: [[Rock Spawning]], [[Zone Geodes And Enemies]], [[Admin Panel]], [[Move
 - Pauses with the knockout during a boss fight (reads `BoostPausedGuardianOut`).
 - The "Free eggs!" boost label and its progress bar are gone (`BoostPills` no longer adds it; `Progress` frame deleted from `PillTemplate`).
 - Checked in Play with attributes set on the client: hidden 1.5 s after walking in, shown at 5 s; 0:40 = 65% green; 0:06 = red title, red fill, red timer.
+
+## Sleep music (user 2026-11-15: "use the music that plays during guardian fights but slightly calmer so the tension isn't lost under the 'i gotta hurry up before they wake up'")
+- `EnemyController/SleepMusic.luau`: while you stand in the zone (`Utils/ZoneAt`) whose Guardian you knocked out, and no fight is on, it plays a random `FightMusic` track through `Audio.StartMusic` (holds the normal music like a fight does).
+- Calm: `EnemyConfig.SleepMusic` VolumeShare 0.55, PlaybackSpeed 0.94, EQ HighGain -10 / MidGain -3. In the last `TenseSeconds` (10, same as the roll-over stage) it eases over 1.5 s to full volume, speed 1 and no EQ, so the music swells as it wakes. Leaving the zone, the Guardian waking or a fight starting fades it out (0.6 s); a fight then starts its own fight track.
+- Snores, snorts, grumbles and ticks from `Sleep.luau` still play over it. Values are first guesses; not heard or playtested.

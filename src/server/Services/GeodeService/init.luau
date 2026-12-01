@@ -4,6 +4,7 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
 local GeodeConfig = require(ReplicatedStorage.Config.GeodeConfig)
 local GeodeOrder = require(ReplicatedStorage.Utils.GeodeOrder)
 local IconConfig = require(ReplicatedStorage.Config.IconConfig)
@@ -118,6 +119,23 @@ local function lockPad(player: Player, pad: Types.Pad, seconds: number)
 	end)
 end
 
+local function promptSkip(player: Player, data: any, index: number, record: any)
+	if not HatchPads.CanSkip(data) or pausedSeconds(player, index, record) ~= nil then
+		return
+	end
+	local geode = GeodeConfig.Geodes[record.GeodeKey]
+	if geode and context.Services.PurchaseService:PromptSkipHatch(player, index, geode.TabName) then
+		local pauses = skipPauses[player]
+		if not pauses then
+			pauses = {}
+			skipPauses[player] = pauses
+		end
+		pauses[index] = os.time()
+		skipPrompts[player] = index
+		refresh(player)
+	end
+end
+
 local function onPad(plot: Model, index: number, player: Player)
 	local services = context.Services
 	local data = services.DataService:GetData(player)
@@ -150,18 +168,45 @@ local function onPad(plot: Model, index: number, player: Player)
 			services.DataService:RequestSave(player)
 			lockPad(player, pad, seconds)
 		end
-	elseif HatchPads.CanSkip(data) and pausedSeconds(player, index, record) == nil then
-		local geode = GeodeConfig.Geodes[record.GeodeKey]
-		if geode and services.PurchaseService:PromptSkipHatch(player, index, geode.TabName) then
-			local pauses = skipPauses[player]
-			if not pauses then
-				pauses = {}
-				skipPauses[player] = pauses
-			end
-			pauses[index] = os.time()
-			skipPrompts[player] = index
-			refresh(player)
+	else
+		promptSkip(player, data, index, record)
+	end
+end
+
+local function onOpenRemote(player: Player, index: number)
+	local services = context.Services
+	local data = services.DataService:GetData(player)
+	local plot = services.BaseService:GetPlot(player)
+	local record = if data and type(index) == "number" then data.HatchPads[tostring(index)] else nil
+	if
+		not record
+		or not plot
+		or not plots[plot]
+		or not plots[plot][index]
+		or not isReady(player, index, record)
+	then
+		return
+	end
+	onPad(plot, index, player)
+end
+
+local function onGrowAll(player: Player)
+	local services = context.Services
+	local data = services.DataService:GetData(player)
+	if not data or not HatchPads.CanSkip(data) then
+		return
+	end
+	local growing = {}
+	for indexText, record in data.HatchPads do
+		local index = tonumber(indexText)
+		if index and not isReady(player, index, record) and pausedSeconds(player, index, record) == nil then
+			table.insert(growing, index)
 		end
+	end
+	if #growing == 1 then
+		promptSkip(player, data, growing[1], data.HatchPads[tostring(growing[1])])
+	elseif #growing > 1 then
+		services.PurchaseService:PromptGrowAll(player)
 	end
 end
 
@@ -255,6 +300,10 @@ local function setupPlot(plot: Model)
 	if plots[plot] then
 		return
 	end
+	if AnimalDropConfig.DropMode == "Animal" then
+		plots[plot] = {}
+		return
+	end
 	local pads = HatchPads.Setup(plot)
 	plots[plot] = pads
 	for index, pad in pads do
@@ -292,6 +341,9 @@ function GeodeService.GrantGeodes(
 	end
 	context.Services.DataService:RequestSave(player)
 	refresh(player)
+	if AnimalDropConfig.DropMode == "Animal" then
+		context.Services.EggMigrationService:Queue(player)
+	end
 	return true
 end
 
@@ -341,6 +393,10 @@ function GeodeService.GetPadSpot(_self: any, player: Player, index: number): Att
 	return if pad then pad.Spot else nil
 end
 
+function GeodeService.GetLuck(_self: any, player: Player): number
+	return Luck.Total(context, player)
+end
+
 function GeodeService.HasBagRoom(_self: any, player: Player): boolean
 	local data = context.Services.DataService:GetData(player)
 	if not data then
@@ -365,6 +421,26 @@ function GeodeService.SkipHatch(_self: any, player: Player, padIndex: number, zo
 		pauses[padIndex] = nil
 	end
 	context.Services.DataService:Set(player, { "HatchPads", tostring(padIndex), "ReadyAt" }, os.time())
+	refresh(player)
+	return true
+end
+
+function GeodeService.GrowAll(_self: any, player: Player): boolean
+	local data = context.Services.DataService:GetData(player)
+	if not data then
+		return false
+	end
+	local now = os.time()
+	local pauses = skipPauses[player]
+	for indexText, record in data.HatchPads do
+		local index = tonumber(indexText)
+		if index and record.ReadyAt > now then
+			if pauses then
+				pauses[index] = nil
+			end
+			context.Services.DataService:Set(player, { "HatchPads", indexText, "ReadyAt" }, now)
+		end
+	end
 	refresh(player)
 	return true
 end
@@ -513,6 +589,8 @@ function GeodeService.Start(_self: any)
 			luckyZones[player] = baseKey
 		end
 	end))
+	trove:Add(Packets.GrowAllEggs.OnServerEvent:Connect(onGrowAll))
+	trove:Add(Packets.OpenHatchPad.OnServerEvent:Connect(onOpenRemote))
 	trove:Add(Players.PlayerRemoving:Connect(function(player: Player)
 		revealUntil[player] = nil
 		luckyZones[player] = nil

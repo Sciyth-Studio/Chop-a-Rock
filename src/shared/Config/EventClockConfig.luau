@@ -1,5 +1,7 @@
 --!strict
 
+local AnimalDropConfig = require(script.Parent.AnimalDropConfig)
+
 export type Event = {
 	Key: string,
 	Weight: number,
@@ -18,16 +20,18 @@ export type EventClockSettings = {
 	Clocks: { Clock },
 }
 
+local weatherEvents: { Event } = { { Key = "Weather", Weight = 60 } }
+if AnimalDropConfig.DropMode ~= "Animal" then
+	table.insert(weatherEvents, { Key = "GeodeFall", Weight = 40 })
+end
+
 local EventClockConfig: EventClockSettings = {
 	Clocks = {
 		{
 			Name = "Weather",
 			PeriodSeconds = 300,
 			OffsetSeconds = 0,
-			Events = {
-				{ Key = "Weather", Weight = 60 },
-				{ Key = "GeodeFall", Weight = 40 },
-			},
+			Events = weatherEvents,
 			KeyAttribute = "WeatherClockEvent",
 			AtAttribute = "WeatherClockAt",
 		},

@@ -3,7 +3,9 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
 local AssetRegistry = require(ReplicatedStorage.AssetRegistry)
+local AsModel = require(ReplicatedStorage.Utils.AsModel)
 local ChopConfig = require(ReplicatedStorage.Config.ChopConfig)
 local HatchRevealConfig = require(ReplicatedStorage.Config.HatchRevealConfig)
 local HatchTiming = require(ReplicatedStorage.HatchTiming)
@@ -12,6 +14,7 @@ local Packets = require(ReplicatedStorage.Packets)
 local PetConfig = require(ReplicatedStorage.Config.PetConfig)
 local PromptStat = require(ReplicatedStorage.Utils.PromptStat)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local PetRarity = require(ReplicatedStorage.PetRarity)
 local StarterEggConfig = require(ReplicatedStorage.Config.StarterEggConfig)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 
@@ -45,7 +48,27 @@ local function notify(player: Player, message: string)
 	)
 end
 
+local function rockSpotOf(player: Player): CFrame?
+	local plot = services.BaseService:GetPlot(player)
+	local part = if plot then plot:FindFirstChild(StarterEggConfig.SpotPartName, true) else nil
+	if not part or not part:IsA("BasePart") then
+		warn(
+			`[StarterEggService] No {StarterEggConfig.SpotPartName} part in {plot and plot:GetFullName() or "the base"}`
+		)
+		return nil
+	end
+	local top = part.CFrame * CFrame.new(0, part.Size.Y / 2, 0)
+	local look = top.LookVector * Vector3.new(1, 0, 1)
+	if look.Magnitude < 0.01 then
+		look = Vector3.new(0, 0, -1)
+	end
+	return CFrame.lookAt(top.Position, top.Position + look.Unit)
+end
+
 local function spotOf(player: Player): CFrame?
+	if AnimalDropConfig.DropMode == "Animal" then
+		return rockSpotOf(player)
+	end
 	local data = services.DataService:GetData(player)
 	if not data then
 		return nil
@@ -134,7 +157,7 @@ local function open(player: Player)
 	egg.IsOpening = true
 	refreshPrompt(egg)
 	local revealDelay = ChopConfig.SlowMoPreImpactSeconds
-	local revealSeconds = HatchTiming.RevealSeconds(pet.Rarity)
+	local revealSeconds = HatchTiming.RevealSeconds(PetRarity.Get(StarterEggConfig.PetKey) or pet.Rarity)
 	local grant = services.PetService:Grant(player, StarterEggConfig.PetKey, nil, revealDelay + revealSeconds)
 	if not grant then
 		egg.IsOpening = false
@@ -163,7 +186,7 @@ local function open(player: Player)
 			spot,
 			StarterEggConfig.Key,
 			grant.PetKey,
-			table.find(RarityConfig.Order, pet.Rarity) or 1,
+			table.find(RarityConfig.Order, PetRarity.Get(grant.PetKey) or pet.Rarity) or 1,
 			grant.IsNew,
 			grant.Trait or "",
 			grant.Modifier or "",
@@ -179,13 +202,12 @@ local function open(player: Player)
 end
 
 local function buildModel(player: Player, egg: Egg, spot: CFrame, landsAt: number): boolean
-	local asset = AssetRegistry.get(StarterEggConfig.ModelKey)
-	if not asset:IsA("Model") then
-		asset:Destroy()
+	local built = AsModel(AssetRegistry.get(StarterEggConfig.ModelKey))
+	if not built then
 		warn(`[StarterEggService] Asset "{StarterEggConfig.ModelKey}" is not a Model`)
 		return false
 	end
-	local model = asset :: Model
+	local model = built
 	local part = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart", true)
 	if not part then
 		model:Destroy()
@@ -210,7 +232,9 @@ local function buildModel(player: Player, egg: Egg, spot: CFrame, landsAt: numbe
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "StarterEggPrompt"
 	prompt.ActionText = StarterEggConfig.PromptText
-	prompt.ObjectText = PromptStat.Egg(StarterEggConfig.DisplayName, StarterEggConfig.HatchSeconds)
+	prompt.ObjectText = if PetRarity.IsAnimalMode()
+		then StarterEggConfig.DisplayName
+		else PromptStat.Egg(StarterEggConfig.DisplayName, StarterEggConfig.HatchSeconds)
 	prompt.HoldDuration = 0
 	prompt.Style = Enum.ProximityPromptStyle.Custom
 	prompt.MaxActivationDistance = StarterEggConfig.PromptRangeStuds

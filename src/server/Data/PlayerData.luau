@@ -3,6 +3,8 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local CannonHint = require(ReplicatedStorage.CannonHint)
 local PedestalConfig = require(ReplicatedStorage.Config.PedestalConfig)
+local AutoSell = require(ReplicatedStorage.AutoSell)
+local SettingsConfig = require(ReplicatedStorage.Config.SettingsConfig)
 local PetKeyMigration = require(script.Parent.PetKeyMigration)
 local TrainingConfig = require(ReplicatedStorage.Config.TrainingConfig)
 local Tutorial = require(ReplicatedStorage.Tutorial)
@@ -145,6 +147,8 @@ PlayerData.Template = {
 		LowGraphics = false,
 		Notifications = true,
 		AutoEquip = true,
+		ScreenShake = true,
+		AutoSellUpTo = 0,
 	},
 	Tutorial = Tutorial.NewState(),
 	Hints = {},
@@ -349,7 +353,8 @@ function PlayerData.Validate(data: any): boolean
 		end
 		for name, value in data.Settings do
 			local isVolume = finite(value) and value >= 0 and value <= 1
-			if type(name) ~= "string" or (type(value) ~= "boolean" and not isVolume) then
+			local isLevel = name == SettingsConfig.AutoSellKey and AutoSell.LevelOf(value) == value
+			if type(name) ~= "string" or (type(value) ~= "boolean" and not isVolume and not isLevel) then
 				return false
 			end
 		end
@@ -505,6 +510,7 @@ function PlayerData.Migrate(data: any)
 		settings.Volume = nil
 		settings.Music = nil
 		settings.SoundEffects = nil
+		settings.AutoSell = nil
 	end
 end
 

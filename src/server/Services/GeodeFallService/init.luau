@@ -3,6 +3,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
 local IconConfig = require(ReplicatedStorage.Config.IconConfig)
 local ChopConfig = require(ReplicatedStorage.Config.ChopConfig)
 local GeodeConfig = require(ReplicatedStorage.Config.GeodeConfig)
@@ -322,6 +323,9 @@ function GeodeFallService.IsActive(_self: any): boolean
 end
 
 function GeodeFallService.Spawn(_self: any, player: Player?): (boolean, string)
+	if AnimalDropConfig.DropMode == "Animal" then
+		return false, GeodeFallConfig.OffText
+	end
 	local position = if player then rootPosition(player) else nil
 	local zone = if position then services.RockService:GetZoneAt(position) else nil
 	return startFall(if zone and GeodeConfig.Geodes[zone] then zone else nil, nil)

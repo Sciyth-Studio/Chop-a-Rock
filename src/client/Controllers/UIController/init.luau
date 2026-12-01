@@ -2,6 +2,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
 local UIFeelConfig = require(ReplicatedStorage.Config.UIFeelConfig)
 local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local Typography = require(ReplicatedStorage.Utils.Typography)
@@ -20,11 +21,10 @@ local modules: { [string]: Types.ScreenModule } = {
 	GuardianBar = require(script.Screens.GuardianBar),
 	TrainingHint = require(script.Screens.TrainingHint),
 	TrainingMinigame = require(script.Screens.TrainingMinigame),
+	RockBreak = require(script.Screens.RockBreak),
 	Shop = require(script.Screens.Shop),
 	CannonShop = require(script.Screens.CannonShop),
 	EnemyFight = require(script.Screens.EnemyFight),
-	EggRetry = require(script.Screens.EggRetry),
-	EggDrop = require(script.Screens.EggDrop),
 	Index = require(script.Screens.Index),
 	ActivePets = require(script.Screens.ActivePets),
 	Pets = require(script.Screens.Pets),
@@ -51,7 +51,17 @@ local modules: { [string]: Types.ScreenModule } = {
 	LoadingCover = require(script.Screens.LoadingCover),
 }
 
-local UIController = { Name = "UIController", ModalChanged = Signal.new() :: Signal.Signal<boolean> }
+if AnimalDropConfig.DropMode == "Egg" then
+	modules.EggRetry = require(script.Screens.EggRetry)
+	modules.EggDrop = require(script.Screens.EggDrop)
+	modules.GrowingEggs = require(script.Screens.GrowingEggs)
+end
+
+local UIController = {
+	Name = "UIController",
+	ModalChanged = Signal.new() :: Signal.Signal<boolean>,
+	ItemPopup = Signal.new() :: Signal.Signal<string, string, number>,
+}
 local registry: { [string]: any } = {}
 local screens: { [string]: Types.Screen } = {}
 local guis: { [string]: ScreenGui } = {}

@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local AssetRegistry = require(ReplicatedStorage.AssetRegistry)
+local AsModel = require(ReplicatedStorage.Utils.AsModel)
 local GeodeConfig = require(ReplicatedStorage.Config.GeodeConfig)
 local HatchRevealConfig = require(ReplicatedStorage.Config.HatchRevealConfig)
 local NumberFormat = require(ReplicatedStorage.Utils.NumberFormat)
@@ -39,13 +40,12 @@ function Scene.Build(spot: Attachment, geodeKey: string): Types.Scene?
 	if not modelKey then
 		return nil
 	end
-	local asset = AssetRegistry.get(modelKey)
-	if not asset:IsA("Model") then
-		asset:Destroy()
+	local built = AsModel(AssetRegistry.get(modelKey))
+	if not built then
 		warn(`[HatchController] Asset "{modelKey}" is not a Model`)
 		return nil
 	end
-	local model = asset :: Model
+	local model = built
 	if isStarter then
 		model:ScaleTo(StarterEggConfig.Scale)
 	end
@@ -114,12 +114,16 @@ end
 function Scene.Pop(scene: Types.Scene, color: Color3)
 	scene.Model.Parent = nil
 	scene.Highlight.Adornee = nil
+	Scene.Burst(scene.Anchor, color)
+end
+
+function Scene.Burst(anchor: BasePart, color: Color3)
 	local asset = AssetRegistry.get(HatchRevealConfig.BurstKey)
 	if not asset:IsA("Attachment") then
 		asset:Destroy()
 		return
 	end
-	asset.Parent = scene.Anchor
+	asset.Parent = anchor
 	for _, descendant in asset:GetDescendants() do
 		if descendant:IsA("ParticleEmitter") then
 			descendant.Color = ColorSequence.new(color)
@@ -138,7 +142,7 @@ local function findLabel(root: Instance, name: string): TextLabel?
 	return nil
 end
 
-local function addLabel(scene: Types.Scene, hatch: Types.Hatch, topHeight: number)
+function Scene.AddLabel(folder: Instance, origin: CFrame, hatch: Types.Hatch, topHeight: number)
 	local asset = AssetRegistry.get(HatchRevealConfig.LabelKey)
 	if not asset:IsA("BillboardGui") then
 		asset:Destroy()
@@ -156,10 +160,10 @@ local function addLabel(scene: Types.Scene, hatch: Types.Hatch, topHeight: numbe
 	anchor.Transparency = 1
 	anchor.Size = Vector3.one
 	anchor.CFrame = CFrame.new(
-		scene.Origin.Position
+		origin.Position
 			+ Vector3.new(0, topHeight + HatchRevealConfig.LabelGapStuds + gui.Size.Y.Scale / 2, 0)
 	)
-	anchor.Parent = scene.Folder
+	anchor.Parent = folder
 	gui.Adornee = anchor
 	gui.MaxDistance = HatchRevealConfig.LabelMaxDistance
 
@@ -247,7 +251,7 @@ function Scene.ShowPet(scene: Types.Scene, hatch: Types.Hatch): Types.ShownPet?
 	model:PivotTo(facing)
 	local box, size = model:GetBoundingBox()
 	local bottom = box.Position.Y - size.Y / 2
-	addLabel(scene, hatch, size.Y)
+	Scene.AddLabel(scene.Folder, scene.Origin, hatch, size.Y)
 	model.Parent = scene.Folder
 	local shown: Types.ShownPet =
 		{ Model = model, Scale = scale, Facing = facing, Lift = position.Y - bottom }

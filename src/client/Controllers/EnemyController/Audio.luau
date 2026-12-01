@@ -47,10 +47,10 @@ function Audio.Muffle(sound: Sound)
 	}):Play()
 end
 
-function Audio.StartMusic(trove: TroveInstance, musicController: any): Sound?
+function Audio.StartMusic(trove: TroveInstance, musicController: any, volumeShare: number?): (Sound?, number)
 	local choices = tracks()
 	if #choices == 0 then
-		return nil
+		return nil, 0
 	end
 	trove:Add(musicController:Hold())
 	local track = choices[math.random(1, #choices)]
@@ -69,7 +69,7 @@ function Audio.StartMusic(trove: TroveInstance, musicController: any): Sound?
 	sound.Parent = SoundService
 	sound:Play()
 	local fadeIn = TweenInfo.new(EnemyConfig.MusicFadeInSeconds)
-	TweenService:Create(sound, fadeIn, { Volume = track.Volume }):Play()
+	TweenService:Create(sound, fadeIn, { Volume = track.Volume * (volumeShare or 1) }):Play()
 	trove:Add(function()
 		local fadeOut =
 			TweenService:Create(sound, TweenInfo.new(EnemyConfig.MusicFadeOutSeconds), { Volume = 0 })
@@ -78,7 +78,7 @@ function Audio.StartMusic(trove: TroveInstance, musicController: any): Sound?
 		end)
 		fadeOut:Play()
 	end)
-	return sound
+	return sound, track.Volume
 end
 
 function Audio.Play(key: string)

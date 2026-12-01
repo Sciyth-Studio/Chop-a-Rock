@@ -13,6 +13,7 @@ local Packets = require(ReplicatedStorage.Packets)
 local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 local VFXEmit = require(ReplicatedStorage.VFX.Emit) :: any
+local ScreenShake = require(ReplicatedStorage.Utils.ScreenShake)
 local Effects = require(script.Parent.Effects)
 
 type TroveInstance = typeof(Trove.new())
@@ -346,6 +347,9 @@ local function tickWarnings(trove: TroveInstance, part: BasePart, isEnded: () ->
 end
 
 local function shakeCamera(position: Vector3)
+	if not ScreenShake.IsOn() then
+		return
+	end
 	local character = Players.LocalPlayer.Character
 	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
 	local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil

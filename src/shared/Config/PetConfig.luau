@@ -9,6 +9,7 @@ export type Pet = {
 	IncomeRule: string?,
 	IncomeMultiplier: number?,
 	AuraKey: string?,
+	BossPet: boolean?,
 }
 
 export type Trait = {
@@ -138,10 +139,10 @@ local PetConfig: PetSettings = {
 			ModelKey = "Model_Pet_Panther",
 			MoneyPerSecond = 1152000,
 		},
-		Crab = {
-			DisplayName = "Crab",
+		Pufferfish = {
+			DisplayName = "Pufferfish",
 			Rarity = "Common",
-			ModelKey = "Model_Pet_Crab",
+			ModelKey = "Model_Pet_Pufferfish",
 			MoneyPerSecond = 409600,
 		},
 		Clownfish = {
@@ -204,10 +205,10 @@ local PetConfig: PetSettings = {
 			ModelKey = "Model_Pet_ArcticWolf",
 			MoneyPerSecond = 629145600,
 		},
-		Yeti = {
-			DisplayName = "Yeti",
+		WoollyMammoth = {
+			DisplayName = "Woolly Mammoth",
 			Rarity = "Secret",
-			ModelKey = "Model_Pet_Yeti",
+			ModelKey = "Model_Pet_WoollyMammoth",
 			MoneyPerSecond = 3145728000,
 		},
 		Frog = {
@@ -234,10 +235,10 @@ local PetConfig: PetSettings = {
 			ModelKey = "Model_Pet_Beaver",
 			MoneyPerSecond = 14173392077,
 		},
-		Alligator = {
-			DisplayName = "Alligator",
+		Anaconda = {
+			DisplayName = "Anaconda",
 			Rarity = "Legendary",
-			ModelKey = "Model_Pet_Alligator",
+			ModelKey = "Model_Pet_Anaconda",
 			MoneyPerSecond = 35433480192,
 		},
 		Hydra = {
@@ -396,6 +397,36 @@ local PetConfig: PetSettings = {
 			ModelKey = "Model_Pet_Capybara",
 			MoneyPerSecond = 100,
 			Exclusive = true,
+		},
+		BigCroc = {
+			DisplayName = "Big Croc",
+			Rarity = "Secret",
+			ModelKey = "Model_Pet_BigCroc",
+			MoneyPerSecond = 100,
+			Exclusive = true,
+			IncomeRule = "BestTimes",
+			IncomeMultiplier = 1.5,
+			BossPet = true,
+		},
+		BoulderCrab = {
+			DisplayName = "Boulder Crab",
+			Rarity = "Secret",
+			ModelKey = "Model_Pet_BoulderCrab",
+			MoneyPerSecond = 100,
+			Exclusive = true,
+			IncomeRule = "BestTimes",
+			IncomeMultiplier = 1.5,
+			BossPet = true,
+		},
+		FrostYeti = {
+			DisplayName = "Frost Yeti",
+			Rarity = "Secret",
+			ModelKey = "Model_Pet_FrostYeti",
+			MoneyPerSecond = 100,
+			Exclusive = true,
+			IncomeRule = "BestTimes",
+			IncomeMultiplier = 1.5,
+			BossPet = true,
 		},
 		KingRex = {
 			DisplayName = "King Rex",

@@ -16,6 +16,8 @@ local SplitModel = require(ReplicatedStorage.Utils.SplitModel)
 local StatsService = require(script.Parent.StatsService)
 local TrainingStands = require(ReplicatedStorage.Utils.TrainingStands)
 local Minigame = require(script.Minigame)
+local RockBreak = require(script.RockBreak)
+local RockBreakConfig = require(ReplicatedStorage.Config.RockBreakConfig)
 local Stands = require(script.Stands)
 local Upgrade = require(script.Upgrade)
 
@@ -42,7 +44,11 @@ type Training = {
 local trainings: { [Player]: Training } = {}
 local strengthCarry: { [Player]: number } = {}
 local minigames: { [Player]: Minigame.Session } = {}
+local rockBreaks: { [Player]: RockBreak.Session } = {}
 local brokenBoards: { [BasePart]: true } = {}
+local boardPlots: { [BasePart]: Model } = {}
+local armed: { [Player]: boolean } = {}
+local lastAutoCheck = 0
 
 local boardPush: SplitModel.Push = {
 	OutwardStuds = TrainingConfig.BoardSplitOutwardStuds,
@@ -216,6 +222,8 @@ local function stopTraining(player: Player)
 	end
 	trainings[player] = nil
 	minigames[player] = nil
+	rockBreaks[player] = nil
+	armed[player] = false
 	training.ReleaseSpeed()
 	local _, humanoid = playerRootAndHumanoid(player)
 	if humanoid and humanoid.Parent then
@@ -254,6 +262,7 @@ local function startTraining(player: Player, board: BasePart, plot: Model?)
 	humanoid.JumpPower = 0
 	humanoid.JumpHeight = 0
 	services.PetService:PutAway(player)
+	rockBreaks[player] = RockBreak.new(os.clock())
 	Packets.TrainingStarted:FireClient(player)
 end
 
@@ -280,8 +289,52 @@ local function addTrainingStrength(player: Player, reps: number): (number, numbe
 	return after - before, after
 end
 
+local function flatDistance(a: Vector3, b: Vector3): number
+	return Vector2.new(a.X - b.X, a.Z - b.Z).Magnitude
+end
+
+-- Walking up to your own base's board starts training, so phone players don't need the prompt.
+-- A player is armed only after being further than AutoRearmStuds from it, so spawning next to the
+-- board or stopping while standing there doesn't start it again straight away.
+local function checkAutoStart()
+	for _, player in Players:GetPlayers() do
+		if trainings[player] then
+			continue
+		end
+		local root = playerRootAndHumanoid(player)
+		if not root then
+			armed[player] = false
+			continue
+		end
+		local nearest: BasePart? = nil
+		local nearestDistance = math.huge
+		for board, plot in boardPlots do
+			if board.Parent and services.BaseService:GetOwner(plot) == player then
+				local distance = flatDistance(root.Position, board.Position)
+				if distance < nearestDistance then
+					nearest = board
+					nearestDistance = distance
+				end
+			end
+		end
+		if not nearest then
+			continue
+		end
+		if nearestDistance > TrainingConfig.AutoRearmStuds then
+			armed[player] = true
+		elseif armed[player] and nearestDistance <= TrainingConfig.AutoStartStuds then
+			armed[player] = false
+			startTraining(player, nearest, boardPlots[nearest])
+		end
+	end
+end
+
 local function tick()
 	local now = os.clock()
+	if TrainingConfig.AutoStart and now - lastAutoCheck >= TrainingConfig.AutoCheckSeconds then
+		lastAutoCheck = now
+		checkAutoStart()
+	end
 	if now - lastStandCheck >= TrainingConfig.StandCheckSeconds then
 		lastStandCheck = now
 		for _, plot in CollectionService:GetTagged(PLOT_TAG) do
@@ -304,6 +357,10 @@ local function tick()
 		local session = minigames[player]
 		if session then
 			Minigame.Step(player, session, now)
+		end
+		local rockSession = rockBreaks[player]
+		if rockSession then
+			RockBreak.Step(player, rockSession, now)
 		end
 		if now - training.LastChopClock >= TrainingConfig.ChopIntervalSeconds then
 			training.LastChopClock = now
@@ -329,6 +386,12 @@ local function setupBoard(instance: Instance)
 		return
 	end
 	local plot = findPlot(part)
+	if plot then
+		boardPlots[part] = plot
+		part.Destroying:Connect(function()
+			boardPlots[part] = nil
+		end)
+	end
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "TrainingPrompt"
 	prompt.ActionText = "Train"
@@ -404,8 +467,21 @@ function TrainingService.Start(_self: any)
 		stopTraining(player)
 	end))
 
+	trove:Add(Packets.TrainingRockTap.OnServerEvent:Connect(function(player: Player, id: number)
+		local rockSession = rockBreaks[player]
+		if not rockSession or not trainings[player] or type(id) ~= "number" then
+			return
+		end
+		local multiplier = RockBreak.Tap(rockSession, id, os.clock())
+		if not multiplier then
+			return
+		end
+		local gain = addTrainingStrength(player, multiplier * RockBreakConfig.BonusRepsPerMultiplier)
+		Packets.TrainingRockGain:FireClient(player, id, gain)
+	end))
+
 	Packets.TrainingMinigameOpen.OnServerInvoke = function(player: Player)
-		if not trainings[player] then
+		if not TrainingMinigameConfig.Enabled or not trainings[player] then
 			return false
 		end
 		local session = minigames[player]
@@ -453,6 +529,8 @@ function TrainingService.Start(_self: any)
 		trainings[player] = nil
 		strengthCarry[player] = nil
 		minigames[player] = nil
+		rockBreaks[player] = nil
+		armed[player] = nil
 	end))
 end
 
@@ -464,6 +542,7 @@ function TrainingService.Destroy(_self: any)
 	Packets.TrainingMinigameOpen.OnServerInvoke = nil
 	trove:Clean()
 	table.clear(minigames)
+	table.clear(rockBreaks)
 	table.clear(trainings)
 	table.clear(brokenBoards)
 end

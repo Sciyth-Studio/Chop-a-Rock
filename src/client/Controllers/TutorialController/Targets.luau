@@ -3,6 +3,7 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
 local GeodeConfig = require(ReplicatedStorage.Config.GeodeConfig)
 local PedestalConfig = require(ReplicatedStorage.Config.PedestalConfig)
 local TrainingConfig = require(ReplicatedStorage.Config.TrainingConfig)
@@ -121,8 +122,8 @@ local function shopPad(screen: string): Target?
 	return nil
 end
 
-local function nearestZoneGeode(): Target?
-	local folder = workspace:FindFirstChild(ZoneGeodeConfig.FolderName)
+local function nearestIn(folderName: string, arriveStuds: number): Target?
+	local folder = workspace:FindFirstChild(folderName)
 	local from = rootPosition()
 	if not folder or not from then
 		return nil
@@ -145,7 +146,7 @@ local function nearestZoneGeode(): Target?
 		Position = position,
 		Goal = standOff(position, from),
 		Adornee = nearest :: Instance,
-		ArriveStuds = ZoneGeodeConfig.PromptRangeStuds,
+		ArriveStuds = arriveStuds,
 	}
 end
 
@@ -197,7 +198,10 @@ function Targets.For(step: number, data: any): Target?
 	elseif Tutorial.IsChopping(step) then
 		return nearestRock(TutorialConfig.FirstChopRockKey)
 	elseif step == Tutorial.GetGeode then
-		return nearestZoneGeode() or nearestRock(TutorialConfig.FirstChopRockKey)
+		local drop = if Tutorial.IsAnimalMode()
+			then nearestIn(AnimalDropConfig.FolderName, AnimalDropConfig.PromptRangeStuds)
+			else nearestIn(ZoneGeodeConfig.FolderName, ZoneGeodeConfig.PromptRangeStuds)
+		return drop or nearestRock(TutorialConfig.FirstChopRockKey)
 	elseif step == Tutorial.Place or step == Tutorial.Open then
 		return hatchPad(data)
 	end

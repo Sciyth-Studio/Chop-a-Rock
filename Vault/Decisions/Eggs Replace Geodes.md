@@ -2,6 +2,8 @@
 description: 2026-11-05 - two egg models per zone replace the geodes; built and switched over in all ten zones, playtested by Claude, not committed; plan in EggModelsPlan.md.
 type: decision
 ---
+
+> **Superseded 2026-11-18 by [[Remove Eggs]]:** eggs are leaving the game (approved, not built). This note describes the egg-era design until that ships.
 # Eggs replace geodes (2026-11-05)
 
 The user asked for two egg models per zone to replace the geodes. The plan is `EggModelsPlan.md`: 20 eggs, each dressed from a rock in its zone, purely visual.

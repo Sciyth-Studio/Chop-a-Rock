@@ -240,10 +240,11 @@ function BoostService.Start(_self: any)
 			return
 		end
 		services.DataService:Set(player, { "Offers", offerKey }, true)
-		local boost = boostsByKey[MonetizationConfig.TasteBoostKey]
-		if boost then
-			BoostService:AddPersonal(player, boost.Key, MonetizationConfig.TasteSeconds)
-		end
+		BoostService:AddPersonal(
+			player,
+			PotionConfig.BoostKey(MonetizationConfig.TastePotionKey),
+			MonetizationConfig.TasteSeconds
+		)
 	end))
 	lastTick = os.clock()
 	lastSave = lastTick

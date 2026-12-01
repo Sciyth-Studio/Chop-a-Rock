@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local IntroConfig = require(ReplicatedStorage.Config.IntroConfig)
+local ScreenShake = require(ReplicatedStorage.Utils.ScreenShake)
 
 export type Shot = (elapsed: number) -> CFrame
 
@@ -63,6 +64,9 @@ function Shots.Set(state: State, shot: Shot)
 end
 
 function Shots.Shake(state: State, studs: number, seconds: number)
+	if not ScreenShake.IsOn() then
+		return
+	end
 	local now = state.Clock()
 	state.ShakeStuds = studs
 	state.ShakeStarts = now

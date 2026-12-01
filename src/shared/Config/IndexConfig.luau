@@ -83,19 +83,19 @@ local IndexConfig: IndexSettings = {
 					Key = "Ocean",
 					DisplayName = "Ocean",
 					GeodeKey = "Ocean",
-					Entries = { "Crab", "Clownfish", "Turtle", "Octopus", "Shark", "Narwhal" },
+					Entries = { "Pufferfish", "Clownfish", "Turtle", "Octopus", "Shark", "Narwhal" },
 				},
 				{
 					Key = "Snow",
 					DisplayName = "Snow",
 					GeodeKey = "Snow",
-					Entries = { "Penguin", "Seal", "Reindeer", "Walrus", "ArcticWolf", "Yeti" },
+					Entries = { "Penguin", "Seal", "Reindeer", "Walrus", "ArcticWolf", "WoollyMammoth" },
 				},
 				{
 					Key = "Swamp",
 					DisplayName = "Swamp",
 					GeodeKey = "Swamp",
-					Entries = { "Frog", "Duck", "Snail", "Beaver", "Alligator", "Hydra" },
+					Entries = { "Frog", "Duck", "Snail", "Beaver", "Anaconda", "Hydra" },
 				},
 				{
 					Key = "Savanna",

@@ -15,6 +15,7 @@ local Packets = require(ReplicatedStorage.Packets)
 local PedestalSlots = require(ReplicatedStorage.PedestalSlots)
 local PetConfig = require(ReplicatedStorage.Config.PetConfig)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local PetRarity = require(ReplicatedStorage.PetRarity)
 local RarityRibbon = require(ReplicatedStorage.Utils.RarityRibbon)
 local PetModifier = require(ReplicatedStorage.PetModifier)
 local PetSize = require(ReplicatedStorage.PetSize)
@@ -289,8 +290,9 @@ function Pets.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			return
 		end
 		local pet = PetConfig.Pets[stack.Key]
-		local rarity = RarityConfig.Rarities[pet.Rarity]
-		paintRarity(pet.Rarity, if rarity then rarity.DisplayName else pet.Rarity)
+		local rarityKey = PetRarity.Get(stack.Key) or pet.Rarity
+		local rarity = RarityConfig.Rarities[rarityKey]
+		paintRarity(rarityKey, if rarity then rarity.DisplayName else rarityKey)
 		setText(detailName, stack.Name)
 		if detailSize then
 			local isSized = PetSize.IsShown(stack.Size)

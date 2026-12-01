@@ -16,7 +16,7 @@ local Tutorial = require(ReplicatedStorage.Tutorial)
 local Typography = require(ReplicatedStorage.Utils.Typography)
 local ZoneGeodeConfig = require(ReplicatedStorage.Config.ZoneGeodeConfig)
 local ZoneScale = require(ReplicatedStorage.Utils.ZoneScale)
-local Silhouette = require(script.Silhouette)
+local Silhouette = require(ReplicatedStorage.Utils.Silhouette)
 
 type TroveInstance = typeof(Trove.new())
 type ClientGeode = {

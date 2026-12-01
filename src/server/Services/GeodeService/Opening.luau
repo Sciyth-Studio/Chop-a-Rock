@@ -11,6 +11,7 @@ local HatchTiming = require(ReplicatedStorage.HatchTiming)
 local Packets = require(ReplicatedStorage.Packets)
 local PetConfig = require(ReplicatedStorage.Config.PetConfig)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local PetRarity = require(ReplicatedStorage.PetRarity)
 local Tutorial = require(ReplicatedStorage.Tutorial)
 local TutorialConfig = require(ReplicatedStorage.Config.TutorialConfig)
 local Effects = require(script.Parent.Effects)
@@ -77,9 +78,8 @@ function Opening.Open(
 		return nil
 	end
 	local revealDelay = ChopConfig.SlowMoPreImpactSeconds
-	local hatchedPet = PetConfig.Pets[petKey]
-	local equipDelay = revealDelay
-		+ HatchTiming.RevealSeconds(if hatchedPet then hatchedPet.Rarity else RarityConfig.Order[1])
+	local hatchedRarity = PetRarity.Get(petKey)
+	local equipDelay = revealDelay + HatchTiming.RevealSeconds(hatchedRarity or RarityConfig.Order[1])
 	local grant = services.PetService:Grant(
 		player,
 		petKey,
@@ -92,7 +92,8 @@ function Opening.Open(
 		return nil
 	end
 	local pet = PetConfig.Pets[grant.PetKey]
-	local rarity = RarityConfig.Rarities[pet.Rarity]
+	local rarityKey = PetRarity.Get(grant.PetKey) or pet.Rarity
+	local rarity = RarityConfig.Rarities[rarityKey]
 	print(
 		`[GeodeService] {player.Name} opened {geodeKey}: luck={string.format("%.2f", luck)}, pet={grant.PetKey}, new={grant.IsNew}`
 	)
@@ -104,7 +105,7 @@ function Opening.Open(
 			pad.Spot,
 			geodeKey,
 			grant.PetKey,
-			table.find(RarityConfig.Order, pet.Rarity) or 1,
+			table.find(RarityConfig.Order, rarityKey) or 1,
 			grant.IsNew,
 			grant.Trait or "",
 			grant.Modifier or "",
@@ -112,7 +113,7 @@ function Opening.Open(
 		)
 	end)
 	if rarity.Announce then
-		task.delay(revealDelay + HatchTiming.RevealSeconds(pet.Rarity), function()
+		task.delay(revealDelay + HatchTiming.RevealSeconds(rarityKey), function()
 			for _, other in Players:GetPlayers() do
 				services.NotificationService:Notify(
 					other,
@@ -123,7 +124,7 @@ function Opening.Open(
 			end
 		end)
 	end
-	return revealDelay + HatchTiming.RevealSeconds(pet.Rarity) + HatchRevealConfig.PetShowSeconds
+	return revealDelay + HatchTiming.RevealSeconds(rarityKey) + HatchRevealConfig.PetShowSeconds
 end
 
 return Opening

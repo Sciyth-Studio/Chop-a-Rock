@@ -11,6 +11,9 @@ local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
 local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local Packets = require(ReplicatedStorage.Packets)
 local Trove = require(ReplicatedStorage.Packages.Trove)
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
+local AnimalReveal = require(script.AnimalReveal)
+local Tutorial = require(ReplicatedStorage.Tutorial)
 local Scene = require(script.Scene)
 local Types = require(script.Types)
 
@@ -24,10 +27,13 @@ local HatchController = { Name = "HatchController" }
 
 local trove = Trove.new()
 local active: { [Attachment]: Reveal } = {}
+local grounded: { [number]: AnimalReveal.Shown } = {}
 
 local function easeOut(alpha: number): number
 	return 1 - (1 - alpha) * (1 - alpha)
 end
+
+local registry: { [string]: any } = {}
 
 local function backOut(alpha: number): number
 	local overshoot = 1.70158
@@ -130,6 +136,9 @@ local function play(spot: Attachment, hatch: Types.Hatch)
 		if isOwner then
 			LocalSound.Play(rarity.SoundKey)
 			flash()
+			if registry.ConfettiController then
+				registry.ConfettiController:CelebrateHatch(hatch.Rarity, hatch.Size, hatch.PetKey)
+			end
 		end
 		local shown = Scene.ShowPet(scene, hatch)
 		if shown then
@@ -152,16 +161,32 @@ local function play(spot: Attachment, hatch: Types.Hatch)
 	Scene.Destroy(scene)
 end
 
+local function canTake(): boolean
+	local chop = registry.ChopController
+	local data = registry.DataController
+	if chop and chop:IsMinigameActive() then
+		return false
+	end
+	return data == nil or Tutorial.CanTakeGeode(Tutorial.StepOf(data:Get({ "Tutorial" })))
+end
+
 function HatchController.IsPlaying(_self: any): boolean
 	for _, reveal in active do
 		if reveal.IsOwn then
 			return true
 		end
 	end
+	for _, shown in grounded do
+		if not shown.IsRevealed and not shown.IsGone then
+			return true
+		end
+	end
 	return false
 end
 
-function HatchController.Init(_self: any, _registry: { [string]: any }) end
+function HatchController.Init(_self: any, controllers: { [string]: any })
+	registry = controllers
+end
 
 function HatchController.Start(_self: any)
 	trove:Add(
@@ -197,6 +222,113 @@ function HatchController.Start(_self: any)
 			end
 		)
 	)
+	local folder = Instance.new("Folder")
+	folder.Name = AnimalDropConfig.FolderName
+	folder.Parent = workspace
+	trove:Add(folder)
+	local animalContext: AnimalReveal.Context = {
+		Folder = folder,
+		IsOwn = function(): boolean
+			return true
+		end,
+		Flash = flash,
+		Celebrate = function(rarity: string, size: string?, petKey: string)
+			if registry.ConfettiController then
+				registry.ConfettiController:CelebrateHatch(rarity, size, petKey)
+			end
+		end,
+		Notify = function(message: string)
+			if registry.NotificationController then
+				registry.NotificationController:Notify("Event", message)
+			end
+		end,
+		Take = function(id: number)
+			Packets.AnimalTake:Fire(id)
+		end,
+		Root = function(): BasePart?
+			local character = Players.LocalPlayer.Character
+			local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+			return if root and root:IsA("BasePart") then root else nil
+		end,
+		CanTake = canTake,
+	}
+	local function refreshAnimals()
+		local isEnabled = canTake()
+		for _, shown in grounded do
+			if shown.Prompt then
+				shown.Prompt.Enabled = isEnabled
+			end
+		end
+		local chop = registry.ChopController
+		local enemy = registry.EnemyController
+		local isFighting = chop ~= nil
+			and chop:IsMinigameActive()
+			and enemy ~= nil
+			and enemy:GetFight() ~= nil
+		folder.Parent = if isFighting then nil else workspace
+	end
+	if registry.ChopController then
+		trove:Add(registry.ChopController.ActiveChanged:Connect(refreshAnimals))
+	end
+	if registry.DataController then
+		trove:Add(registry.DataController:Observe({ "Tutorial", "Step" }, refreshAnimals))
+	end
+	trove:Add(function()
+		for _, shown in grounded do
+			shown.Trove:Destroy()
+		end
+		table.clear(grounded)
+	end)
+	trove:Add(
+		Packets.AnimalDropped.OnClientEvent:Connect(
+			function(
+				id: number,
+				zone: string,
+				petKey: string,
+				rarityIndex: number,
+				position: Vector3,
+				origin: Vector3,
+				luck: number,
+				isNew: boolean,
+				modifier: string,
+				size: string,
+				isGround: boolean
+			)
+				local rarity = RarityConfig.Order[rarityIndex]
+				if not rarity then
+					return
+				end
+				local shown = AnimalReveal.Play(animalContext, {
+					Id = id,
+					Zone = zone,
+					PetKey = petKey,
+					Rarity = rarity,
+					Position = position,
+					Origin = origin,
+					Luck = luck,
+					IsNew = isNew,
+					Modifier = if modifier ~= "" then modifier else nil,
+					Size = if size ~= "" then size else nil,
+					IsGround = isGround,
+				})
+				if shown and isGround then
+					grounded[id] = shown
+				end
+			end
+		)
+	)
+	trove:Add(Packets.AnimalRemoved.OnClientEvent:Connect(function(id: number, isTaken: boolean)
+		local shown = grounded[id]
+		grounded[id] = nil
+		if not shown then
+			return
+		end
+		if isTaken then
+			AnimalReveal.Hop(animalContext, shown)
+		else
+			AnimalReveal.RunAway(shown)
+		end
+	end))
 end
 
 function HatchController.Destroy(_self: any)

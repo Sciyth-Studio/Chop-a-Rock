@@ -1,6 +1,7 @@
 --!strict
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local AnimalDropConfig = require(ReplicatedStorage.Config.AnimalDropConfig)
 local TutorialConfig = require(ReplicatedStorage.Config.TutorialConfig)
 
 export type State = {
@@ -53,6 +54,33 @@ Tutorial.Titles = {
 }
 
 Tutorial.PlacePetTitle = "Place your Pet!"
+
+Tutorial.AnimalTitles = {
+	[Tutorial.GetGeode] = "Grab your Pet!",
+	[Tutorial.Open] = Tutorial.PlacePetTitle,
+}
+
+Tutorial.AnimalFunnel = {
+	[Tutorial.GetGeode] = "GrabAnimal",
+	[Tutorial.Place] = "TakeAnimalHome",
+	[Tutorial.Open] = "PlaceAnimal",
+}
+
+function Tutorial.IsAnimalMode(): boolean
+	return AnimalDropConfig.DropMode == "Animal"
+end
+
+function Tutorial.TitleOf(step: number): string?
+	return if Tutorial.IsAnimalMode()
+		then Tutorial.AnimalTitles[step] or Tutorial.Titles[step]
+		else Tutorial.Titles[step]
+end
+
+function Tutorial.FunnelName(step: number): string?
+	return if Tutorial.IsAnimalMode()
+		then Tutorial.AnimalFunnel[step] or Tutorial.Funnel[step]
+		else Tutorial.Funnel[step]
+end
 
 function Tutorial.NewState(): State
 	return { Step = Tutorial.Train, Taps = 0, Furthest = 0 }

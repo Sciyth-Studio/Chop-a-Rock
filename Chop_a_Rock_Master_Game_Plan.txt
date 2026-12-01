@@ -1141,3 +1141,16 @@ DECISION LOG
     Streak alive but don't build it. Diamond and Rush rocks scale with the zone and can't be overkilled.
   - Payouts don't change. Far-zone loading is a playtest call; the user may add a camera pan over the zones after the
     first intro cutscene.
+2026-11-18 — Eggs removed; animals come straight out of rocks (§02, §07, §10; RemoveEggsPlan.md, vault [[Remove Eggs]]):
+  - Every rock break gives an animal; only which animal is random (the user turned down a random chance of getting
+    one at all). Chop skill, Master and Golden raise luck, not count. Not built; numbers [PLAYTEST] until Balance
+    Model v19.
+  - Rarity ladder: new Mythic and Divine tiers, later zones shift up the ladder, the top two animals show "1 in N"
+    odds, luck multiplies each rare animal's chance with no group cap so "2x Luck" is really 2x.
+  - Removed: eggs, hatch pads, hatch timers, the Guardian fight (kept dormant), retries, Geode Fall, Lucky Eggs,
+    Skip Hatch, Grow All, Retry Fight, the base upgrade hatch perk. Starter Egg becomes the Mystery Rock; the Boss
+    Chest gives the boss Pet. Auto-sell added, free.
+  - Robux: Double Animals boost and Lucky Chop pass (x3 luck on Perfect and Master breaks, 199, in VIP). Auto Open
+    owners get Lucky Chop. Players with paid random items restricted get a luck-free VIP and no luck products.
+  - Real save migration: owned eggs hatch on join with their own odds and luck. Ships with the "Chop Rocks For
+    Animals" rename and thumbnails.

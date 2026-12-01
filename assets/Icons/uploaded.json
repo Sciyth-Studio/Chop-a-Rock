@@ -514,5 +514,101 @@
   "Geode/RuinsB": {
     "hash": "e805d7247112b4124776c660960c28fa9fa0f19d83acf5b47b759cbb99566207",
     "id": "rbxassetid://80186197506235"
+  },
+  "Pet/Pufferfish": {
+    "hash": "583e2d478fd8f4cb42ae4a19999ca9bb9e5c9778cf907dd6381d2fa31a70302a",
+    "id": "rbxassetid://121349202813877"
+  },
+  "Pet/WoollyMammoth": {
+    "hash": "cd4c39bf544e5d444f485a9d3ffe1416c0ebacfe271dbea35b203c71697cf86a",
+    "id": "rbxassetid://75556132992747"
+  },
+  "Pet/Anaconda": {
+    "hash": "3664f85c58e7dcf20f74a0b57a21942486269995d16bbc924f810a9187702afc",
+    "id": "rbxassetid://133691402769930"
+  },
+  "Pet/BigCroc": {
+    "hash": "c94be5aa186a121139ff7011d40e130aceac0cbf8430cf4ec4b57f100c37237d",
+    "id": "rbxassetid://119393575405327"
+  },
+  "Pet/BoulderCrab": {
+    "hash": "f98b23fd84808889f8635f1cce40f920b1691e951bf50b9ed60040baa3be2b97",
+    "id": "rbxassetid://95863499235356"
+  },
+  "Pet/FrostYeti": {
+    "hash": "1dc0d83fd769bc4520d2c33c3a73186289cc5c9ce0d99b61041fe0ef7919d077",
+    "id": "rbxassetid://74259957373431"
+  },
+  "Geode/BossBigCroc": {
+    "hash": "720d7f3172085422daa108e23bfcd79534c5a3447c6268b1f9da6167db4cf1fd",
+    "id": "rbxassetid://100031289625570"
+  },
+  "Geode/BossBoulderCrab": {
+    "hash": "a2a4146b3ffa83b284f551c529de330327635905ca7e3ac1c51449188ac69694",
+    "id": "rbxassetid://90970003159433"
+  },
+  "Geode/BossFrostYeti": {
+    "hash": "f808f4a8f8e72b78295fff8bacc8b56e2375f9b092278424404e1621cfc57d18",
+    "id": "rbxassetid://96285128535692"
+  },
+  "Rock/SwampFirst": {
+    "hash": "dc2fbfdd1d004fc3c94e30378b88c2d077eb46605dfcb89eda98daeddf16f417",
+    "id": "rbxassetid://128221625000303"
+  },
+  "Rock/SwampSecond": {
+    "hash": "c56723093f3b809edf7c638eaefd44fa85824230c3dd3846b865e2574f886dab",
+    "id": "rbxassetid://73219141587239"
+  },
+  "Rock/SwampThird": {
+    "hash": "016820cfeb66c876c64a0321747a57255696a9a71f14ba05937c29ad676f542f",
+    "id": "rbxassetid://73753715102202"
+  },
+  "Rock/SavannaFirst": {
+    "hash": "8e5825d7ce80d55846c92350e3363a874c672fc5e4a28f264ceaba6fc8e19c24",
+    "id": "rbxassetid://136200997945389"
+  },
+  "Rock/SavannaSecond": {
+    "hash": "4a0fb5389917c9c0839e0b86d9471937d5c306c1a9de880eb26456136d1f4ac9",
+    "id": "rbxassetid://74393907570103"
+  },
+  "Rock/SavannaThird": {
+    "hash": "e4bf85c614a82882a190bb3de75584f7a991a749be25a2a2777feb92bd9ab8b6",
+    "id": "rbxassetid://99260249360726"
+  },
+  "Rock/BambooFirst": {
+    "hash": "8def6b33c8643e7908a2ba8ac348b59fc9f8500d5a3dc815aa1a0a7a72b5ef71",
+    "id": "rbxassetid://82204105850960"
+  },
+  "Rock/BambooSecond": {
+    "hash": "fb3f89d9660c0c0ccfe98a3417c223bf213edb3bfd9038d305f79f2aa9ebc435",
+    "id": "rbxassetid://89199481539873"
+  },
+  "Rock/BambooThird": {
+    "hash": "b0d4968e2a18079e8bd784b800eee87c195476ea8bf8851c7f20dbf3a7b7fa61",
+    "id": "rbxassetid://129311202569049"
+  },
+  "Rock/VolcanoFirst": {
+    "hash": "c1f6fdd8eb3b86d9e82bd4f8b9aa82815c0ad6f5a40468f32d80c9518f623309",
+    "id": "rbxassetid://78496938723997"
+  },
+  "Rock/VolcanoSecond": {
+    "hash": "3d4c6fe1e1f330b576bf654aa493ad26b2bc327bd2d5927e3d27730b34954b29",
+    "id": "rbxassetid://80300101009335"
+  },
+  "Rock/VolcanoThird": {
+    "hash": "81056e4341309400728d4ddf333d6a5d3a5fa54c956e6ab4222303cc00a4ec4a",
+    "id": "rbxassetid://86572649601117"
+  },
+  "Rock/RuinsFirst": {
+    "hash": "f00fec73f193dd20b9ace55c589bbfc26165367f2875172f5ffca0c978581123",
+    "id": "rbxassetid://120369344936703"
+  },
+  "Rock/RuinsSecond": {
+    "hash": "017cf71566ab0eb9f0e7aa84fe144e8b280720008fdf7098843032ef9b07366a",
+    "id": "rbxassetid://111427076695115"
+  },
+  "Rock/RuinsThird": {
+    "hash": "145ca655b158508db789fba24e8231966a12444a219b9d6810d859a55fb48f1f",
+    "id": "rbxassetid://106168890675316"
   }
 }

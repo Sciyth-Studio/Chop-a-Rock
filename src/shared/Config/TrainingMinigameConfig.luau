@@ -1,6 +1,7 @@
 --!strict
 
 export type MinigameSettings = {
+	Enabled: boolean,
 	BoardKind: number,
 	BombKind: number,
 	BonusRepsPerSlice: number,
@@ -65,6 +66,7 @@ export type MinigameSettings = {
 }
 
 local TrainingMinigameConfig: MinigameSettings = {
+	Enabled = false,
 	BoardKind = 1,
 	BombKind = 2,
 	BonusRepsPerSlice = 0.5,

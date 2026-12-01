@@ -6,6 +6,7 @@ local IconConfig = require(ReplicatedStorage.Config.IconConfig)
 local NotificationConfig = require(ReplicatedStorage.Config.NotificationConfig)
 local NumberFormat = require(ReplicatedStorage.Utils.NumberFormat)
 local RockConfig = require(ReplicatedStorage.Config.RockConfig)
+local ScaleConfig = require(ReplicatedStorage.Config.ScaleConfig)
 local ZoneBannerConfig = require(ReplicatedStorage.Config.ZoneBannerConfig)
 local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local ViewportScale = require(ReplicatedStorage.Utils.ViewportScale)
@@ -84,6 +85,11 @@ end
 
 function Notifications.new(context: Types.Context, gui: ScreenGui): Types.Screen
 	local trove = Trove.new()
+	for _, descendant in gui:GetDescendants() do
+		if descendant:IsA("UIScale") and descendant.Name == ScaleConfig.ScaleName then
+			descendant:SetAttribute(ScaleConfig.MinScaleAttribute, NotificationConfig.MinScreenScale)
+		end
+	end
 	ViewportScale.Bind(gui, trove)
 	local container = findChild(gui, "Container", "Frame")
 	local template = findChild(gui, "Template", "Frame")

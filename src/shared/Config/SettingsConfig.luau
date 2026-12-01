@@ -7,13 +7,22 @@ export type SettingsSettings = {
 	MaxVolumePercent: number,
 	VolumeStepPercent: number,
 	LowGraphicsAttribute: string,
+	ScreenShakeAttribute: string,
 	LowGraphicsEmitScale: number,
+	AutoSellRow: string,
+	AutoSellKey: string,
+	AutoSellToggle: string,
+	AutoSellOffText: string,
+	EggModePanelHeight: number,
 	TopbarImage: string,
 	TopbarCaption: string,
+	TopbarOrder: number,
+	TopbarAlignment: string,
+	TopbarImageScale: number,
 }
 
 local SettingsConfig: SettingsSettings = {
-	Toggles = { "LowGraphics", "Notifications", "AutoEquip" },
+	Toggles = { "LowGraphics", "Notifications", "AutoEquip", "ScreenShake" },
 	Sliders = { "MusicVolume", "SoundEffectsVolume" },
 	SoundSliders = {
 		MusicVolume = "Music",
@@ -22,9 +31,18 @@ local SettingsConfig: SettingsSettings = {
 	MaxVolumePercent = 100,
 	VolumeStepPercent = 10,
 	LowGraphicsAttribute = "LowGraphics",
+	ScreenShakeAttribute = "ScreenShake",
 	LowGraphicsEmitScale = 0.4,
-	TopbarImage = "rbxasset://textures/ui/Settings/MenuBarIcons/GameSettingsTab.png",
+	AutoSellRow = "AutoSellRow",
+	AutoSellKey = "AutoSellUpTo",
+	AutoSellToggle = "AutoSellToggle",
+	AutoSellOffText = "Off",
+	EggModePanelHeight = 520,
+	TopbarImage = "rbxassetid://129560734755623",
 	TopbarCaption = "Settings",
+	TopbarOrder = 2,
+	TopbarAlignment = "Left",
+	TopbarImageScale = 0.62,
 }
 
 return table.freeze(SettingsConfig)
