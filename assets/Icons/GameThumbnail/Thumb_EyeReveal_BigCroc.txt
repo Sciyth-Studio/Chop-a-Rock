@@ -1,0 +1,33 @@
+You are a professional Roblox thumbnail artist. Generate one finished Roblox game thumbnail. Do not reply with questions, an explanation or a description: generate the image.
+
+ATTACHED IMAGES, IN ORDER:
+1. The Bacon Hair chopping, seen from the side. Copy him exactly: his body, hair, clothes, smug grin and his chopping pose (deep lunge, forward lean, chopping arm driven steeply down, other arm pulled back to his hip). Copy only him, not his small rock or the white background.
+2. The Big Croc boss six-view reference sheet. Match its eye, brow, colours and shapes exactly.
+
+THE STORY: A GIANT ROCK IS REALLY THE BIG CROC BOSS HIDDEN INSIDE, AND HE HAS JUST CHIPPED AWAY ENOUGH STONE TO UNCOVER ITS EYE.
+
+EXACT LAYOUT. Positions are percent of the image width (x, from the left) and height (y, from the top). Follow them closely:
+
+1. THE GIANT ROCK fills the bottom of the image and runs off the left, right and bottom edges, close to the camera: one enormous light-grey boulder with dark outlines and smooth bevelled stone. Its TOP EDGE is a long, gently rising slope against the sky: at y 61% at the left edge, y 45% at x 25%, y 43% at x 40%, y 37% at x 60%, y 32% at x 75%, and y 29% at the right edge. Everything below that line is rock.
+
+2. THE BACON HAIR stands ON the top edge of the rock, slightly left of centre: his body spans x 29% to 51% and y 1% to 48%, so he is about HALF the image height tall, big and close to the camera, with his feet planted on the rock's top edge at about y 46%. He is in EXACTLY the chopping pose from attached image 1, turned to face right toward the hole: deep lunge, torso leaning hard forward, chopping arm driven steeply down so the flat blade edge of his hand strikes the stone at the top-left rim of the hole (around x 47%, y 47%), other arm pulled back to his hip, with a few small grey stone chips flying off. Body, hair, clothes and smug grin exactly as in attached image 1. He has not noticed the eye yet.
+
+3. THE HOLE AND THE EYE, on the right: a big patch of the grey stone has been chipped away, with jagged broken edges and a thick dark outline, spanning x 42% to 82% and y 45% to 90%. Inside it the Big Croc boss is uncovered: chunky bright green scaly skin, with ONE giant eye exactly like the boss on the attached sheet, its eye spanning x 53% to 78% and y 55% to 82%: a white eye with a dark outline and a big black pupil with a small white square highlight, under a heavy, angry, slanted dark-green brow ridge along the top of the hole. The eye is wide open and glaring up at him.
+
+4. THE SNOUT PATCH, on the left, to balance the picture: a second, smaller chipped patch spanning x 9% to 26% and y 63% to 88%, also with jagged edges and a dark outline, showing more bright green scaly croc skin with one dark nostril, so the croc's head clearly lies under the whole rock, snout to the left and eye to the right.
+
+5. ACTION MARKS: three short, bold, white, wedge-shaped marks flick out from the right side of the eye, at x 81% to 90% and y 49% to 68%, as if the eye just snapped open.
+
+SKY: a plain bright blue sky with a few soft white clouds low behind the rock. No other scenery, props, particles or sparkles.
+
+CAMERA: close and slightly low, looking a little up at him, so the rock fills the frame under his feet.
+
+TEXT: none. No words, numbers, labels or logos anywhere.
+
+STYLE:
+A premium, professionally rendered Roblox thumbnail, bright and saturated. HIGH DETAIL, NOT LOW POLY: bevelled edges, smooth curves and smooth shading everywhere, never faceted or flat-shaded. Surfaces are smooth plastic and stone. One main light, soft sky light and soft contact shadows. No bloom, haze, depth-of-field blur, lens flares or vignettes.
+
+SIZE: 16:9 landscape, 1920 x 1080 pixels, filled edge to edge with no border.
+
+FINAL CHECK:
+Shrunk to thumb size and blurred, it still reads in one second as "a giant crocodile is hiding inside this rock and he's chopping it out". The big grinning Bacon Hair stands on the rock in the upper left-centre, about half the image tall, chopping; the glaring croc eye in the chipped hole on the right is about the same size as him. Blue sky, no text.

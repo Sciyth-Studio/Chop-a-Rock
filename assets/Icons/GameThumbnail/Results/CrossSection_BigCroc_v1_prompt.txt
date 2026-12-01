@@ -1,0 +1,38 @@
+You are a professional Roblox thumbnail artist. Generate one finished Roblox game thumbnail. Do not reply with questions, an explanation or a description: generate the image.
+
+ATTACHED IMAGES, IN ORDER:
+1. The Bacon Hair chopping, seen from the side. Copy him exactly: his body, hair, clothes, smug grin and his chopping pose (deep lunge, forward lean, chopping arm driven steeply down, other arm pulled back to his hip). Copy only him, not his small rock or the white background.
+2. The Big Croc boss six-view reference sheet. Match it exactly from every side.
+
+THE IDEA: a cut-away cross-section of a massive rock, like a diagram. He chops on top of it, and deep inside it the giant Big Croc is buried.
+
+CONTRAST IS THE MOST IMPORTANT RULE. There are three clearly different brightness levels:
+- the ROCK is very LIGHT: pale, almost white-grey stone;
+- the POCKET inside it is very DARK: near-black charcoal shadow;
+- the BIG CROC is BRIGHT and SATURATED: vivid lime green, brightly lit, standing out sharply against the dark pocket.
+Never let the croc and the rock be the same brightness.
+
+EXACT LAYOUT. Positions are percent of the image width (x, from the left) and height (y, from the top). Follow them closely:
+
+1. THE SURFACE: the flat top of the massive rock is a straight horizontal line across the whole image at y 21%. Above it is a plain bright blue sky with a few soft white clouds. Below it, everything is the rock, cut away flat like a slice through a cake so we see its inside: pale, almost white-grey stone with darker grey cracks and chunky block lines, smooth and bevelled, with dark outlines. Right above the pocket the surface dips into a shallow chipped notch, at x 43% to 53%, down to y 28%.
+
+2. THE BACON HAIR stands on the surface at the TOP LEFT: his body spans x 18% to 36% and y 1% to 21%, small, with his feet on the surface line. He is in EXACTLY the chopping pose from attached image 1, facing right: deep lunge, torso leaning hard forward, chopping arm driven steeply down so the flat blade edge of his hand strikes the surface, with small pale stone chips flying and a thin crack running down from his hand into the rock. Body, hair, clothes and smug grin exactly as in attached image 1.
+
+3. THE POCKET: a big rounded hollow inside the rock on the RIGHT, spanning x 40% to 100% and y 28% to 100%, running off the right and bottom edges. Its inside is very dark, near-black charcoal, with a thin faint warm-gold glow just along its rim.
+
+4. THE BIG CROC BOSS fills the pocket: its body spans x 42% to 98% and y 31% to 99%, about two thirds of the image height, curled up asleep, head on the right, tail curling along the bottom. It looks exactly like the attached sheet: long chunky VIVID LIME-GREEN body, a row of darker green spikes along its back and tail, a bright yellow-green underside and jaw lined with white teeth, glowing bright orange plates on its shoulders and hips, eyes shut under heavy green brows. It is brightly lit from the front so it glows against the dark pocket, with a thin bright rainbow outline all around it as a rarity highlight.
+
+5. TEXT ON THE LEFT, inside the pale rock, left-aligned, both very large and bold with a thick dark navy outline:
+   - "Big Croc" in white, at x 3% to 40% and y 37% to 61%: very large, on one or two lines, spelled exactly like that.
+   - "+$816.39T/s" in a rainbow gradient fill, at x 3% to 38% and y 67% to 80%, spelled exactly like that.
+   No other text anywhere.
+
+CAMERA: straight on, level, flat like a diagram.
+
+STYLE:
+A premium, professionally rendered Roblox thumbnail, bright and saturated. HIGH DETAIL, NOT LOW POLY: bevelled edges, smooth curves and smooth shading everywhere, never faceted or flat-shaded. One main light, soft sky light and soft contact shadows. No bloom, haze, depth-of-field blur, lens flares or vignettes.
+
+SIZE: 16:9 landscape, 1920 x 1080 pixels, filled edge to edge with no border.
+
+FINAL CHECK:
+Shrunk to thumb size and blurred, it still reads in one second as "a giant rare crocodile is buried in the rock under him". Pale rock, near-black pocket, vivid lime-green croc: three clearly different brightnesses. Small Bacon Hair chopping on the surface at the top left; the croc fills the dark pocket on the right; "Big Croc" and the rainbow "+$816.39T/s" on the left, spelled exactly.

@@ -1,0 +1,32 @@
+You are a professional Roblox thumbnail artist. Generate one finished Roblox game thumbnail. Do not reply with questions, an explanation or a description: generate the image.
+
+ATTACHED IMAGES, IN ORDER:
+1. The Phoenix six-view reference sheet. Match the Phoenix exactly from every side, especially its face.
+2. An empty studded baseplate under a blue sky. Match its square studs and its sky.
+
+THE IDEA: a big rock sits in front of us, and a floating X-ray scope circle lets us see the Phoenix hidden inside it.
+
+THERE ARE ONLY THREE THINGS, AT THESE EXACT SIZES:
+
+1. THE ROCK, the biggest shape, CENTRED: one chunky light-grey boulder with dark outlines and smooth bevelled stone, a wide rounded dome. It is about 80% of the image height tall and about 60% of the image width wide. Its flat bottom sits firmly on the baseplate a little below the middle of the image, with a soft dark contact shadow under it. Plenty of blue sky shows above it and on both sides.
+
+2. THE SCOPE CIRCLE, CENTRED on the rock: a thick black round scope rim with a clean dark outline and a thin black crosshair. Its diameter is about HALF the rock's width, so it sits entirely INSIDE the rock's outline with a wide, clearly visible ring of SOLID GREY STONE all the way around it on every side. The circle floats on its own: nothing holds it, no gadget, no handle, no hands, no person.
+   INSIDE the circle everything is an X-RAY VIEW of the rock's interior: see-through glowing cyan-blue stone with faint white outlines of cracks and stone blocks. Outside the circle the rock stays solid, opaque grey.
+
+3. THE PHOENIX, inside the circle, BIG: it fills about 75% of the circle's diameter, wings spread wide almost to the rim, centred on the crosshair, in full bright colour and glowing, looking straight out at us with wide eyes. Its face is EXACTLY the face from the attached sheet: big black-and-white square eyes and a small CLOSED yellow beak, never open, with no tongue. It looks exactly like the attached sheet: chunky orange cube body with square studs, flame-shaped orange, red and yellow wings and head crest. Its fiery orange against the cyan X-ray is the strongest contrast in the image.
+
+FOCUS LINES: a few thick white speed lines point inward from the four edges and corners of the image toward the rock. They stay near the edges and never touch the rock.
+
+GROUND AND SKY: a flat green baseplate of small, shallow, rounded SQUARE studs packed edge to edge, exactly like the attached baseplate (never round LEGO studs), meeting a plain bright blue sky a little below the middle of the image, with two small white clouds near the top corners. No scenery, props, particles or sparkles.
+
+CAMERA: level, straight on, eye height, like standing in front of the rock.
+
+TEXT: none. No words, numbers, labels or logos anywhere.
+
+STYLE:
+A premium, professionally rendered Roblox thumbnail, bright and saturated. HIGH DETAIL, NOT LOW POLY: bevelled edges, smooth curves and smooth shading everywhere, never faceted or flat-shaded. Surfaces are smooth plastic and stone; the only studs are on the ground and on the Phoenix's body. One main light, soft sky light and soft contact shadows. No bloom, haze, depth-of-field blur, lens flares or vignettes.
+
+SIZE: 16:9 landscape, 1920 x 1080 pixels, filled edge to edge with no border.
+
+FINAL CHECK:
+Shrunk to thumb size and blurred, it still reads in one second as "there is a Phoenix hidden inside this rock". Big grey rock in the centre on the ground; the scope circle half the rock's width with solid grey stone all around it; the Phoenix filling most of the circle; no hands, no person, no gadget, no text.

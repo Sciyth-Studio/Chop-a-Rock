@@ -1,0 +1,28 @@
+You are a professional Roblox thumbnail artist. Generate one finished Roblox game thumbnail. Do not reply with questions, an explanation or a description: generate the image.
+
+ATTACHED IMAGES, IN ORDER:
+1. The Bacon Hair in the exact pose he must have. Copy him exactly: his body, hair, clothes, smug grin and his whole pose (the deep lunge, the forward lean, the chopping arm fully extended steeply down into the rock, the other arm pulled back to his hip). Copy only him and his rock, not the white background.
+2. The Dragon icon. Match the Dragon exactly, especially its face.
+3. An empty studded baseplate under a blue sky. Match its square studs and its sky.
+
+THE THUMBNAIL, SEEN FROM THE SIDE, THREE SHAPES LEFT TO RIGHT WITH CLEAR GAPS OF SKY BETWEEN THEM:
+
+1. THE BACON HAIR, on the LEFT, full body, about 40% of the image height, standing side-on and facing right. He is in EXACTLY the pose from attached image 1: a deep lunge with his torso leaning hard forward, his chopping arm fully extended steeply down, the flat blade edge of his hand driven deep into the top of the rock, his other arm pulled back to his hip. It is a hard karate strike, never a pat or a push. Chunky orange-brown Bacon Hair, open black short-sleeved jacket over a bright blue motorcycle T-shirt, dark green speckled jeans, white sneakers, long blocky Roblox limbs, rounded C-shaped Roblox hands with no fingers. His smug grin from attached image 1 is clearly visible.
+
+2. THE ROCK, on the ground just in front of his front foot, about knee height, exactly where it is in attached image 1: a chunky light-grey boulder with dark outlines, split in two by a thick glowing yellow crack where his hand hits, the halves tipping apart and a few chunky pieces flying off. From the crack, ONE glowing golden streak shoots up and across the empty middle of the image to the Dragon, like a shooting star. It is the only effect in the image and shows that the Dragon came out of the rock.
+
+3. THE DRAGON, on the RIGHT, the biggest thing in the image, about twice his height, leaping up in mid-air toward the camera with its wings spread wide and its arms flung up in surprise. Its face is EXACTLY the face from the attached icon: big wide black-and-white square eyes and small nostrils, with NO open mouth, no teeth and no tongue; the surprise shows in its wide eyes and its pose. It looks exactly like the attached icon: chunky red cube body with square studs, yellow belly, yellow horns, red and yellow wings, big black-and-white square eyes. A thin glowing gold outline goes all the way around it. Above its head, a huge bold RED "!!" with a thick white outline, tilted slightly. On the ground under it, a soft dark oval shadow shows how high it is jumping.
+
+GROUND AND SKY: a flat green baseplate of small, shallow, rounded SQUARE studs packed edge to edge, exactly like the attached baseplate (never round LEGO studs), meeting a plain bright blue sky at about 60% of the image height, with two or three small white clouds. No scenery, props, particles or sparkles.
+
+CAMERA: level, side-on, medium-wide, like a 2D side view. Nothing overlaps: the man, the rock and the Dragon each have their own clean silhouette.
+
+TEXT: only the red "!!". No other words, numbers, labels or logos.
+
+STYLE:
+A premium, professionally rendered Roblox thumbnail, bright and saturated. HIGH DETAIL, NOT LOW POLY: bevelled edges, smooth curves and smooth shading everywhere, never faceted or flat-shaded. Surfaces are smooth plastic; the only studs are on the ground and on the Dragon's body. One main light, soft sky light and soft contact shadows. No bloom, haze, depth-of-field blur, lens flares or vignettes.
+
+SIZE: 16:9 landscape, 1920 x 1080 pixels, filled edge to edge with no border.
+
+FINAL CHECK:
+Shrunk to thumb size and blurred, it still reads in one second as "he chopped a rock and a Dragon burst out". Three shapes only: the grinning Bacon Hair chopping on the left, the split rock, the huge red Dragon on the right with "!!". Square studs, blue sky.

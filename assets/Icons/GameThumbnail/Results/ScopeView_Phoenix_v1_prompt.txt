@@ -1,0 +1,27 @@
+You are a professional Roblox thumbnail artist. Generate one finished Roblox game thumbnail. Do not reply with questions, an explanation or a description: generate the image.
+
+ATTACHED IMAGES, IN ORDER:
+1. The Phoenix six-view reference sheet. Match the Phoenix exactly from every side, especially its face.
+2. An empty studded baseplate under a blue sky. Match its square studs and its sky.
+
+THE THUMBNAIL IS A FIRST-PERSON VIEW THROUGH AN X-RAY SCOPE: he points a scope at a big rock, and inside the scope's circle the rock turns see-through and shows a Phoenix hidden inside it.
+
+1. THE ROCK, in the CENTRE, sitting on the baseplate and filling about 60% of the image height: a chunky light-grey boulder with dark outlines and smooth bevelled stone. Outside the scope's circle it is solid, plain grey stone.
+
+2. THE SCOPE CIRCLE, big, in the CENTRE, framing the middle of the rock: a thick black round scope rim with a clean dark outline and a thin crosshair. INSIDE the circle everything is an X-RAY VIEW: the rock becomes see-through glowing cyan-blue with faint white outlines of its shape and cracks, and inside it, sitting curled up in the middle of the rock, is the PHOENIX in full bright colour, glowing, wings half open, looking straight out at us with wide eyes. Its face is EXACTLY the face from the attached sheet: big black-and-white square eyes and a small CLOSED yellow beak, never open, with no tongue. It looks exactly like the attached sheet: chunky orange cube body with square studs, flame-shaped orange, red and yellow wings and head crest. Its fiery orange against the cyan X-ray is the strongest contrast in the image.
+
+3. THE SCOPE ITSELF, in the FOREGROUND at the BOTTOM, big and close to the camera, cropped by the bottom edge: a chunky handheld black-and-grey X-ray scope with a short barrel and a small glowing cyan light, held in both of his blocky Roblox hands: plain white blocky Roblox arms coming out of black short jacket sleeves, rounded C-shaped Roblox hands with no fingers. It is a gadget, not a gun: no trigger, no stock, no magazine.
+
+FOCUS LINES: thick white speed lines burst inward from all four edges and corners of the image toward the scope circle, as in a comic.
+
+GROUND AND SKY: a flat green baseplate of small, shallow, rounded SQUARE studs packed edge to edge, exactly like the attached baseplate (never round LEGO studs), meeting a plain bright blue sky at about the middle of the image, with two small white clouds. No scenery, props, particles or sparkles.
+
+TEXT: none. No words, numbers, labels or logos anywhere.
+
+STYLE:
+A premium, professionally rendered Roblox thumbnail, bright and saturated. HIGH DETAIL, NOT LOW POLY: bevelled edges, smooth curves and smooth shading everywhere, never faceted or flat-shaded. Surfaces are smooth plastic; the only studs are on the ground and on the Phoenix's body. One main light, soft sky light and soft contact shadows. No bloom, haze, depth-of-field blur, lens flares or vignettes.
+
+SIZE: 16:9 landscape, 1920 x 1080 pixels, filled edge to edge with no border.
+
+FINAL CHECK:
+Shrunk to thumb size and blurred, it still reads in one second as "his scope sees a Phoenix hidden inside this rock". Solid grey rock outside the circle, cyan X-ray rock with a bright orange Phoenix inside it. The scope gadget in his hands at the bottom. White focus lines at the edges. Square studs, blue sky, no text.

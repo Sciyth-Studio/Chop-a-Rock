@@ -1,0 +1,24 @@
+You are a professional Roblox thumbnail artist. Generate one finished Roblox game thumbnail. Do not reply with questions, an explanation or a description: generate the image.
+
+ATTACHED IMAGES, IN ORDER:
+1. THE LAYOUT AND TEXT-STYLE REFERENCE: another game's thumbnail. Copy its composition and its text style closely: the flat surface line near the top, the small player standing on it at the top left, the big text block on the left, the dark oval cave on the right with the animal filling it. Make these swaps and copy nothing else from it:
+   - its ice becomes solid grey ROCK;
+   - its man with a pickaxe becomes the Bacon Hair from image 2;
+   - its white dinosaur becomes the Big Croc boss from image 3;
+   - its words become "Big Crocodile" and "+$816T/s".
+2. The Bacon Hair chopping, seen from the side. Copy him exactly: body, hair, clothes, smug grin and chopping pose. He has no tool: he chops with his flat hand.
+3. The Big Croc boss six-view reference sheet. Match it exactly.
+
+THE SCENE: a cut-away view of a massive rock, like a slice through a cake. The Bacon Hair stands on top of it at the top left, mid karate chop into the rock under his feet, with stone chips flying. Below the surface, on the right, a big dark oval cave holds the giant Big Croc boss, curled up asleep, filling the cave, as in the reference. Plain blue sky with a few clouds above the surface.
+
+COLOURS AND BRIGHTNESS, exactly like the reference:
+- The rock is a MID-TONE slate grey, about as dark as the reference's blue ice. Not pale, not white-grey.
+- The cave is very dark, near-black.
+- The Big Croc is the BRIGHTEST thing in the picture: vivid, glowing lime green with a bright yellow-green belly and jaw, white teeth, glowing orange plates on its shoulders and hips, dark-green back spikes, eyes shut. A thin rainbow outline glows around it.
+
+TEXT, styled exactly like the reference's text, sitting directly on the rock with no panel or box behind it:
+- "Big Crocodile" on two stacked lines exactly like the reference's "INDOMINUS" over "REX", but with the short word on top: "Big" above "Crocodile", centred on each other, HUGE, "Crocodile" filling the width of the text block: chunky, heavy, rounded bold letters in white with a slight grey shade at the bottom, a dark navy outline and a soft dark drop shadow.
+- "+$816T/s" below it, the same heavy rounded letters, filled with a bright rainbow gradient from left to right, with a dark navy outline and a soft dark drop shadow.
+- Spell both exactly like that, in exactly that capitalisation. No other text anywhere.
+
+STYLE: a premium, professionally rendered Roblox thumbnail, bright and saturated, smooth bevelled shapes, never low poly. 16:9 landscape, 1920 x 1080 pixels, filled edge to edge.
