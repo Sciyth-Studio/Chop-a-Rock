@@ -1,8 +1,19 @@
 ---
-description: Join cover shown to every player (2026-10-28) - dark stud backdrop, Gold "Chop a Rock", bouncing Bloky, Chrome "Loading..."; closed by IntroController once data says no intro, or once the intro is preloaded and warmed up behind it
+description: Join cover (2026-10-28, rebuilt 2026-12-01 as "Chop to load") - shown from the first frame by a ReplicatedFirst script; a rock cracks on each loading step, splits at 100% and an animal pops out with rarity-coloured rays; IntroController waits for its fade
 type: system
 ---
 # Loading cover
+
+## Chop to load (2026-12-01, user picked it; all numbers and text are drafts)
+- **First frame:** `ReplicatedFirst.LoadingCover` (Studio, stored disabled) is cloned into PlayerGui by `src/first/LoadingScreen.client.luau` (Rojo maps `ReplicatedFirst` to `src/first` since 2026-12-01), which then calls `RemoveDefaultLoadingScreen`. The script can't require ReplicatedStorage this early, so the gui carries attributes `DesignWidth` 1920, `DesignHeight` 1080 and `HeadStart` 0.12. If the script fails there's no cover and UIController disables the screen after 15 s; the game still works. The old StarterGui cover is in `ServerStorage.UIBackup.LoadingCoverBefore20261201`.
+- **Look:** sky gradient in its own `Sky` frame (a UIGradient on the `Cover` CanvasGroup tints everything inside it), studs, Gold title "Chop Rocks For Animals", spinning `Rays` (98918865309369) behind `RockRoot` (Rock_Basic icon with shadow, `Crack`, `HalfLeft`/`HalfRight`, `Slash`, `DustTemplate`, `Punch` UIScale, `GroundShadow`), `Animal`, `Found` (Gold), the old progress bar, `Status`, rotating `Tip` (Chrome).
+- **Chops:** each real milestone (`ChopMilestones`) and every `ChopEverySeconds` lands a chop: next crack image, slash flash, dust, punch, shake, `SFX_Rock_Crack`. Timed chops stop one short of the last crack.
+- **Close:** remaining chops 0.18 s apart, split (`SFX_Rock_Break`, halves fly apart), a random `RevealPets` animal pops with rays in its rarity colour and the rarity hatch sound, "You found a Fox!" (a/an picked from the name), hold `RevealHoldSeconds`, set attribute `Fading`, fade. About 1.5-2 s longer than the old fade.
+- **Intro:** `IntroController` waits (`waitForCoverFading`, max `CloseWaitSeconds` 4) for `Fading` before starting the intro clock, so the reveal doesn't eat the first shot.
+- **Art:** `tools/loading/crack_art.py` draws `Crack1-3` and the halves from `assets/Icons/Rock_Basic.png` (one jagged main crack, the halves cut along it); `tools/loading/upload_art.py` uploads them (ids in `assets/Icons/LoadingScreen/uploaded.json` and `LoadingCoverConfig`). The chosen animal icon, cracks and halves are preloaded on open, since a late download showed blank.
+- Checked in Studio 2026-12-01: cover shows on join, chops, split, reveal and fade by values and screenshots, no errors. Not checked: a phone, a first-time player's intro hand-off, a slow real join.
+
+## Before 2026-12-01
 
 Approved 2026-10-28 (user picked "everyone on join" and "title + bouncing Bloky"). It hides the HUD popping in while data loads, and for first-time players it hides the intro's first-render hitches.
 

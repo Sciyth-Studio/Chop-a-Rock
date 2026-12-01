@@ -52,6 +52,22 @@ local function closeCover()
 	end
 end
 
+local function waitForCoverFading()
+	local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+	local gui = if playerGui then playerGui:FindFirstChild(LoadingCoverConfig.ScreenName) else nil
+	if not (gui and gui:IsA("ScreenGui")) then
+		return
+	end
+	local deadline = os.clock() + LoadingCoverConfig.CloseWaitSeconds
+	while
+		gui.Enabled
+		and gui:GetAttribute(LoadingCoverConfig.FadingAttribute) ~= true
+		and os.clock() < deadline
+	do
+		RunService.RenderStepped:Wait()
+	end
+end
+
 local function shouldPlay(): boolean
 	local state = controllers.DataController:Get({ "Tutorial" })
 	if type(state) ~= "table" then
@@ -278,6 +294,10 @@ local function play(character: Model, humanoid: Humanoid, realRoot: BasePart)
 		end
 	end
 	closeCover()
+	waitForCoverFading()
+	if isFinished then
+		return
+	end
 	stand = standPosition()
 	task.spawn(function()
 		local found = waitForStand()

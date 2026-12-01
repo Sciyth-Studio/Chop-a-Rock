@@ -1,53 +1,111 @@
 --!strict
 
+local ContentProvider = game:GetService("ContentProvider")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local HudConfig = require(ReplicatedStorage.Config.HudConfig)
+local ItemIconConfig = require(ReplicatedStorage.Config.ItemIconConfig)
 local LoadingCoverConfig = require(ReplicatedStorage.Config.LoadingCoverConfig)
+local PetConfig = require(ReplicatedStorage.Config.PetConfig)
+local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local ViewportScale = require(ReplicatedStorage.Utils.ViewportScale)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 local Types = require(script.Parent.Parent.Types)
 
-type Bouncer = { Image: ImageLabel, Position: UDim2 }
-
 local LoadingCover = {}
 
-local BOUNCE_NAMES = { "Bloky", "BlokyShadow" }
+local function find(root: Instance, name: string, className: string): any
+	local found = root:FindFirstChild(name, true)
+	if found and found:IsA(className) then
+		return found
+	end
+	warn(`[LoadingCover] Missing {className} "{name}" in {root:GetFullName()}`)
+	return nil
+end
+
+local function pair(root: Instance, name: string): { TextLabel }
+	local labels: { TextLabel } = {}
+	for _, labelName in { name, name .. HudConfig.ShadowSuffix } do
+		local found = root:FindFirstChild(labelName, true)
+		if found and found:IsA("TextLabel") then
+			table.insert(labels, found)
+		end
+	end
+	return labels
+end
+
+local function setText(labels: { TextLabel }, text: string)
+	for _, label in labels do
+		label.Text = text
+	end
+end
+
+local function setVisible(labels: { TextLabel }, isVisible: boolean)
+	for _, label in labels do
+		label.Visible = isVisible
+	end
+end
+
+local function tween(
+	instance: Instance,
+	seconds: number,
+	goal: { [string]: any },
+	style: Enum.EasingStyle?,
+	direction: Enum.EasingDirection?
+): Tween
+	local created = TweenService:Create(
+		instance,
+		TweenInfo.new(seconds, style or Enum.EasingStyle.Quad, direction or Enum.EasingDirection.Out),
+		goal
+	)
+	created:Play()
+	return created
+end
+
+local function pickPet(): (string?, PetConfig.Pet?)
+	local choices: { string } = {}
+	for _, key in LoadingCoverConfig.RevealPets do
+		if PetConfig.Pets[key] and ItemIconConfig.Pet[key] then
+			table.insert(choices, key)
+		end
+	end
+	if #choices == 0 then
+		return nil, nil
+	end
+	local key = choices[math.random(1, #choices)]
+	return key, PetConfig.Pets[key]
+end
 
 function LoadingCover.new(context: Types.Context, gui: ScreenGui): Types.Screen
 	local trove = Trove.new()
 	ViewportScale.Bind(gui, trove)
 
-	local cover = gui:FindFirstChild("Cover")
-	if not (cover and cover:IsA("CanvasGroup")) then
-		warn(`[LoadingCover] Missing CanvasGroup "Cover" in {gui:GetFullName()}`)
-		cover = nil
-	end
-	local bouncers: { Bouncer } = {}
-	for _, name in BOUNCE_NAMES do
-		local found = gui:FindFirstChild(name, true)
-		if found and found:IsA("ImageLabel") then
-			table.insert(bouncers, { Image = found, Position = found.Position })
-		end
-	end
-	local bar = gui:FindFirstChild("ProgressBar", true)
-	local fill = if bar then bar:FindFirstChild("Fill", true) else nil
-	if not (fill and fill:IsA("Frame")) then
-		warn(`[LoadingCover] Missing ProgressBar.Track.Fill in {gui:GetFullName()}`)
-		fill = nil
-	end
+	local cover = find(gui, "Cover", "CanvasGroup") :: CanvasGroup?
+	local rockRoot = find(gui, "RockRoot", "Frame") :: Frame?
+	local rock = find(gui, "Rock", "ImageLabel") :: ImageLabel?
+	local rockShadow = find(gui, "RockShadow", "ImageLabel") :: ImageLabel?
+	local crack = find(gui, "Crack", "ImageLabel") :: ImageLabel?
+	local halfLeft = find(gui, "HalfLeft", "ImageLabel") :: ImageLabel?
+	local halfRight = find(gui, "HalfRight", "ImageLabel") :: ImageLabel?
+	local ground = find(gui, "GroundShadow", "Frame") :: Frame?
+	local slash = find(gui, "Slash", "Frame") :: Frame?
+	local dustTemplate = find(gui, "DustTemplate", "Frame") :: Frame?
+	local punch = find(gui, "Punch", "UIScale") :: UIScale?
+	local rays = find(gui, "Rays", "ImageLabel") :: ImageLabel?
+	local animal = find(gui, "Animal", "ImageLabel") :: ImageLabel?
+	local fill = find(gui, "Fill", "Frame") :: Frame?
 	local ribs = if fill then fill:FindFirstChild("Ribs") else nil
-	if not (ribs and ribs:IsA("ImageLabel")) then
-		ribs = nil
-	end
-	local statusLabels: { TextLabel } = {}
-	for _, name in { "Status", "Status" .. HudConfig.ShadowSuffix } do
-		local found = gui:FindFirstChild(name, true)
-		if found and found:IsA("TextLabel") then
-			table.insert(statusLabels, found)
-		end
-	end
+	local statusLabels = pair(gui, "Status")
+	local tipLabels = pair(gui, "Tip")
+	local foundLabels = pair(gui, "Found")
+
+	local rootPosition = if rockRoot then rockRoot.Position else UDim2.new()
+	local animalSize = if animal then animal.Size else UDim2.new()
+	local raysTransparency = if rays then rays.ImageTransparency else 0
+	local halfLeftPosition = if halfLeft then halfLeft.Position else UDim2.new()
+	local halfRightPosition = if halfRight then halfRight.Position else UDim2.new()
 
 	local runTrove = trove:Extend()
 	local openedAt = os.clock()
@@ -55,7 +113,15 @@ function LoadingCover.new(context: Types.Context, gui: ScreenGui): Types.Screen
 	local target = 0
 	local displayed = 0
 	local ribOffset = 0
+	local raysSpeed = LoadingCoverConfig.RaysDegreesPerSecond
+	local crackStage = 0
+	local lastChopAt = os.clock()
+	local shakeUntil = 0
+	local tipIndex = 1
+	local tipAt = os.clock()
 	local isFinishing = false
+	local revealKey: string? = nil
+	local revealPet: PetConfig.Pet? = nil
 
 	local function cancelClose()
 		local thread = closeThread
@@ -66,9 +132,76 @@ function LoadingCover.new(context: Types.Context, gui: ScreenGui): Types.Screen
 	end
 
 	local function setFill(value: number)
-		if fill and fill:IsA("Frame") then
+		if fill then
 			fill.Size = UDim2.fromScale(value, 1)
 		end
+	end
+
+	local function burstDust()
+		if not (dustTemplate and rockRoot) then
+			return
+		end
+		for _ = 1, LoadingCoverConfig.DustCount do
+			local dust = dustTemplate:Clone()
+			dust.Name = "Dust"
+			dust.Visible = true
+			dust.Position = UDim2.fromScale(0.5, 0.55)
+			dust.Rotation = math.random(0, 90)
+			dust.Parent = rockRoot
+			local angle = math.rad(math.random(200, 340))
+			local distance =
+				math.random(LoadingCoverConfig.DustDistanceMin, LoadingCoverConfig.DustDistanceMax)
+			local goal = UDim2.new(0.5, math.cos(angle) * distance, 0.55, math.sin(angle) * distance)
+			tween(dust, LoadingCoverConfig.DustSeconds, {
+				Position = goal,
+				Rotation = dust.Rotation + math.random(-180, 180),
+				BackgroundTransparency = 1,
+				Size = UDim2.fromOffset(8, 8),
+			})
+			local stroke = dust:FindFirstChildOfClass("UIStroke")
+			if stroke then
+				tween(stroke, LoadingCoverConfig.DustSeconds, { Transparency = 1 })
+			end
+			task.delay(LoadingCoverConfig.DustSeconds, function()
+				dust:Destroy()
+			end)
+		end
+	end
+
+	local function flashSlash()
+		if not slash then
+			return
+		end
+		local side = if math.random() < 0.5 then -1 else 1
+		slash.Rotation = side
+			* math.random(LoadingCoverConfig.SlashAngleMin, LoadingCoverConfig.SlashAngleMax)
+		slash.Size = UDim2.fromOffset(0, 18)
+		slash.BackgroundTransparency = 0
+		slash.Visible = true
+		tween(
+			slash,
+			LoadingCoverConfig.SlashSeconds,
+			{ Size = UDim2.fromOffset(560, 4), BackgroundTransparency = 1 }
+		)
+	end
+
+	local function chop()
+		if crackStage >= #LoadingCoverConfig.CrackImages then
+			return
+		end
+		crackStage += 1
+		lastChopAt = os.clock()
+		if crack then
+			crack.Image = LoadingCoverConfig.CrackImages[crackStage]
+		end
+		flashSlash()
+		burstDust()
+		if punch then
+			punch.Scale = LoadingCoverConfig.PunchScale
+			tween(punch, LoadingCoverConfig.PunchSeconds, { Scale = 1 }, Enum.EasingStyle.Back)
+		end
+		shakeUntil = os.clock() + LoadingCoverConfig.ShakeSeconds
+		LocalSound.Play(LoadingCoverConfig.ChopSoundKey)
 	end
 
 	local function reach(stage: string)
@@ -78,20 +211,15 @@ function LoadingCover.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		end
 		local text = LoadingCoverConfig.StatusTexts[stage]
 		if text then
-			for _, label in statusLabels do
-				label.Text = text
-			end
+			setText(statusLabels, text)
+		end
+		if LoadingCoverConfig.ChopMilestones[stage] and not isFinishing then
+			chop()
 		end
 	end
 
 	local function step(dt: number)
-		local phase = (os.clock() % LoadingCoverConfig.BounceSeconds) / LoadingCoverConfig.BounceSeconds
-		local lift = math.floor(math.sin(phase * math.pi) * LoadingCoverConfig.BounceHeightPixels)
-		for _, bouncer in bouncers do
-			local base = bouncer.Position
-			bouncer.Image.Position =
-				UDim2.new(base.X.Scale, base.X.Offset, base.Y.Scale, base.Y.Offset - lift)
-		end
+		local now = os.clock()
 		if not isFinishing then
 			if displayed < target - 0.001 then
 				displayed += (target - displayed) * (1 - math.exp(-LoadingCoverConfig.CatchUpRate * dt))
@@ -100,12 +228,150 @@ function LoadingCover.new(context: Types.Context, gui: ScreenGui): Types.Screen
 				displayed += math.max(cap - displayed, 0) * (1 - math.exp(-LoadingCoverConfig.CreepRate * dt))
 			end
 			setFill(displayed)
+			if
+				crackStage < #LoadingCoverConfig.CrackImages - 1
+				and now - lastChopAt >= LoadingCoverConfig.ChopEverySeconds
+			then
+				chop()
+			end
 		end
 		if ribs and ribs:IsA("ImageLabel") then
 			local speed = LoadingCoverConfig.RibSpeedMin
 				+ (LoadingCoverConfig.RibSpeedMax - LoadingCoverConfig.RibSpeedMin) * displayed
 			ribOffset = (ribOffset + speed * dt) % LoadingCoverConfig.RibTilePixels
 			ribs.Position = UDim2.fromOffset(-ribOffset, 0)
+		end
+		if rays then
+			rays.Rotation = (rays.Rotation + raysSpeed * dt) % 360
+		end
+		if rockRoot then
+			local phase = (now % LoadingCoverConfig.RockWobbleSeconds) / LoadingCoverConfig.RockWobbleSeconds
+			rockRoot.Rotation = math.sin(phase * math.pi * 2) * LoadingCoverConfig.RockWobbleDegrees
+			local shake = if now < shakeUntil then LoadingCoverConfig.ShakePixels else 0
+			rockRoot.Position = UDim2.new(
+				rootPosition.X.Scale,
+				rootPosition.X.Offset + math.random(-shake, shake),
+				rootPosition.Y.Scale,
+				rootPosition.Y.Offset + math.random(-shake, shake)
+			)
+		end
+		if #LoadingCoverConfig.Tips > 0 and now - tipAt >= LoadingCoverConfig.TipSeconds then
+			tipAt = now
+			tipIndex = tipIndex % #LoadingCoverConfig.Tips + 1
+			setText(tipLabels, LoadingCoverConfig.Tips[tipIndex])
+		end
+	end
+
+	local function split()
+		LocalSound.Play(LoadingCoverConfig.SplitSoundKey)
+		flashSlash()
+		burstDust()
+		for _, image in { rock, rockShadow, crack } do
+			if image then
+				image.Visible = false
+			end
+		end
+		if ground then
+			tween(ground, LoadingCoverConfig.SplitSeconds, { BackgroundTransparency = 1 })
+		end
+		for index, half in { halfLeft, halfRight } do
+			if half then
+				local side = if index == 1 then -1 else 1
+				half.Visible = true
+				tween(half, LoadingCoverConfig.SplitSeconds, {
+					Position = UDim2.new(0.5, side * LoadingCoverConfig.SplitDistancePixels, 0.5, 30),
+					Rotation = side * LoadingCoverConfig.SplitDegrees,
+					ImageTransparency = 1,
+				})
+			end
+		end
+	end
+
+	local function reveal()
+		local key, pet = revealKey, revealPet
+		if not (key and pet and animal) then
+			return
+		end
+		local rarity = RarityConfig.Rarities[pet.Rarity]
+		animal.Image = ItemIconConfig.Pet[key]
+		animal.Size = UDim2.fromOffset(0, 0)
+		animal.Visible = true
+		tween(animal, LoadingCoverConfig.RevealPopSeconds, { Size = animalSize }, Enum.EasingStyle.Back)
+		if rays then
+			raysSpeed = LoadingCoverConfig.RaysRevealDegreesPerSecond
+			if rarity then
+				rays.ImageColor3 = rarity.Color
+			end
+			tween(
+				rays,
+				LoadingCoverConfig.RevealPopSeconds,
+				{ ImageTransparency = LoadingCoverConfig.RaysRevealTransparency }
+			)
+		end
+		local article = if string.find(string.lower(string.sub(pet.DisplayName, 1, 1)), "[aeiou]")
+			then "an"
+			else "a"
+		setText(foundLabels, string.format(LoadingCoverConfig.FoundText, `{article} {pet.DisplayName}`))
+		setVisible(foundLabels, true)
+		setVisible(statusLabels, false)
+		if rarity then
+			LocalSound.Play(rarity.SoundKey)
+		end
+	end
+
+	local function reset()
+		crackStage = 0
+		lastChopAt = os.clock()
+		raysSpeed = LoadingCoverConfig.RaysDegreesPerSecond
+		gui:SetAttribute(LoadingCoverConfig.FadingAttribute, false)
+		for _, image in { rock, rockShadow, crack } do
+			if image then
+				image.Visible = true
+			end
+		end
+		if crack then
+			crack.Image = ""
+		end
+		for index, half in { halfLeft, halfRight } do
+			if half then
+				half.Visible = false
+				half.Rotation = 0
+				half.ImageTransparency = 0
+				half.Position = if index == 1 then halfLeftPosition else halfRightPosition
+			end
+		end
+		if ground then
+			ground.BackgroundTransparency = 0.7
+		end
+		if animal then
+			animal.Visible = false
+		end
+		if rays then
+			rays.ImageColor3 = Color3.new(1, 1, 1)
+			rays.ImageTransparency = raysTransparency
+		end
+		if slash then
+			slash.Visible = false
+		end
+		setVisible(foundLabels, false)
+		setVisible(statusLabels, true)
+		revealKey, revealPet = pickPet()
+		local preload: { string } = { LoadingCoverConfig.HalfLeftImage, LoadingCoverConfig.HalfRightImage }
+		for _, image in LoadingCoverConfig.CrackImages do
+			table.insert(preload, image)
+		end
+		if revealKey then
+			table.insert(preload, ItemIconConfig.Pet[revealKey])
+		end
+		task.spawn(function()
+			pcall(function()
+				ContentProvider:PreloadAsync(preload)
+			end)
+		end)
+		if #LoadingCoverConfig.Tips > 0 then
+			tipIndex = math.random(1, #LoadingCoverConfig.Tips)
+			tipAt = os.clock()
+			setText(tipLabels, LoadingCoverConfig.Tips[tipIndex])
 		end
 	end
 
@@ -128,14 +394,15 @@ function LoadingCover.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			runTrove:Clean()
 			isFinishing = false
 			target = 0
+			reset()
 			reach("Joined")
-			displayed = target
+			displayed = math.max(target, if fill then fill.Size.X.Scale else 0)
 			if dataController and dataController:IsLoaded() then
 				reach("DataLoaded")
 			end
 			setFill(displayed)
 			gui.Enabled = true
-			if cover and cover:IsA("CanvasGroup") then
+			if cover then
 				cover.GroupTransparency = 0
 			end
 			runTrove:Connect(RunService.RenderStepped, step)
@@ -149,33 +416,27 @@ function LoadingCover.new(context: Types.Context, gui: ScreenGui): Types.Screen
 			closeThread = task.delay(holdSeconds, function()
 				if gui.Enabled then
 					isFinishing = true
-					if fill and fill:IsA("Frame") then
-						local finish = TweenService:Create(
+					if fill then
+						tween(
 							fill,
-							TweenInfo.new(
-								LoadingCoverConfig.FinishSeconds,
-								Enum.EasingStyle.Quad,
-								Enum.EasingDirection.In
-							),
-							{ Size = UDim2.fromScale(1, 1) }
+							LoadingCoverConfig.FinishSeconds,
+							{ Size = UDim2.fromScale(1, 1) },
+							Enum.EasingStyle.Quad,
+							Enum.EasingDirection.In
 						)
-						finish:Play()
-						finish.Completed:Wait()
-						displayed = 1
-						task.wait(LoadingCoverConfig.FinishHoldSeconds)
 					end
-					if cover and cover:IsA("CanvasGroup") then
-						local fade = TweenService:Create(
-							cover,
-							TweenInfo.new(
-								LoadingCoverConfig.FadeSeconds,
-								Enum.EasingStyle.Quad,
-								Enum.EasingDirection.Out
-							),
-							{ GroupTransparency = 1 }
-						)
-						fade:Play()
-						fade.Completed:Wait()
+					while crackStage < #LoadingCoverConfig.CrackImages do
+						chop()
+						task.wait(LoadingCoverConfig.ChopGapSeconds)
+					end
+					displayed = 1
+					setFill(1)
+					split()
+					reveal()
+					task.wait(LoadingCoverConfig.RevealHoldSeconds)
+					gui:SetAttribute(LoadingCoverConfig.FadingAttribute, true)
+					if cover then
+						tween(cover, LoadingCoverConfig.FadeSeconds, { GroupTransparency = 1 }).Completed:Wait()
 					end
 				end
 				closeThread = nil
