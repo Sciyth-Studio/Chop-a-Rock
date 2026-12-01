@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local MusicConfig = require(ReplicatedStorage.Config.MusicConfig)
+local LazySound = require(ReplicatedStorage.Utils.LazySound)
 local Boss = require(script.Boss)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 
@@ -97,7 +98,7 @@ function MusicController.Start(self: any)
 		local track = pickTrack(tracks, last)
 		last = track
 
-		local sound = track:Clone()
+		local sound = LazySound.Clone(track)
 		sound.Name = "MusicPlaylist"
 		sound.Looped = false
 		sound.Volume = 0

@@ -7,6 +7,7 @@ local TweenService = game:GetService("TweenService")
 local BossConfig = require(ReplicatedStorage.Config.BossConfig)
 local DiamondRockConfig = require(ReplicatedStorage.Config.DiamondRockConfig)
 local MusicConfig = require(ReplicatedStorage.Config.MusicConfig)
+local LazySound = require(ReplicatedStorage.Utils.LazySound)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 
 type TroveInstance = typeof(Trove.new())
@@ -38,7 +39,7 @@ local function tracks(folderName: string): { Sound }
 end
 
 local function cloneTrack(source: Sound, name: string): Sound
-	local sound = source:Clone()
+	local sound = LazySound.Clone(source)
 	sound.Name = name
 	sound.Volume = 0
 	local group = SoundService:FindFirstChild(soundGroupName)

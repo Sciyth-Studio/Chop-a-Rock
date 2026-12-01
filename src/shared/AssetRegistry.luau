@@ -2,6 +2,7 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
+local LazySound = require(ReplicatedStorage.Utils.LazySound)
 
 export type AssetCategory = "VFX" | "Sounds" | "Animations" | "Models" | "Images"
 
@@ -610,6 +611,7 @@ end
 
 local function joinSoundGroup(asset: Instance): Instance
 	if asset:IsA("Sound") then
+		LazySound.Resolve(asset)
 		local group = SoundService:FindFirstChild(soundGroupName)
 		if group and group:IsA("SoundGroup") then
 			asset.SoundGroup = group

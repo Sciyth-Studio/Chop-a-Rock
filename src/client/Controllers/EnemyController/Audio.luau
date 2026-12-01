@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local EnemyConfig = require(ReplicatedStorage.Config.EnemyConfig)
+local LazySound = require(ReplicatedStorage.Utils.LazySound)
 local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 
@@ -54,7 +55,7 @@ function Audio.StartMusic(trove: TroveInstance, musicController: any, volumeShar
 	end
 	trove:Add(musicController:Hold())
 	local track = choices[math.random(1, #choices)]
-	local sound = track:Clone()
+	local sound = LazySound.Clone(track)
 	sound.Name = "EnemyFightMusic"
 	sound.Looped = true
 	sound.Volume = 0

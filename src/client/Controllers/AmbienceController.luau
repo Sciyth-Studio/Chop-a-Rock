@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local AmbienceConfig = require(ReplicatedStorage.Config.AmbienceConfig)
+local LazySound = require(ReplicatedStorage.Utils.LazySound)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 local ZoneAt = require(ReplicatedStorage.Utils.ZoneAt)
 
@@ -45,7 +46,7 @@ function AmbienceController.Start(self: any)
 		if not template or not template:IsA("Sound") then
 			return
 		end
-		local sound = template:Clone()
+		local sound = LazySound.Clone(template)
 		sound.Looped = true
 		sound.Volume = 0
 		if group and group:IsA("SoundGroup") then
