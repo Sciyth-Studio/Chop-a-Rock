@@ -223,6 +223,7 @@ local Packets = {
 	ZoneEntered = Packet("ZoneEntered", Packet.String),
 	AdminRun = Packet("AdminRun", Packet.String, Packet.String):RateLimit(5, 1),
 	Teleport = Packet("Teleport", Packet.String):RateLimit(6, 1),
+	IdleRejoin = Packet("IdleRejoin"):RateLimit(1, 30),
 	CannonHintSkip = Packet("CannonHintSkip"):RateLimit(2, 1),
 	BoostEnded = Packet("BoostEnded", Packet.String),
 	SetLuckyGeodeZone = Packet("SetLuckyGeodeZone", Packet.String):RateLimit(4, 1),

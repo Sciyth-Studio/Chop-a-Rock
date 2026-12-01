@@ -46,6 +46,7 @@ local controllers: { Lifecycle.System } = {
 	require(script.Parent.Controllers.IntroController),
 	require(script.Parent.Controllers.TutorialController),
 	require(script.Parent.Controllers.UpgradeAlertController),
+	require(script.Parent.Controllers.IdleController),
 }
 
 return controllers

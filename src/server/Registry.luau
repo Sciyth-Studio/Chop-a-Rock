@@ -41,6 +41,7 @@ local services: { Lifecycle.System } = {
 	require(script.Parent.Services.ExclusiveService),
 	require(script.Parent.Services.RobuxShopFunnelService),
 	require(script.Parent.Services.TeleportService),
+	require(script.Parent.Services.IdleService),
 	require(script.Parent.Services.CannonService),
 	require(script.Parent.Services.GeodeFallService),
 	require(script.Parent.Services.EnemyService),
