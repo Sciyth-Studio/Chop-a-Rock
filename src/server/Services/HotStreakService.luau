@@ -116,7 +116,12 @@ function HotStreakService.RecordChop(
 	strengthRatio: number
 ): number
 	local state = states[player]
-	if not state or quality <= ChopQuality.Crack or strengthRatio > HotStreakConfig.MaxStrengthRatio then
+	if
+		not HotStreakConfig.Enabled
+		or not state
+		or quality <= ChopQuality.Crack
+		or strengthRatio > HotStreakConfig.MaxStrengthRatio
+	then
 		return 1
 	end
 	local multiplier = multiplierFor(state.Tier)
@@ -136,7 +141,7 @@ end
 
 function HotStreakService.SetTier(_self: any, player: Player, tier: number): boolean
 	local state = states[player]
-	if not state or tier < 0 or tier > #HotStreakConfig.Tiers then
+	if not HotStreakConfig.Enabled or not state or tier < 0 or tier > #HotStreakConfig.Tiers then
 		return false
 	end
 	local definition = HotStreakConfig.Tiers[tier]

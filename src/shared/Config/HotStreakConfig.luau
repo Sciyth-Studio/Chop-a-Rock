@@ -18,6 +18,7 @@ export type Tier = {
 }
 
 export type HotStreakSettings = {
+	Enabled: boolean,
 	TierAttribute: string,
 	CountAttribute: string,
 	ExpiresAtAttribute: string,
@@ -75,6 +76,7 @@ export type HotStreakSettings = {
 }
 
 local HotStreakConfig: HotStreakSettings = {
+	Enabled = false,
 	TierAttribute = "HotStreakTier",
 	CountAttribute = "HotStreakCount",
 	ExpiresAtAttribute = "HotStreakExpiresAt",

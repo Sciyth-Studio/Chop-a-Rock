@@ -4,6 +4,8 @@ type: system
 ---
 # Hot Streak
 
+**Switched off 2026-12-01 (user: "im removing hot streak").** `HotStreakConfig.Enabled = false`: `RecordChop` returns x1 and never builds a streak, `SetTier` refuses, and the admin "Set Hot Streak" and "Toggle Streak Freeze" commands are hidden. With the count at 0 the bar, head fire, sounds and speed bonus never show. Code, UI and sounds stay, like Board Slice. No income compensation: the [[Balance Simulator]] never counted Hot Streak, so its zone times already describe the game without it.
+
 Good, Great, Perfect or Master chops on rocks add 1 to a streak count. Mid holds, Bad drops one tier step (never to zero; with no tier it holds), a too-weak crack is ignored. 8 s without a chop clears it; respawn and leaving clear it. Not saved.
 
 Easy rocks don't count (2026-10-10): if the player's strength is more than `MaxStrengthRatio` (25, draft) times the rock's requirement, the chop doesn't build, drop or refresh the streak and gets no multiplier. Tiers are 5x apart, so only the top two breakable tiers count. Diamond Rock chops call `KeepAlive` instead: the timer refreshes, but there's no build, drop or multiplier (see [[Diamond Rock]]).

@@ -242,13 +242,23 @@ local eggOnlyCommands = {
 	GeodeFallTimeLeft = true,
 }
 
+local streakCommands = {
+	SetStreakTier = true,
+	FreezeStreak = true,
+}
+
 local function forDropMode(commands: { Command }): { Command }
-	if AnimalDropConfig.DropMode ~= "Animal" then
+	local hidesEggs = AnimalDropConfig.DropMode == "Animal"
+	local hidesStreak = not HotStreakConfig.Enabled
+	if not hidesEggs and not hidesStreak then
 		return commands
 	end
 	local kept: { Command } = {}
 	for _, command in commands do
-		if not eggOnlyCommands[command.Id] then
+		if
+			not (hidesEggs and eggOnlyCommands[command.Id])
+			and not (hidesStreak and streakCommands[command.Id])
+		then
 			table.insert(kept, command)
 		end
 	end
