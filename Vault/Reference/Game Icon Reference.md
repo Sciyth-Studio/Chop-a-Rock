@@ -34,3 +34,20 @@ https://roclicks.gg/resources/thumbnails/idea-patterns lists 30 thumbnail patter
 - Round 2 only spins variations off the round-1 winner.
 Pattern tips: a collection grid needs one gold hero in the centre; giants need "COLOSSAL, 50x taller"; use one arrow at most; price tags stay smaller than the title.
 Round 1 ideas: `assets/Icons/GameThumbnail/ThumbnailIdeas.md`.
+
+## Title logo
+The title logo prompt is `assets/Icons/Logo/LogoPrompt.md` (2026-12-01, for the loading screen title, then thumbnails and the store page). The user wants it in the style of the in-game UI icons ([[Game Icon Pack]]), not the game icon, which they may replace. It attaches the style sheet `assets/Icons/Cannon/IconStyleSheet.png` and `Pet_Fox.png`: chunky rounded 3D letters with flat colour shading, white highlight slivers and no outline, "Chop Rocks" in the arm's yellow-orange over "For Animals" in the cash green, the "o" in "Rocks" a flat-style cracked grey rock, the Fox peeking over "Animals", Title Case. The black outline is baked in afterwards with `tools/icons/bake_outline.py`, like every UI icon.
+
+Accepted 2026-12-01 (first run, user: "looks pretty good"): ChatGPT returned it on a transparent background with alpha just under 255, so `tools/loading/logo_cutout.py` uses the icon clean-up ramp (alpha 150-230, islands under 400 px dropped), crops, scales to 1024 wide and bakes a 12 px black outline. Raw `assets/Icons/Logo/Logo_Raw.webp`, final `Logo.png` (1024x453), uploaded as `rbxassetid://78928082633694` and used on the loading screen.
+
+## "For Animals" icons (2026-12-01)
+The user is replacing the game icon to show the loop like the top "For Animals" games. Their icons are in `assets/Icons/GameIcon/Inspiration/` (Shoot Arrows For Animals, Throw Food For Animals, Snipe For Animals). What they share:
+- **The animal is the hero:** huge, close to the camera, filling the right and upper part of the square and running off the edge, with a big comic reaction (wide eyes, mouth wide open). Blocky, stud-textured creatures, very saturated.
+- **The verb comes in from the left:** one big, bright, instantly readable object (arrow, steak, rifle) with a few bold white speed lines behind it, pointing at the animal. No avatar, or only a cropped one.
+- **Background:** a green studded baseplate and a blue sky at a low horizon (one has snow instead). Nothing else.
+- **No text.**
+
+Our translation (request at the end of `GameIconPrompt.md`): the verb is the solid yellow, dark-outlined chop slash from the squint-proof thumbnail (it survives blurring), hitting a light-grey rock at the bottom centre; the Nine-Tailed Fox bursts up out of the crack as the hero with a rainbow rarity outline; no Bacon Hair. Not run yet.
+- **v1** (`assets/Icons/GameIcon/Results/ForAnimals_v1.webp`): the yellow slash plus speed lines from the left made it confusing; the Fox floated beside the rock instead of coming out of it. The user: focus on the rock breaking and the Pet coming out, the slash isn't helping.
+- **v2 accepted** (`Results/ForAnimals_v2.webp` + `_prompt.txt`, user: "looks nice"; 512 px upload copy `GameIcon_ForAnimals.png`): two subjects only, a big grey rock filling the bottom half and bursting open like a hatching egg with golden light from the crack, the Nine-Tailed Fox rising out of the crack with its legs still inside and paws up, rainbow outline. No slash, no person, no layout reference. Template: `ForAnimalsIconPrompt.txt` (one self-contained prompt; the user wants a single prompt, not base + request). It replaces the over-the-shoulder Bacon Hair icon.
+
