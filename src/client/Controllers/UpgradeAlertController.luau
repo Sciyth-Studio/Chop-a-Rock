@@ -5,10 +5,14 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local AuraConfig = require(ReplicatedStorage.Config.AuraConfig)
+local BaseUpgradeConfig = require(ReplicatedStorage.Config.BaseUpgradeConfig)
+local CannonConfig = require(ReplicatedStorage.Config.CannonConfig)
 local TrainingSignConfig = require(ReplicatedStorage.Config.TrainingSignConfig)
 local Tutorial = require(ReplicatedStorage.Tutorial)
 local UpgradeAlertConfig = require(ReplicatedStorage.Config.UpgradeAlertConfig)
+local UpgradePopupConfig = require(ReplicatedStorage.Config.UpgradePopupConfig)
 local TrainingStands = require(ReplicatedStorage.Utils.TrainingStands)
+local Signal = require(ReplicatedStorage.Packages.Signal)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 
 type Alert = {
@@ -18,7 +22,10 @@ type Alert = {
 	Phase: number,
 }
 
-local UpgradeAlertController = { Name = "UpgradeAlertController" }
+local UpgradeAlertController = {
+	Name = "UpgradeAlertController",
+	Ready = Signal.new() :: Signal.Signal<UpgradePopupConfig.Card>,
+}
 
 local trove = Trove.new()
 local registry: { [string]: any } = {}
@@ -44,12 +51,12 @@ local function topOf(instance: Instance): Vector3?
 	return nil
 end
 
-local function ownSign(): Instance?
-	for _, sign in CollectionService:GetTagged(TrainingSignConfig.Tag) do
+local function ownSign(tag: string, plotTag: string, ownerAttribute: string): Instance?
+	for _, sign in CollectionService:GetTagged(tag) do
 		local ancestor = sign.Parent
 		while ancestor and ancestor ~= workspace do
-			if CollectionService:HasTag(ancestor, TrainingSignConfig.PlotTag) then
-				if ancestor:GetAttribute(TrainingSignConfig.OwnerAttribute) == Players.LocalPlayer.UserId then
+			if CollectionService:HasTag(ancestor, plotTag) then
+				if ancestor:GetAttribute(ownerAttribute) == Players.LocalPlayer.UserId then
 					return sign
 				end
 				break
@@ -111,15 +118,12 @@ local function setAlert(id: string, target: Instance?)
 	end
 end
 
-local function notifyOnce(key: string, message: string)
+local function popupOnce(key: string, card: UpgradePopupConfig.Card)
 	if notified[key] then
 		return
 	end
 	notified[key] = true
-	local notifications = registry.NotificationController
-	if notifications then
-		notifications:Notify(UpgradeAlertConfig.NotifyKind, message)
-	end
+	UpgradeAlertController.Ready:Fire(card)
 end
 
 local function auraTarget(): Instance?
@@ -128,7 +132,12 @@ local function auraTarget(): Instance?
 	if not nextTier or number("Cash") < nextTier.Price then
 		return nil
 	end
-	notifyOnce(`Aura{tier + 1}`, string.format(UpgradeAlertConfig.AuraText, nextTier.DisplayName))
+	popupOnce(`Aura{tier + 1}`, {
+		Kind = "Aura",
+		Name = nextTier.DisplayName,
+		Price = nextTier.Price,
+		Color = nextTier.Color,
+	})
 	return workspace:FindFirstChild(UpgradeAlertConfig.AuraShopName)
 end
 
@@ -138,8 +147,36 @@ local function trainingTarget(): Instance?
 	if not nextStand or number("Cash") < nextStand.Price then
 		return nil
 	end
-	notifyOnce(`Training{tier + 1}`, string.format(UpgradeAlertConfig.TrainingText, nextStand.DisplayName))
-	return ownSign()
+	popupOnce(`Training{tier + 1}`, {
+		Kind = "Training",
+		Name = string.format(UpgradeAlertConfig.TrainingText, nextStand.DisplayName),
+		Price = nextStand.Price,
+	})
+	return ownSign(TrainingSignConfig.Tag, TrainingSignConfig.PlotTag, TrainingSignConfig.OwnerAttribute)
+end
+
+local function baseTarget(): Instance?
+	local level = math.max(number("BaseLevel"), 1)
+	local nextLevel = BaseUpgradeConfig.Levels[level + 1]
+	if not nextLevel or number("Cash") < nextLevel.Price then
+		return nil
+	end
+	popupOnce(`Base{level + 1}`, {
+		Kind = "Base",
+		Name = string.format(UpgradeAlertConfig.BaseText, level + 1),
+		Price = nextLevel.Price,
+	})
+	local sign = BaseUpgradeConfig.Sign
+	return ownSign(sign.Tag, sign.PlotTag, sign.OwnerAttribute)
+end
+
+local function cannonFor(key: string): CannonConfig.Cannon?
+	for _, cannon in CannonConfig.Cannons do
+		if cannon.Key == key then
+			return cannon
+		end
+	end
+	return nil
 end
 
 local function cannonTarget(): Instance?
@@ -154,6 +191,14 @@ local function cannonTarget(): Instance?
 		for key in current do
 			if not knownCannons[key] then
 				isCannonPending = true
+				local cannon = cannonFor(key)
+				if cannon then
+					popupOnce(`Cannon{key}`, {
+						Kind = "Cannon",
+						Name = cannon.DisplayName,
+						Color = cannon.Color,
+					})
+				end
 			end
 		end
 	end
@@ -174,11 +219,13 @@ local function check()
 	if Tutorial.IsActive(Tutorial.StepOf(data:Get({ "Tutorial" }))) then
 		setAlert("Aura", nil)
 		setAlert("Training", nil)
+		setAlert("Base", nil)
 		setAlert("Cannon", nil)
 		return
 	end
 	setAlert("Aura", auraTarget())
 	setAlert("Training", trainingTarget())
+	setAlert("Base", baseTarget())
 	setAlert("Cannon", cannon)
 end
 

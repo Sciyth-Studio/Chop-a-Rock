@@ -653,6 +653,10 @@ function TutorialController.IsActive(_self: any): boolean
 	return session ~= nil
 end
 
+function TutorialController.IsHinting(_self: any): boolean
+	return session ~= nil or hintSession ~= nil
+end
+
 function TutorialController.Init(self: any, registry: { [string]: any })
 	self._trove = Trove.new()
 	self._controllers = registry

@@ -10,12 +10,11 @@ export type UpgradeAlertSettings = {
 	BobStuds: number,
 	BobSpeed: number,
 	CheckSeconds: number,
-	NotifyKind: string,
 	AuraShopName: string,
 	CannonShopName: string,
 	CannonScreen: string,
-	AuraText: string,
 	TrainingText: string,
+	BaseText: string,
 }
 
 local UpgradeAlertConfig: UpgradeAlertSettings = {
@@ -28,12 +27,11 @@ local UpgradeAlertConfig: UpgradeAlertSettings = {
 	BobStuds = 0.4,
 	BobSpeed = 3,
 	CheckSeconds = 0.25,
-	NotifyKind = "Unlock",
 	AuraShopName = "AuraShop",
 	CannonShopName = "CannonShop",
 	CannonScreen = "CannonShop",
-	AuraText = "%s ready to buy!",
-	TrainingText = "%s stand ready!",
+	TrainingText = "%s Stand",
+	BaseText = "Base Level %d",
 }
 
 return table.freeze(UpgradeAlertConfig)

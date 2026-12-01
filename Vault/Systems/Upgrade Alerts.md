@@ -25,3 +25,5 @@ User, 2026-11-09: "Things that can now be upgraded should have an exclamation po
 - All numbers are drafts.
 
 Related: [[Auras]], [[Cannon Shop]], [[Training Upgrade Sign Reference]], [[Tutorial]]
+
+**2026-11-30:** the once-per-level toast is replaced by the [[Upgrade Popup]] card (the controller fires `UpgradeAlertController.Ready`), and base upgrades now get a ! over your `BaseUpgradeSign` and a card too.

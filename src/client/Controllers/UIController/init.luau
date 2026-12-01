@@ -36,6 +36,7 @@ local modules: { [string]: Types.ScreenModule } = {
 	FreeGift = require(script.Screens.FreeGift),
 	OfferRail = require(script.Screens.OfferRail),
 	PurchaseBanner = require(script.Screens.PurchaseBanner),
+	UpgradePopup = require(script.Screens.UpgradePopup),
 	Notifications = require(script.Screens.Notifications),
 	Letterbox = require(script.Screens.Letterbox),
 	Settings = require(script.Screens.Settings),
