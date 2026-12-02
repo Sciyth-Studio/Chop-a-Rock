@@ -134,11 +134,12 @@ What Claude has learned while working on the game: preferences, references, gotc
 - [[Trove Promises]] — `trove:AddPromise`, never `trove:Add`, for Promises; Add throws on a settled one and disables the whole screen (broke the HUD strength counter 2026-10-23)
 - [[Number Ticker]] — `Utils/NumberTicker` counts HUD numbers up over 0.3-0.6 s on one shared Heartbeat, writing text only when the formatted string changes; decreases snap
 - [[Movement Lock]] — freeze the player only via `Utils/MovementLock` (ref-counted); overlapping save/restore left WalkSpeed stuck at 0 after chops
+- [[Dev Area]] — since 2026-12-01 the Studio Baseplate and all showcases sit at x -20000, tagged EditorOnly; the game floats over open sky; put new dev content there
 - [[VFX Showcase]] — `Workspace.VFXShowcase` stands + local plugin loop every effect in Edit; add a stand per new effect
 - [[Ki Aura Module]] — 2026-11-12 reusable client-side ki aura (`Utils/KiAura`) on any R15 character, recoloured/scaled/toggled by `AuraColor`, `AuraAccentColor`, `AuraIntensity`, `AuraEnabled` on the HumanoidRootPart; AuraController uses it for every tier
 - [[DBZ Ki Aura]] — 2026-11-12 Dragon Ball style ki aura, wiped the same day (user restarting; `VFX_Aura` back to CurseFlame); checked DBZ texture IDs; squash, capture and baked-colour lessons
 - [[Packet Channel Attributes]] — stale packet attributes on `ReplicatedStorage.Packet` hung the client ("Infinite yield ... EquipAura"); cleared 2026-11-12, clear again if it returns
-- [[Rock Showcase]] — `Workspace.RockShowcase` at x -900 (moved 2026-10-31, the scaled terraces had swallowed it): every zone's rocks (+ exploded splits for Forest to Snow) on EditorOnly plates; `RockShowcase` plugin mirrors template colour edits live; rebuild script in `rock-model`
+- [[Rock Showcase]] — `Workspace.RockShowcase` at x -20900 since 2026-12-01 ([[Dev Area]]; was x -900 from 2026-10-31): every zone's rocks (+ exploded splits for Forest to Snow) on EditorOnly plates; `RockShowcase` plugin mirrors template colour edits live; rebuild script in `rock-model`
 - [[Slice Test]] — live EditableMesh rock slicing: Perfect/Master breaks use `Utils/LiveSplit` (prepared at chop start, cut square to the chop camera, SplitModel fallback) since 2026-10-24; `Workspace.SliceTest` (StudioOnly) swipe test west of the lobby; only ~8 growable EditableMeshes fit, so pieces are copied to fixed-size ones
 - [[VFX Reference Folder]] — `Workspace.VFXReference`: the user's example effects (aura, tornado, lightning, explosion); the VFX quality bar
 - [[VFX Texture Kit]] — `Downloads/VFX Assets`: 1,935 ready-made particle/flipbook/beam textures, catalogued in its `_catalog/`; the vfx skill checks it before drawing (`kit.py`)

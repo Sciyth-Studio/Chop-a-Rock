@@ -21,7 +21,7 @@ local ZONES = {
 	{ Name = "Ruins", Z = 945, Floor = Color3.fromRGB(110, 115, 100), Keys = { "RuinsFirst", "RuinsSecond", "RuinsThird" } },
 	{ Name = "Diamond", Z = -255, Floor = Color3.fromRGB(60, 60, 60), Keys = { "Diamond" } },
 }
-local CENTER_X = -900
+local CENTER_X = -20900
 local SLOT_X = { 55, 0, -60 }
 local ROCK_Z = -22
 local SPLIT_Z = 28
