@@ -10,7 +10,7 @@ export type Step = {
 
 export type FreeGiftSettings = {
 	GroupId: number,
-	Geodes: number,
+	Cash: number,
 	OfferKey: string,
 	Results: {
 		Claimed: string,
@@ -35,7 +35,7 @@ export type FreeGiftSettings = {
 
 local FreeGiftConfig: FreeGiftSettings = {
 	GroupId = 10962733,
-	Geodes = 3,
+	Cash = 1500,
 	OfferKey = "FreeGift",
 	Results = table.freeze({
 		Claimed = "Claimed",

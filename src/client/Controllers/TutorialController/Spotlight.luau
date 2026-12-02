@@ -101,6 +101,8 @@ function Spotlight.TargetFor(step: number, data: any, chopController: any): GuiO
 		and (Tutorial.ForcesPerfect(step, data) or Tutorial.IsCoachedFight(step))
 	then
 		button = goodZone(chopController)
+	elseif step == Tutorial.BuyAura then
+		button = find(TutorialConfig.AuraScreen, { `Tier{TutorialConfig.AuraTier}`, "BuyButton" })
 	end
 	return if button and isShown(button) then button else nil
 end

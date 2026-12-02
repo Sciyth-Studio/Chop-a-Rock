@@ -3,11 +3,12 @@
 local GroupService = game:GetService("GroupService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
 local AnalyticsConfig = require(ReplicatedStorage.Config.AnalyticsConfig)
 local FreeGiftConfig = require(ReplicatedStorage.Config.FreeGiftConfig)
-local CashPack = require(ReplicatedStorage.Utils.CashPack)
 local Packets = require(ReplicatedStorage.Packets)
 local Trove = require(ReplicatedStorage.Packages.Trove)
+local Analytics = require(ServerScriptService.Utils.Analytics)
 
 local FreeGiftService = { Name = "FreeGiftService" }
 
@@ -57,10 +58,11 @@ local function claim(player: Player): string
 		return results.AlreadyClaimed
 	end
 	services.DataService:Set(player, { "Offers", FreeGiftConfig.OfferKey }, true)
-	local cash = CashPack.GeodeValue(FreeGiftConfig.Geodes, data.PeakStrength)
+	local cash = FreeGiftConfig.Cash
 	if cash > 0 then
 		services.DataService:AdjustCash(player, cash, AnalyticsConfig.Sources.FreeGift)
 	end
+	Analytics.LogFirstEvent(player, services.DataService, AnalyticsConfig.Events.FreeGiftClaimed)
 	return results.Claimed
 end
 

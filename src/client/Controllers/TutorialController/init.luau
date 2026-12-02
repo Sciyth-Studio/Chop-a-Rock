@@ -4,25 +4,23 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
-local AuraHint = require(ReplicatedStorage.AuraHint)
 local CannonHint = require(ReplicatedStorage.CannonHint)
 local ChopConfig = require(ReplicatedStorage.Config.ChopConfig)
-local RockHint = require(ReplicatedStorage.RockHint)
 local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local NotificationConfig = require(ReplicatedStorage.Config.NotificationConfig)
+local NumberFormat = require(ReplicatedStorage.Utils.NumberFormat)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 local Tutorial = require(ReplicatedStorage.Tutorial)
 local TutorialConfig = require(ReplicatedStorage.Config.TutorialConfig)
-local AuraHintView = require(script.AuraHint)
 local CannonHintView = require(script.CannonHint)
 local CameraTurn = require(script.CameraTurn)
 local ChopHint = require(script.ChopHint)
+local GoalPan = require(script.GoalPan)
 local Guide = require(script.Guide)
 local Layout = require(script.Layout)
 local Locks = require(script.Locks)
 local Spotlight = require(script.Spotlight)
 local Targets = require(script.Targets)
-local RockHintView = require(script.RockHint)
 local Teleports = require(script.Teleports)
 
 type TroveInstance = typeof(Trove.new())
@@ -76,6 +74,7 @@ local lastPing = -math.huge
 local lineSince = 0
 local noticeUntil = 0
 local chopSince: number? = nil
+local isEnding = false
 
 local function device(): string
 	local inputType = UserInputService:GetLastInputType()
@@ -169,8 +168,11 @@ local function titleFor(step: number): string?
 		local goal = TutorialConfig.FirstChopRocks
 		return `{title} {math.min(Tutorial.RocksBroken(dataController:Get()), goal)}/{goal}`
 	end
-	if step == Tutorial.Open and Tutorial.HasPet(dataController:Get()) then
-		return Tutorial.PlacePetTitle
+	if step == Tutorial.Earn then
+		local cash = dataController:Get({ "Cash" })
+		local price = Tutorial.AuraPrice
+		local current = math.min(if type(cash) == "number" then cash else 0, price)
+		return `{title} ${NumberFormat.Commas(math.floor(current))}/${NumberFormat.Commas(price)}`
 	end
 	return title
 end
@@ -189,9 +191,9 @@ local function detailFor(step: number, target: Targets.Target?): string?
 	local chopController = controllers.ChopController
 	local near = isNear(target)
 	local adornee = if target then target.Adornee else nil
-	if Tutorial.IsTraining(step) then
+	if Tutorial.IsTraining(step) or step == Tutorial.TrainAura then
 		if controllers.TrainingController:IsTraining() then
-			return nil
+			return if step == Tutorial.TrainAura then TutorialConfig.AuraTrainText else nil
 		end
 		return if near then `{promptKey(adornee, "Train", false)} to train` else nil
 	elseif step == Tutorial.GetGeode then
@@ -206,23 +208,15 @@ local function detailFor(step: number, target: Targets.Target?): string?
 			then `{promptKey(adornee, "Grab", false)} to grab!`
 			else `{promptKey(adornee, "Chop", ChopConfig.PromptHoldSeconds > 0)} to chop!`
 	elseif step == Tutorial.Place then
-		return nil
-	elseif step == Tutorial.Open and Tutorial.HasPet(controllers.DataController:Get()) then
 		if not isHoldingPet() then
 			return `{clickVerb()} your Pet!`
 		end
 		return if near then `{clickVerb()} to place!` else nil
-	elseif step == Tutorial.Open then
-		local isReady = adornee ~= nil
-			and adornee:GetAttribute("ReadyAt") ~= nil
-			and workspace:GetServerTimeNow() >= adornee:GetAttribute("ReadyAt")
-		if not isReady then
-			return "Hatching..."
-		end
-		return if near then `{promptKey(adornee, "Open", false)} to hatch!` else nil
-	elseif Tutorial.IsChopping(step) then
+	elseif step == Tutorial.BuyAura then
+		return if near then TutorialConfig.AuraPadText else nil
+	elseif Tutorial.IsChopping(step) or step == Tutorial.Earn or step == Tutorial.Boulder then
 		if chopController:IsMinigameActive() then
-			return `{releaseKey()} in glow!`
+			return if Tutorial.IsChopping(step) then `{releaseKey()} in glow!` else nil
 		end
 		return if near
 			then `{promptKey(adornee, "Chop", ChopConfig.PromptHoldSeconds > 0)} to chop!`
@@ -348,9 +342,10 @@ local function update(dt: number)
 	end
 	if shownStep ~= step then
 		if shownStep and step > shownStep then
-			LocalSound.Play(
-				if step == Tutorial.Final then TutorialConfig.FinalSoundKey else TutorialConfig.StepSoundKey
-			)
+			LocalSound.Play(TutorialConfig.StepSoundKey)
+			if shownStep == Tutorial.BuyAura and isOpen(TutorialConfig.AuraScreen) then
+				controllers.UIController:Close(TutorialConfig.AuraScreen)
+			end
 		end
 		markActive()
 		lineSince = os.clock()
@@ -358,7 +353,7 @@ local function update(dt: number)
 	end
 	local target = Targets.For(step, data)
 	local isDoing = chopController:IsMinigameActive() or controllers.TrainingController:IsTraining()
-	local isIdle = checkIdle(current.Guide, step ~= Tutorial.Final and not isDoing)
+	local isIdle = checkIdle(current.Guide, not isDoing)
 	setTrainScreensHidden(
 		step == Tutorial.Train and not Teleports.IsWorthUsing(Teleports.DestinationFor(step), target)
 	)
@@ -370,7 +365,7 @@ local function update(dt: number)
 	end
 	local isChopHint = (Tutorial.IsChopping(step) or Tutorial.IsCoachedFight(step))
 		and chopController:IsMinigameActive()
-	local isPanelOpen = isOpen("Shop") or isOpen("SellShop")
+	local isPanelOpen = isOpen("Shop") or isOpen("SellShop") or isOpen(TutorialConfig.FreeGiftScreen)
 	local isQuiet = isChopHint or isPanelOpen
 	setText(if isQuiet then nil else titleFor(step), if isQuiet then nil else detail)
 
@@ -401,7 +396,10 @@ local function update(dt: number)
 		Spotlight.Update(current.Spotlight, button)
 	end
 
-	Layout.Update(current.Layout, not (isOpen("Shop") or isOpen("SellShop")))
+	Layout.Update(
+		current.Layout,
+		not (isOpen("Shop") or isOpen("SellShop") or isOpen(TutorialConfig.FreeGiftScreen))
+	)
 
 	if current.ChopHint then
 		local isChopStep = Tutorial.IsChopping(step) or Tutorial.IsCoachedFight(step)
@@ -477,14 +475,6 @@ local hintHelpers: CannonHintView.Helpers = {
 }
 
 local hintKinds: { HintKind } = {
-	{ Shared = RockHint, View = RockHintView.View, ScreenName = "", IdleStages = {}, CloseStages = {} },
-	{
-		Shared = AuraHint,
-		View = AuraHintView.View,
-		ScreenName = TutorialConfig.AuraHint.ScreenName,
-		IdleStages = { AuraHint.Buy },
-		CloseStages = { AuraHint.Train },
-	},
 	{
 		Shared = CannonHint,
 		View = CannonHintView.View,
@@ -627,7 +617,26 @@ local function celebrate()
 	controllers.UIController:Open(TutorialConfig.CompleteScreen)
 end
 
-local function refresh()
+local refresh: () -> ()
+
+local function finishTutorial()
+	if isEnding then
+		return
+	end
+	isEnding = true
+	task.spawn(function()
+		task.wait(TutorialConfig.EndingGraceSeconds)
+		while isOpen(TutorialConfig.FreeGiftScreen) or isBusy() do
+			task.wait(0.1)
+		end
+		GoalPan.Play(controllers)
+		celebrate()
+		isEnding = false
+		refresh()
+	end)
+end
+
+refresh = function()
 	local data = controllers.DataController:Get()
 	local step = Tutorial.StepOf(if type(data) == "table" then data.Tutorial else nil)
 	if Tutorial.IsActive(step) then
@@ -638,10 +647,14 @@ local function refresh()
 	if session then
 		stopSession()
 		if step == Tutorial.Done then
-			celebrate()
+			finishTutorial()
 		end
 	end
 	shownStep = nil
+	if isEnding then
+		stopHint()
+		return
+	end
 	if activeHint(data) then
 		startHint()
 	else

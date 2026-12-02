@@ -103,7 +103,7 @@ local ConfettiConfig: Settings = {
 		RobuxPurchase = "Small",
 	},
 	HatchMinRarity = "Epic",
-	HatchSizes = { Huge = true, Colossal = true },
+	HatchSizes = { Huge = true, Colossal = true, Mega = true, Titan = true },
 	Colors = {
 		Color3.fromRGB(255, 45, 45),
 		Color3.fromRGB(255, 150, 0),

@@ -229,8 +229,6 @@ end
 local tutorialChoices: { Choice } = {
 	{ Value = "All", Label = "All" },
 	{ Value = "Main", Label = "Main Tutorial" },
-	{ Value = "Aura", Label = "Aura Hint" },
-	{ Value = "Rock", Label = "Boulder Hint" },
 	{ Value = "Cannon", Label = "Cannon Hint" },
 }
 
@@ -811,6 +809,14 @@ local AdminConfig: AdminSettings = {
 			Tab = "Shop",
 			Kind = "Button",
 			Alias = "nopotions",
+		},
+		{
+			Id = "PlaytimeRewards",
+			Label = "Playtime Rewards +min (0 resets)",
+			Tab = "Events",
+			Kind = "Number",
+			Default = "5",
+			Alias = "playtime",
 		},
 		{
 			Id = "GiveStarterEgg",

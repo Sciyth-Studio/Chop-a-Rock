@@ -18,6 +18,8 @@ export type AnalyticsSettings = {
 	Sinks: { [string]: CashFlow },
 	RobuxShopFunnel: Funnel,
 	PromptKinds: { string },
+	Events: { [string]: string },
+	FirstEventPrefix: string,
 }
 
 local gameplay = Enum.AnalyticsEconomyTransactionType.Gameplay.Name
@@ -46,7 +48,6 @@ local AnalyticsConfig: AnalyticsSettings = {
 	},
 	Sinks = {
 		Aura = table.freeze({ Type = shop, Sku = "Aura" }),
-		Geode = table.freeze({ Type = shop, Sku = "Geode" }),
 		PedestalSlot = table.freeze({ Type = shop, Sku = "PedestalSlot" }),
 		TrainingUpgrade = table.freeze({ Type = shop, Sku = "TrainingUpgrade" }),
 		BaseUpgrade = table.freeze({ Type = shop, Sku = "BaseUpgrade" }),
@@ -57,11 +58,17 @@ local AnalyticsConfig: AnalyticsSettings = {
 		StepNames = table.freeze({ "Opened", "Prompted", "Purchased" }),
 	},
 	PromptKinds = { "Product", "Pass" },
+	Events = {
+		FreeGiftClaimed = "FreeGiftClaimed",
+		BossWin = "BossWin",
+	},
+	FirstEventPrefix = "Event",
 }
 
 table.freeze(AnalyticsConfig.Sources)
 table.freeze(AnalyticsConfig.Sinks)
 table.freeze(AnalyticsConfig.RobuxShopFunnel)
 table.freeze(AnalyticsConfig.PromptKinds)
+table.freeze(AnalyticsConfig.Events)
 
 return table.freeze(AnalyticsConfig)

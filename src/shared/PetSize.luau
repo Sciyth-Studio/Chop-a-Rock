@@ -23,6 +23,28 @@ function PetSize.Scale(size: string?): number
 	return PetSize.Get(size).Scale
 end
 
+function PetSize.CappedScale(baseStuds: number, sizeScale: number, cap: PetSizeConfig.Cap): number
+	if sizeScale <= 1 or baseStuds <= 0 then
+		return sizeScale
+	end
+	local raw = baseStuds * sizeScale
+	local knee = math.max(cap.KneeStuds, baseStuds)
+	if raw <= knee then
+		return sizeScale
+	end
+	local room = cap.MaxStuds - knee
+	if room <= 0 then
+		return knee / baseStuds
+	end
+	return (knee + room * (1 - math.exp(-(raw - knee) / room))) / baseStuds
+end
+
+function PetSize.Fit(model: Model, baseScale: number, size: string?, cap: PetSizeConfig.Cap): number
+	local _, box = model:GetBoundingBox()
+	local baseStuds = math.max(box.X, box.Y, box.Z) * baseScale / model:GetScale()
+	return baseScale * PetSize.CappedScale(baseStuds, PetSize.Scale(size), cap)
+end
+
 local function isBig(key: string): boolean
 	return PetSizeConfig.Sizes[key].Scale > PetSizeConfig.Sizes[PetSizeConfig.DefaultKey].Scale
 end

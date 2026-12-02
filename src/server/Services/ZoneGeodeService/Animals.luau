@@ -20,6 +20,7 @@ local PetRarity = require(ReplicatedStorage.PetRarity)
 local PetSize = require(ReplicatedStorage.PetSize)
 local PetValue = require(ReplicatedStorage.PetValue)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
+local RevealTierConfig = require(ReplicatedStorage.Config.RevealTierConfig)
 local Tutorial = require(ReplicatedStorage.Tutorial)
 local TutorialConfig = require(ReplicatedStorage.Config.TutorialConfig)
 local Roll = require(script.Parent.Roll)
@@ -59,24 +60,52 @@ local function rarityIndex(petKey: string): number
 end
 
 local function announce(context: Context, player: Player, petKey: string)
-	if not PetRarity.IsAnnounced(petKey) then
+	local rarityKey = PetRarity.Get(petKey) or ""
+	local isBig = (table.find(RarityConfig.Order, rarityKey) or 0)
+		>= (table.find(RarityConfig.Order, RevealTierConfig.AnnounceFrom) or math.huge)
+	if not isBig and not PetRarity.IsAnnounced(petKey) then
 		return
 	end
 	local pet = PetConfig.Pets[petKey]
-	local rarity = RarityConfig.Rarities[PetRarity.Get(petKey) or ""]
+	local rarity = RarityConfig.Rarities[rarityKey]
 	if not pet or not rarity then
 		return
 	end
-	task.delay(AnimalDropConfig.LaunchSeconds + AnimalDropConfig.ShuffleSeconds, function()
+	local tier = RevealTierConfig.Tiers[rarityKey]
+	local freeze = if tier then tier.FreezeSeconds else 0
+	local kind = if isBig then RevealTierConfig.AnnouncementKind else AnimalDropConfig.AnnouncementKind
+	local message = if isBig
+		then string.format(
+			RevealTierConfig.AnnouncementFormat,
+			player.DisplayName,
+			rarity.DisplayName,
+			pet.DisplayName
+		)
+		else `{player.DisplayName} found {rarity.DisplayName} {pet.DisplayName}!`
+	task.delay(AnimalDropConfig.LaunchSeconds + AnimalDropConfig.ShuffleSeconds + freeze, function()
 		for _, other in Players:GetPlayers() do
-			context.Services.NotificationService:Notify(
-				other,
-				AnimalDropConfig.AnnouncementKind,
-				`{player.DisplayName} found {rarity.DisplayName} {pet.DisplayName}!`,
-				ItemIcons.Get("Pet", petKey)
-			)
+			context.Services.NotificationService:Notify(other, kind, message, ItemIcons.Get("Pet", petKey))
 		end
 	end)
+end
+
+local function forcedAnimal(zoneKey: string, rarityKey: string): string?
+	local home = AnimalDropConfig.Zones[zoneKey]
+	if home then
+		for _, animal in home.Animals do
+			if animal.Rarity == rarityKey then
+				return animal.PetKey
+			end
+		end
+	end
+	for _, zone in AnimalDropConfig.Zones do
+		for _, animal in zone.Animals do
+			if animal.Rarity == rarityKey then
+				return animal.PetKey
+			end
+		end
+	end
+	return nil
 end
 
 local function remove(context: Context, player: Player, animal: GroundAnimal, isTaken: boolean)
@@ -293,6 +322,11 @@ function Animals.Roll(context: Context, player: Player, broken: any): (string?, 
 		and not isFirstWaiting
 	then
 		return TutorialConfig.FirstPetKey, 1, TutorialConfig.FirstPetSize
+	end
+	local forcedRarity = services.GeodeService:TakeForcedRarity(player)
+	local forced = if forcedRarity then forcedAnimal(broken.Zone, forcedRarity) else nil
+	if forced then
+		return forced, services.GeodeService:GetLuck(player), nil
 	end
 	local skillLuck =
 		EggLuck.Effect(Roll.Luck(context.Random, broken.Skill, broken.HadMaster, broken.IsGolden))

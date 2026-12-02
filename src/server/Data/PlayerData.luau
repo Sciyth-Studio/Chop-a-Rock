@@ -57,6 +57,12 @@ export type Offline = {
 	LastAt: number,
 }
 
+export type PlaytimeRewards = {
+	StartedAt: number,
+	LastAt: number,
+	Claimed: { [string]: boolean },
+}
+
 export type Data = {
 	SchemaVersion: number,
 	Cash: number,
@@ -99,6 +105,7 @@ export type Data = {
 	StarterPack: StarterPack,
 	StarterEgg: StarterEgg,
 	Offline: Offline,
+	PlaytimeRewards: PlaytimeRewards,
 	PendingPets: { [string]: number },
 	Exclusives: { [string]: boolean },
 	GiftsReceived: { [string]: number },
@@ -159,6 +166,7 @@ PlayerData.Template = {
 	StarterPack = { Bought = false, OfferEndsAt = 0, SecondChanceUsed = false },
 	StarterEgg = { HasEgg = false, HasLanded = false, SecondsLeft = 0, PadIndex = 0, IsOpened = false },
 	Offline = { LastAmount = 0, LastAt = 0 },
+	PlaytimeRewards = { StartedAt = 0, LastAt = 0, Claimed = {} },
 	PendingPets = {},
 	Exclusives = {},
 	GiftsReceived = {},
@@ -432,6 +440,20 @@ function PlayerData.Validate(data: any): boolean
 			return false
 		end
 	end
+	if data.PlaytimeRewards ~= nil then
+		local playtime = data.PlaytimeRewards
+		if type(playtime) ~= "table" then
+			return false
+		end
+		for _, key in { "StartedAt", "LastAt" } do
+			if playtime[key] ~= nil and not natural(playtime[key]) then
+				return false
+			end
+		end
+		if playtime.Claimed ~= nil and not flags(playtime.Claimed) then
+			return false
+		end
+	end
 	if data.Receipts ~= nil then
 		if type(data.Receipts) ~= "table" then
 			return false
@@ -463,6 +485,7 @@ function PlayerData.Migrate(data: any)
 	if data.Tutorial == nil and hasProgress(data) then
 		data.Tutorial = { Step = Tutorial.Done, Taps = 0, Furthest = Tutorial.LastMilestone }
 	end
+	Tutorial.Migrate(data.Tutorial)
 	if data.Hints == nil and type(data.Cannons) == "table" and next(data.Cannons) ~= nil then
 		data.Hints = { [cannonHint.Key] = CannonHint.Done, [cannonHint.FurthestKey] = CannonHint.Done }
 	end

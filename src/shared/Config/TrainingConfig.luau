@@ -240,9 +240,9 @@ local TrainingConfig: TrainingSettings = {
 	StandKeyAttribute = "StandKey",
 	StandCheckSeconds = 1,
 	MaxLingerStuds = 15,
-	-- Walking up to your own board starts training; pushing the stick or WASD stops it.
+	-- Pushing the stick or WASD stops training. AutoStart (walk up to start) was turned off 2026-12-01; the prompt starts it.
 	-- After a stop you must walk past AutoRearmStuds before it can start again.
-	AutoStart = true,
+	AutoStart = false,
 	AutoStartStuds = 4.5, -- BaseSpawn is 5 studs from the board, so a teleport home doesn't start training
 	AutoRearmStuds = 9,
 	AutoCheckSeconds = 0.2,

@@ -12,6 +12,7 @@ local ViewportScale = require(ReplicatedStorage.Utils.ViewportScale)
 local Packets = require(ReplicatedStorage.Packets)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 local Tutorial = require(ReplicatedStorage.Tutorial)
+local WelcomeBackConfig = require(ReplicatedStorage.Config.WelcomeBackConfig)
 local ShopCards = require(script.Parent.Parent.ShopCards)
 local ShopPrices = require(script.Parent.Parent.ShopPrices)
 local Types = require(script.Parent.Parent.Types)
@@ -36,6 +37,16 @@ function WelcomeBack.new(context: Types.Context, gui: ScreenGui): Types.Screen
 	end
 	local hasShown = false
 	local isOpen = false
+
+	local raysInstance = if inner then inner:FindFirstChild("Rays", true) else nil
+	local rays = if raysInstance and raysInstance:IsA("ImageLabel") then raysInstance else nil
+	if rays then
+		rays.Image = WelcomeBackConfig.RaysImage
+		rays.ImageColor3 = WelcomeBackConfig.RaysColor
+		rays.ImageTransparency = WelcomeBackConfig.RaysTransparency
+	else
+		warn(`[WelcomeBack] Missing Rays ImageLabel in {gui:GetFullName()}`)
+	end
 
 	local claim = if inner then ShopCards.Find(inner, "ClaimButton") else nil
 	local triple = if inner then ShopCards.Find(inner, "ClaimX3Button") else nil
@@ -78,6 +89,12 @@ function WelcomeBack.new(context: Types.Context, gui: ScreenGui): Types.Screen
 		if isOpen and amount() <= 0 then
 			LocalSound.Play(MonetizationConfig.BoughtSound)
 			context.Close(SCREEN_NAME)
+		end
+	end)
+
+	trove:Connect(RunService.RenderStepped, function(dt: number)
+		if isOpen and rays then
+			rays.Rotation = (rays.Rotation + WelcomeBackConfig.RaysDegreesPerSecond * dt) % 360
 		end
 	end)
 

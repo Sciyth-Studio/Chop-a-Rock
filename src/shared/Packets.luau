@@ -238,6 +238,9 @@ local Packets = {
 	GiftReceived = Packet("GiftReceived", Packet.String, Packet.String, Packet.NumberF64),
 	ClaimOffline = Packet("ClaimOffline"):RateLimit(1, 2),
 	ClaimFreeGift = Packet("ClaimFreeGift"):Response(Packet.String):RateLimit(2, 1),
+	ClaimPlaytimeReward = Packet("ClaimPlaytimeReward", Packet.NumberU8)
+		:Response(Packet.String)
+		:RateLimit(4, 1),
 	ThankGift = Packet("ThankGift", Packet.NumberF64):RateLimit(2, 5),
 	PurchaseAnnounced = Packet(
 		"PurchaseAnnounced",

@@ -1,10 +1,10 @@
 --!nocheck
 -- Chop a Rock base plot, rebuilt in meshlab 2026-11-09 from the 2026-11-03 Blender plot (assets/Base/BasePlot/plot_builder.py).
 -- 64 wide, 66-94 long by level: three stacked slabs (Edge = lower two, Floor = top, both per level), a centre path that drapes down the front steps (Path)
--- with a white stringer trim on both edges (Trim), 12 hatch pads 3x2 per side (PadFrames + Pad1-12 centres; 8 wide since 2026-11-13) and a raised
--- green pen with a fence. The pen grows in length with the base level: front edge fixed at z 2, 56 wide, 28 deep at
--- level 1 up to 56 deep at level 8; the slabs end 2 studs behind it (Floor/Edge/PenFloor/PenSide/FencePosts/FenceRails per level). Every piece is its own part
--- so each can be recoloured. Front (entrance) faces -Z, pivot bottom centre, 1 unit = 1 stud, flat (no bake).
+-- with a white stringer trim on both edges (Trim), and a raised green pen with a fence. The hatch pads went with eggs; since 2026-12-01 the pen fills the
+-- old pad area: front edge fixed at z -22 (stairs z -28 to -22), 56 wide, 52 deep at level 1 up to 80 deep at level 8; the slabs end 4 studs behind it
+-- (Floor/Edge/PenFloor/PenSide/FencePosts/FenceRails per level). Every piece is its own part so each can be recoloured.
+-- Front (entrance) faces -Z, pivot bottom centre, 1 unit = 1 stud, flat (no bake).
 -- Seeds: 0 = white export with every level's pen parts (suffix _L1.._L8); 1..8 = coloured preview at that level.
 return function(em, lib, Shapes, part)
 	local V3, CF, C3 = lib.Vector3, lib.CFrame, lib.Color3
@@ -18,7 +18,6 @@ return function(em, lib, Shapes, part)
 	end
 	local floorCol = col(59, 59, 59)
 	local stoneCol = col(125, 125, 125)
-	local padCol = col(82, 82, 82)
 	local penCol = col(22, 103, 0)
 
 	local SLABS = { { 64, 0, 0.6 }, { 62, 0.6, 1.4 }, { 60, 1.4, 2.4 } }
@@ -26,16 +25,11 @@ return function(em, lib, Shapes, part)
 	local F = 2.4
 	local SLAB_BEVEL = 0.12
 	local WALK_HALF, WALK_H, TRIM_W, TRIM_H = 4, 0.4, 0.6, 0.1
-	local PAD, PAD_RIM_W, PAD_RIM_H, PAD_BASE_H = 8, 1, 0.5, 0.1
-	local PEN_X, PEN_Z0, PEN_H, PEN_TOP_H = 28, 2, 2, 0.4
-	local STAIR_Z, STAIR_STEPS = -4, 3
+	local PEN_X, PEN_Z0, PEN_H, PEN_TOP_H = 28, -22, 2, 0.4
+	local STAIR_Z, STAIR_STEPS = -28, 3
 	local FENCE_H, POST, POST_GAP, RAIL, FENCE_INSET = 3, 1.2, 7, 0.6, 0.7
 	local RAIL_YS = { 1.1, 2.3 }
-	local PEN_DEPTHS = { 28, 32, 36, 40, 44, 48, 52, 56 }
-	local PADS = {
-		{ 8.5, -21 }, { 8.5, -10 }, { 17.15, -21 }, { 17.15, -10 }, { 25.8, -21 }, { 25.8, -10 },
-		{ -8.5, -21 }, { -8.5, -10 }, { -17.15, -21 }, { -17.15, -10 }, { -25.8, -21 }, { -25.8, -10 },
-	}
+	local PEN_DEPTHS = { 52, 56, 60, 64, 68, 72, 76, 80 }
 
 	local function new(name)
 		return Shapes.new(part(name), lib)
@@ -117,18 +111,6 @@ return function(em, lib, Shapes, part)
 			for _, r in rects do
 				boxIn(trim, xa, xb, r[3], r[4], r[1], r[2], stoneCol)
 			end
-		end
-
-		local frames = new("BasePlot_PadFrames")
-		local half, top = PAD / 2, F + PAD_RIM_H
-		local inner = PAD / 2 - PAD_RIM_W + 0.02
-		for i, c in PADS do
-			local cx, cz = c[1], c[2]
-			boxIn(frames, cx - half, cx + half, F - 0.01, top, cz + half - PAD_RIM_W, cz + half, stoneCol, 0.1)
-			boxIn(frames, cx - half, cx + half, F - 0.01, top, cz - half, cz - half + PAD_RIM_W, stoneCol, 0.1)
-			boxIn(frames, cx - half, cx - half + PAD_RIM_W, F - 0.01, top, cz - half + PAD_RIM_W, cz + half - PAD_RIM_W, stoneCol, 0.1)
-			boxIn(frames, cx + half - PAD_RIM_W, cx + half, F - 0.01, top, cz - half + PAD_RIM_W, cz + half - PAD_RIM_W, stoneCol, 0.1)
-			boxIn(new(`BasePlot_Pad{i}`), cx - inner, cx + inner, F - 0.01, F + PAD_BASE_H, cz - inner, cz + inner, padCol)
 		end
 	end
 

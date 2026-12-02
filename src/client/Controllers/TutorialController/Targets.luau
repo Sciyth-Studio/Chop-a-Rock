@@ -190,10 +190,10 @@ local function pen(): Target?
 end
 
 function Targets.For(step: number, data: any): Target?
-	if step == Tutorial.Open and Tutorial.HasPet(data) then
+	if step == Tutorial.Place and Tutorial.HasPet(data) then
 		return pen()
 	end
-	if Tutorial.IsTraining(step) then
+	if Tutorial.IsTraining(step) or step == Tutorial.TrainAura then
 		return trainingStand()
 	elseif Tutorial.IsChopping(step) then
 		return nearestRock(TutorialConfig.FirstChopRockKey)
@@ -202,7 +202,15 @@ function Targets.For(step: number, data: any): Target?
 			then nearestIn(AnimalDropConfig.FolderName, AnimalDropConfig.PromptRangeStuds)
 			else nearestIn(ZoneGeodeConfig.FolderName, ZoneGeodeConfig.PromptRangeStuds)
 		return drop or nearestRock(TutorialConfig.FirstChopRockKey)
-	elseif step == Tutorial.Place or step == Tutorial.Open then
+	elseif step == Tutorial.Earn then
+		return nearestRock(TutorialConfig.FirstChopRockKey)
+	elseif step == Tutorial.BuyAura then
+		return shopPad(TutorialConfig.AuraScreen)
+	elseif step == Tutorial.Gift then
+		return shopPad(TutorialConfig.FreeGiftScreen)
+	elseif step == Tutorial.Boulder then
+		return nearestRock(TutorialConfig.BoulderRockKey)
+	elseif step == Tutorial.Place then
 		return hatchPad(data)
 	end
 	return nil

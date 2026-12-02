@@ -10,10 +10,13 @@ local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local PetConfig = require(ReplicatedStorage.Config.PetConfig)
 local PetModifier = require(ReplicatedStorage.PetModifier)
 local PetSize = require(ReplicatedStorage.PetSize)
+local PetSizeConfig = require(ReplicatedStorage.Config.PetSizeConfig)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
 local Silhouette = require(ReplicatedStorage.Utils.Silhouette)
 local Trove = require(ReplicatedStorage.Packages.Trove)
+local Typography = require(ReplicatedStorage.Utils.Typography)
 local Scene = require(script.Parent.Scene)
+local Spectacle = require(script.Parent.Spectacle)
 
 export type Drop = {
 	Id: number,
@@ -46,6 +49,7 @@ export type Shown = {
 	IsRevealed: boolean,
 	Prompt: ProximityPrompt?,
 	IsGone: boolean,
+	Stage: Spectacle.Stage?,
 }
 
 local AnimalReveal = {}
@@ -70,7 +74,7 @@ local function buildPet(petKey: string, modifier: string?, size: string?): Model
 			descendant.CanTouch = false
 		end
 	end
-	model:ScaleTo(model:GetScale() * PetSize.Scale(size))
+	model:ScaleTo(PetSize.Fit(model, PetConfig.ToolScale, size, PetSizeConfig.Caps.Reveal))
 	return model
 end
 
@@ -142,6 +146,42 @@ local function heartbeat(seconds: number, shown: Shown, step: (alpha: number) ->
 	return false
 end
 
+local function luckLabel(context: Context, trove: any, top: Vector3): (BasePart?, (number) -> ())
+	local asset = AssetRegistry.get(EggDropConfig.LabelTemplateKey)
+	if not asset:IsA("BillboardGui") then
+		asset:Destroy()
+		return nil, function(_value: number) end
+	end
+	local anchor = Instance.new("Part")
+	anchor.Name = "LuckAnchor"
+	anchor.Size = Vector3.one * 0.2
+	anchor.Transparency = 1
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.CastShadow = false
+	anchor.Position = top + Vector3.new(0, EggDropConfig.LabelHeightStuds, 0)
+	anchor.Parent = context.Folder
+	trove:Add(anchor)
+	local billboard: BillboardGui = asset
+	Typography.Apply(billboard)
+	billboard.Adornee = anchor
+	local label = billboard:FindFirstChild("Luck", true)
+	local clover = billboard:FindFirstChild("Clover", true)
+	if clover and clover:IsA("ImageLabel") then
+		clover.Image = EggDropConfig.LuckIcon
+	end
+	billboard.Parent = anchor
+	trove:Add(billboard)
+	return anchor,
+		function(value: number)
+			if label and label:IsA("TextLabel") then
+				label.Text = string.format(AnimalDropConfig.LuckLabelFormat, value)
+			end
+		end
+end
+
 local function addPrompt(context: Context, shown: Shown, drop: Drop)
 	local part = shown.Model.PrimaryPart or shown.Model:FindFirstChildWhichIsA("BasePart", true)
 	if not part then
@@ -190,10 +230,6 @@ local function reveal(context: Context, shown: Shown, drop: Drop, finalSave: Sil
 			context.Flash()
 			context.Celebrate(drop.Rarity, drop.Size, drop.PetKey)
 		end
-		local rounded = math.floor(drop.Luck)
-		if drop.Luck > AnimalDropConfig.LuckyFlashMin then
-			context.Notify(string.format(AnimalDropConfig.LuckyFlashFormat, rounded))
-		end
 	end
 	local labelFolder = Instance.new("Folder")
 	labelFolder.Name = "Label"
@@ -209,6 +245,16 @@ local function reveal(context: Context, shown: Shown, drop: Drop, finalSave: Sil
 		Modifier = drop.Modifier,
 		Size = drop.Size,
 	}, boxSize.Y)
+	if shown.Stage then
+		local pet = PetConfig.Pets[drop.PetKey]
+		Spectacle.Pop(
+			shown.Stage,
+			CFrame.new(drop.Position),
+			CFrame.new(drop.Position + Vector3.new(0, boxSize.Y / 2, 0)),
+			boxSize,
+			if pet then pet.DisplayName else drop.PetKey
+		)
+	end
 end
 
 function AnimalReveal.Hop(context: Context, shown: Shown)
@@ -251,9 +297,14 @@ function AnimalReveal.Play(context: Context, drop: Drop): Shown?
 	end
 	local trove = Trove.new()
 	trove:Add(model)
-	local shown: Shown = { Trove = trove, Model = model, IsRevealed = false, IsGone = false, Prompt = nil }
+	local stage = if context.IsOwn() then Spectacle.New(drop.Rarity) else nil
+	local shown: Shown =
+		{ Trove = trove, Model = model, IsRevealed = false, IsGone = false, Prompt = nil, Stage = stage }
 	trove:Add(function()
 		shown.IsGone = true
+		if stage then
+			Spectacle.Finish(stage)
+		end
 	end)
 	local target = groundedPivot(model, drop.Position)
 	local finalSave = Silhouette.Apply(model)
@@ -277,9 +328,40 @@ function AnimalReveal.Play(context: Context, drop: Drop): Shown?
 		local all = table.clone(others)
 		table.insert(all, model)
 		local shownIndex = #all
+		local tier = if stage then stage.Tier else nil
+		if stage and tier then
+			local _, boxSize = model:GetBoundingBox()
+			local glow = Instance.new("Part")
+			glow.Name = "RevealGlow"
+			glow.Anchored = true
+			glow.CanCollide = false
+			glow.CanQuery = false
+			glow.CanTouch = false
+			glow.Transparency = 1
+			glow.Size = Vector3.one
+			glow.CFrame = CFrame.new(drop.Position + Vector3.new(0, boxSize.Y / 2, 0))
+			glow.Parent = context.Folder
+			trove:Add(glow)
+			Spectacle.ScheduleRiser(stage, AnimalDropConfig.ShuffleSeconds)
+			task.delay(math.max(0, AnimalDropConfig.ShuffleSeconds - tier.TeaseSeconds), function()
+				if not shown.IsGone then
+					Spectacle.Tease(stage, glow)
+				end
+			end)
+		end
+		local _, modelSize = model:GetBoundingBox()
+		local luckAnchor, setLuck = luckLabel(context, trove, drop.Position + Vector3.new(0, modelSize.Y, 0))
+		local finalLuck = math.max(drop.Luck, 1)
+		local shownLuck = -1
 		heartbeat(AnimalDropConfig.ShuffleSeconds, shown, function(alpha: number)
 			local eased = 1 - (1 - alpha) ^ 3
+			local luckValue = math.floor((1 + (finalLuck - 1) * eased) * 100 + 0.5) / 100
+			if luckValue ~= shownLuck then
+				shownLuck = luckValue
+				setLuck(luckValue)
+			end
 			local swap = math.floor(eased * AnimalDropConfig.ShuffleSwaps)
+				+ Spectacle.ExtraSwaps(tier, alpha, AnimalDropConfig.ShuffleSeconds)
 			local index = if alpha >= 1 then #all else (swap % #all) + 1
 			if index ~= shownIndex then
 				shownIndex = index
@@ -301,12 +383,27 @@ function AnimalReveal.Play(context: Context, drop: Drop): Shown?
 			other:Destroy()
 		end
 		model.Parent = context.Folder
+		if stage and stage.IsLead then
+			Spectacle.Freeze(stage)
+			heartbeat(stage.Tier.FreezeSeconds, shown, function() end)
+			if shown.IsGone then
+				return
+			end
+		end
+		setLuck(finalLuck)
+		if luckAnchor then
+			luckAnchor.Position += Vector3.new(0, AnimalDropConfig.LuckLabelRevealLiftStuds, 0)
+		end
 		reveal(context, shown, drop, finalSave, target)
 		if drop.IsGround then
 			addPrompt(context, shown, drop)
 			return
 		end
-		heartbeat(AnimalDropConfig.ShowSeconds, shown, function() end)
+		heartbeat(
+			AnimalDropConfig.ShowSeconds + (if tier then tier.ExtraShowSeconds else 0),
+			shown,
+			function() end
+		)
 		AnimalReveal.Hop(context, shown)
 	end)
 	return shown

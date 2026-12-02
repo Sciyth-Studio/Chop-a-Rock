@@ -11,6 +11,7 @@ local PetSize = require(ReplicatedStorage.PetSize)
 local PromptStat = require(ReplicatedStorage.Utils.PromptStat)
 local PetSizeConfig = require(ReplicatedStorage.Config.PetSizeConfig)
 local PetMotionConfig = require(ReplicatedStorage.Config.PetMotionConfig)
+local PetModifier = require(ReplicatedStorage.PetModifier)
 local WeatherConfig = require(ReplicatedStorage.Config.WeatherConfig)
 
 export type PenPetView = {
@@ -23,6 +24,16 @@ export type PenPetView = {
 local Display = {}
 
 local random = Random.new()
+
+local SIZE_GROWTH_ATTRIBUTE = "SizeGrowth"
+
+local function reachOf(model: Model): (number, number)
+	local _, box = model:GetBoundingBox()
+	local growth = model:GetAttribute(SIZE_GROWTH_ATTRIBUTE)
+	local longest = math.max(box.X, box.Y, box.Z)
+	local normalLongest = if typeof(growth) == "number" and growth > 0 then longest / growth else longest
+	return math.sqrt(box.X * box.X + box.Z * box.Z) / 2, math.max(longest - normalLongest, 0) / 2
+end
 
 local function setModifier(model: Instance, modifier: string?, isCatch: boolean)
 	if model:GetAttribute(WeatherConfig.ModifierAttribute) == modifier then
@@ -52,7 +63,8 @@ local function buildPet(petKey: string, size: string?, scale: number): Model?
 	local model = asset :: Model
 	model:SetAttribute("PetKey", petKey)
 	model:SetAttribute(PetSizeConfig.Attribute, size)
-	local petScale = scale * PetSize.Scale(size)
+	local petScale = PetSize.Fit(model, scale, size, PetSizeConfig.Caps.Pen)
+	model:SetAttribute(SIZE_GROWTH_ATTRIBUTE, petScale / scale)
 	for _, descendant in model:GetDescendants() do
 		if descendant:IsA("BasePart") then
 			descendant.Anchored = true
@@ -107,7 +119,7 @@ local function penFolder(plot: Model): Folder
 	return created
 end
 
-local function addPickUp(model: Model, slot: number, onPickUp: (slot: number) -> ())
+local function addPickUp(model: Model, slot: number, extraRange: number, onPickUp: (slot: number) -> ())
 	local part = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart", true)
 	if not part then
 		return
@@ -117,7 +129,7 @@ local function addPickUp(model: Model, slot: number, onPickUp: (slot: number) ->
 	prompt.ActionText = PedestalConfig.PenPickUpText
 	prompt.HoldDuration = 0
 	prompt.Style = Enum.ProximityPromptStyle.Custom
-	prompt.MaxActivationDistance = PedestalConfig.PenPetPromptRangeStuds
+	prompt.MaxActivationDistance = PedestalConfig.PenPetPromptRangeStuds + extraRange
 	prompt.RequiresLineOfSight = false
 	prompt:SetAttribute("Active", true)
 	CollectionService:AddTag(prompt, "OwnedPrompt")
@@ -140,8 +152,6 @@ function Display.RenderPen(
 		return
 	end
 	local folder = penFolder(plot)
-	local halfX = pen.Size.X / 2 - PedestalConfig.PenMarginStuds
-	local halfZ = pen.Size.Z / 2 - PedestalConfig.PenMarginStuds
 	local top = pen.CFrame * CFrame.new(0, pen.Size.Y / 2, 0)
 	for _, slot in PedestalConfig.UnlockOrder do
 		local name = `PenPet{slot}`
@@ -162,6 +172,10 @@ function Display.RenderPen(
 			local model = buildPet(view.PetKey, view.Size, PedestalConfig.PetScale)
 			if model then
 				model.Name = name
+				local radius, extraRange = reachOf(model)
+				local margin = math.max(PedestalConfig.PenMarginStuds, radius)
+				local halfX = math.max(pen.Size.X / 2 - margin, 0)
+				local halfZ = math.max(pen.Size.Z / 2 - margin, 0)
 				local x, z = random:NextNumber(-halfX, halfX), random:NextNumber(-halfZ, halfZ)
 				model:PivotTo(
 					top * CFrame.new(x, 0, z) * CFrame.Angles(0, random:NextNumber(0, 2 * math.pi), 0)
@@ -170,7 +184,7 @@ function Display.RenderPen(
 				model:SetAttribute(PedestalConfig.HopHalfSizeAttribute, Vector3.new(halfX, 0, halfZ))
 				CollectionService:AddTag(model, PedestalConfig.PenPetTag)
 				setModifier(model, view.Modifier, false)
-				addPickUp(model, slot, onPickUp)
+				addPickUp(model, slot, extraRange, onPickUp)
 				model.Parent = folder
 				current = model
 			end
@@ -182,7 +196,11 @@ function Display.RenderPen(
 				pickUp:SetAttribute("OwnerUserId", owner.UserId)
 				local pet = PetConfig.Pets[view.PetKey]
 				pickUp.ObjectText = if pet
-					then PromptStat.Pet(pet.DisplayName, view.Income or 0, view.Size)
+					then PromptStat.Pet(
+						pet.DisplayName,
+						PetModifier.Rate(view.PetKey, view.Modifier, view.Income),
+						view.Size
+					)
 					else ""
 			end
 			current:SetAttribute("Income", view.Income)

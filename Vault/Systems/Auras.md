@@ -12,8 +12,8 @@ Since 2026-11-12 each tier has a themed palette (Core, Main, Edge, Accent, optio
 | # | Name | Price | Training | Speed | Stage | Palette (core / main / edge, accent) |
 |---|---|---|---|---|---|---|
 | 1 | No Aura | free | x1 | +0 | - | none (nothing drawn, no shop row) |
-| 2 | Silver Aura | $150 | x1.25 | +2 | Spark | white / silver / slate, pale blue |
-| 3 | Jade Aura | $2,400 | x1.5 | +4 | Spark | mint / green / teal, gold |
+| 2 | Silver Aura | $150 | x1.5 (was x1.25 until 2026-12-02, draft) | +2 | Spark | white / silver / slate, pale blue |
+| 3 | Jade Aura | $2,400 | x1.75 (was x1.5 until 2026-12-02, draft) | +4 | Spark | mint / green / teal, gold |
 | 4 | Volt Aura | $19,200 | x2 | +6 | Spark | pale lime / electric lime / green, white |
 | 5 | Solar Aura | $153,600 | x2.5 | +8 | Flare | white / yellow / amber, orange |
 | 6 | Golden Aura | $3M | x2.6 | +12 | Flare | white / gold / orange, cyan |

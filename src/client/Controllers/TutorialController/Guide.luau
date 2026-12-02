@@ -22,7 +22,7 @@ local function makeRay(folder: Folder, finish: Attachment): Beam
 	ray.Name = "GuideRay"
 	ray.Texture = TutorialConfig.RayTexture
 	ray.TextureMode = Enum.TextureMode.Wrap
-	ray.TextureLength = TutorialConfig.RaySpacing
+	ray.TextureLength = TutorialConfig.RayWidth
 	ray.TextureSpeed = TutorialConfig.RayScrollSpeed
 	ray.Width0 = TutorialConfig.RayWidth
 	ray.Width1 = TutorialConfig.RayWidth
@@ -31,11 +31,7 @@ local function makeRay(folder: Folder, finish: Attachment): Beam
 	ray.LightEmission = 0
 	ray.LightInfluence = 0
 	ray.Color = ColorSequence.new(TutorialConfig.RayColor)
-	ray.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0),
-		NumberSequenceKeypoint.new(1 - TutorialConfig.RayFadeShare, 0),
-		NumberSequenceKeypoint.new(1, 1),
-	})
+	ray.Transparency = NumberSequence.new(0)
 	ray.Attachment0 = finish
 	ray.Enabled = false
 	ray.Parent = folder
@@ -141,6 +137,7 @@ function Guide.DrawPath(guide: Guide, goal: Vector3, stopStuds: number?)
 	if ray.Width0 ~= width then
 		ray.Width0 = width
 		ray.Width1 = width
+		ray.TextureLength = width
 	end
 	ray.Enabled = true
 end

@@ -34,9 +34,9 @@ local function build(
 		return nil
 	end
 	local model = asset :: Model
-	local sizeScale = PetSize.Scale(size)
-	PetAura.Attach(model, petKey, PetConfig.ToolScale * sizeScale)
-	model:ScaleTo(PetConfig.ToolScale * sizeScale)
+	local toolScale = PetSize.Fit(model, PetConfig.ToolScale, size, PetSizeConfig.Caps.Held)
+	PetAura.Attach(model, petKey, toolScale)
+	model:ScaleTo(toolScale)
 	local handle = model.PrimaryPart :: BasePart
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") then

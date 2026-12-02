@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local ServerScriptService = game:GetService("ServerScriptService")
 local AnalyticsConfig = require(ReplicatedStorage.Config.AnalyticsConfig)
+local Analytics = require(ServerScriptService.Utils.Analytics)
 local ArenaShare = require(ServerScriptService.Utils.ArenaShare)
 local AssetRegistry = require(ReplicatedStorage.AssetRegistry)
 local BlockJudge = require(ServerScriptService.Utils.BlockJudge)
@@ -417,6 +418,7 @@ local function finish(fight: Types.Fight, isWin: boolean, breaker: Player?)
 		local isCredited = dealt >= share * BossConfig.WinCreditShare
 		local paid = 0
 		if isWin and isCredited then
+			Analytics.LogFirstEvent(player, services.DataService, AnalyticsConfig.Events.BossWin)
 			dropChest(fight, player, pending + winBonus(player), name)
 			continue
 		elseif isWin then

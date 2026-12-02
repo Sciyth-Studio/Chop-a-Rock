@@ -86,3 +86,6 @@ Related: [[Rock Spawning]], [[Zone Geodes And Enemies]], [[Admin Panel]], [[Move
 - `EnemyController/SleepMusic.luau`: while you stand in the zone (`Utils/ZoneAt`) whose Guardian you knocked out, and no fight is on, it plays a random `FightMusic` track through `Audio.StartMusic` (holds the normal music like a fight does).
 - Calm: `EnemyConfig.SleepMusic` VolumeShare 0.55, PlaybackSpeed 0.94, EQ HighGain -10 / MidGain -3. In the last `TenseSeconds` (10, same as the roll-over stage) it eases over 1.5 s to full volume, speed 1 and no EQ, so the music swells as it wakes. Leaving the zone, the Guardian waking or a fight starting fades it out (0.6 s); a fight then starts its own fight track.
 - Snores, snorts, grumbles and ticks from `Sleep.luau` still play over it. Values are first guesses; not heard or playtested.
+
+## Knockout text (2026-12-01, user: "guardians still say free eggs when you beat them")
+With eggs gone, the Guardian bar knockout timer reads "Knocked out! m:ss" (draft wording; `GuardianBarConfig.TimerFormat`, plus the `StarterGui.GuardianBar.Root.Body.Timer`/`TimerShadow` placeholders in Studio). Not playtested.

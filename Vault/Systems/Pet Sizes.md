@@ -1,5 +1,5 @@
 ---
-description: Pet size tiers (built 2026-10-28, reworked 2026-10-29) - Tiny, Normal, Big, Giant, Huge, Colossal rolled on every grant, luck pushes only the sizes above Normal, looks only (no $/s), scaled models, size labels.
+description: Pet size tiers (built 2026-10-28, 10x ladder 2026-12-01) - Tiny, Normal, Big, Giant, Huge, Colossal, Mega, Titan rolled on every grant, luck pushes only the sizes above Normal, looks only (no $/s), soft stud caps per place, size labels.
 type: system
 ---
 # Pet sizes
@@ -7,9 +7,14 @@ type: system
 Decided by the user 2026-10-28. Every number is a draft in `PetSizeConfig`.
 
 ## Rules
-- Tiers, odds and model scale (user, 2026-10-29): Tiny 15% x0.75, Normal 55% x1, Big 20% x1.2, Giant 7% x1.4, Huge 2.5% x1.65, Colossal 0.5% x2. Tiny is smaller than a normal Pet.
+- Tiers, odds and model scale (user approved 2026-12-02 after asking for 20x, "10x isnt big enough"; kids like huge): Tiny 15% x0.75, Normal 54% x1, Big 18% x1.5, Giant 8% x2, Huge 3.5% x3, Colossal 1.1% x5, Mega 0.3% x10, Titan 0.1% x20. History: x0.75-x2 (2026-10-29), x10 top (2026-12-01). Keys kept so saved Pets and the tutorial first Pet (`TutorialConfig.FirstPetSize = "Huge"`, now x3) need no migration.
+- Soft caps (`PetSizeConfig.Caps`, `PetSize.Fit` / `CappedScale`): a Pet grows at its full size scale until its longest side reaches `KneeStuds`, then eases toward `MaxStuds` and never passes it, so a Titan always looks bigger than a Mega. Measured on the real model, so big species (Big Croc, Dragon) hit the cap earlier. Since 2026-12-02 (user approved the 40/24/40 ceilings): pen 24 → 40 studs (pen is 56 wide, 52+ deep; a square-ish 40-stud Titan turned 45° can poke a couple of studs past the box corners); held over the head 12 → 24; drop and geode reveal 24 → 40. A Normal Pet is about 6 studs in the pen, in the hand and as a rock drop, about 3 in the hatch pad reveal. Uncapped, a Titan Big Croc would be 270 studs.
+- Pen: each Pet hops inside the pen box minus `max(PenMarginStuds, half its footprint diagonal)`, so a Titan barely moves and stays inside the box (except the corner case above); its Pick Up prompt range grows by half of how much the size made it longer (`SizeGrowth` attribute on the pen model).
+- Rock drops (`HatchController/AnimalReveal`) are built at `PetConfig.ToolScale` x size since 2026-12-02 (user: "match hand scale"), so a dropped Pet looks the size it will be in your hand; before, drops were half that and a Giant on the ground looked like a Normal in hand. The shuffle look-alikes use the same scale.
+- Pen Pick Up prompt $/s uses `PetModifier.Rate` (2026-12-02): it passed the raw saved `Income`, which is nil for most Pets, so every prompt read $0/s.
+- UI previews (Pets panel, Sell Shop, Index, toolbar) fit the model to the frame, so size shows only as the label and the name prefix. Confetti fires for Huge and up (`ConfettiConfig.HatchSizes`).
 - Looks only: size never changes $/s, sell value, Equip Best or the [[Balance Model]].
-- Luck raises only the sizes bigger than Normal (Scale > 1): `PetSize.Chances(luck)` multiplies them by the hatch luck (`GeodeService/Luck.Total`, the same number geode odds use), capped so together they reach at most `MaxBigShare` (75%). Tiny and Normal shrink together to make room, so luck makes Tiny rarer too (luck 2: Tiny 8.6%, Normal 31%; cap: Tiny 5.4%, Normal 20%). Only geode cracks pass luck. Geode Fall, admin, purchase and pending grants roll at luck 1.
+- Luck raises only the sizes bigger than Normal (Scale > 1): `PetSize.Chances(luck)` multiplies them by the hatch luck (`GeodeService/Luck.Total`, the same number geode odds use), capped so together they reach at most `MaxBigShare` (75%). Tiny and Normal shrink together to make room, so luck makes Tiny rarer too (same chances on the 2026-12-02 ladder: luck 2 gives Tiny 8.3%, Normal 29.7%, Titan 0.2%; the cap is reached at luck 2.42: Tiny 5.4%, Normal 19.6%, Titan 0.24%). Only geode cracks pass luck. Geode Fall, admin, purchase and pending grants roll at luck 1.
 - Exclusive Pets (Champ, Kingy) are always Normal, like modifiers.
 
 ## Where things live

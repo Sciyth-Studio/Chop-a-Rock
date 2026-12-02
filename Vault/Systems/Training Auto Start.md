@@ -1,7 +1,7 @@
 ---
-description: Walking up to your own base's training board starts training and pushing the stick or WASD stops it (2026-11-17, for phone players).
+description: Walk-to-start was turned OFF 2026-12-01 (user found it annoying); the Train prompt starts training again. Pushing the stick or WASD still stops it (2026-11-17, for phone players).
 type: system
-updated: 2026-11-17
+updated: 2026-12-01
 ---
 # Training Auto Start
 
@@ -14,3 +14,6 @@ User 2026-11-17: the hint said "Press Space to stop training" on every platform,
 - **Off switch:** `TrainingConfig.AutoStart = false` turns off auto-start. The prompt is still there either way.
 
 Playtested by Claude 2026-11-17 in Studio (server teleports and keyboard input): standing at the spawn distance didn't start, walking out past 9 and back to 4 started training, S stopped it, and Space stopped it without a restart while standing still. Not tried on a phone or with a controller stick.
+
+## 2026-12-01: walk-to-start off
+User: "me changing training to be a walk near instead of a press to start is actually annoying, i want that changed back". `TrainingConfig.AutoStart = false`, so the "Train" prompt starts training again. The user chose to keep walk-to-stop, Space, A/B and the Stop button, and the "Walk away to stop" hint. The tutorial train step ("Break the boards!") does not depend on auto start.

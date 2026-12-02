@@ -61,7 +61,7 @@ Phases live in `ROADMAP.md`; this is the task-level list. Claude ticks items off
   - **Progression and economy**
     - P2 Training shows a progress meter to your next rock unlock
     - Done 2026-11-17: walking up to your own board starts training and moving stops it; hint is "Walk away to stop" ([[Training Auto Start]]). Try it on a phone
-    - P2 Cash pack gift stops scaling past the Forest ([[Cash Packs]] / [[Free Gift]]; confirm which gift)
+    - Done 2026-12-01 (code, not playtested): the Free Gift pays a fixed $1,500 draft (the Forest amount) instead of scaling ([[Free Gift]]). Cash packs still scale by zone on purpose
     - P2 Show Pet rarity instead of $/s (prompts, hatch label; [[Interaction Prompts]])
   - **UI and info**
     - Done 2026-11-13: hover or tap an event icon for a card with what it is, what it does and when it starts or ends ([[Event Clock]])

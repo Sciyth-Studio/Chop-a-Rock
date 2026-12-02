@@ -505,6 +505,12 @@ function GeodeService.ForceNextRarity(_self: any, player: Player, rarityKey: str
 	context.ForcedRarities[player] = rarityKey
 end
 
+function GeodeService.TakeForcedRarity(_self: any, player: Player): string?
+	local rarity = context.ForcedRarities[player]
+	context.ForcedRarities[player] = nil
+	return rarity
+end
+
 function GeodeService.Init(_self: any, registry: { [string]: any })
 	context.Services = registry
 end

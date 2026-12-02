@@ -10,6 +10,7 @@ local DiamondRockConfig = require(ReplicatedStorage.Config.DiamondRockConfig)
 local GeodeFallConfig = require(ReplicatedStorage.Config.GeodeFallConfig)
 local HotStreakConfig = require(ReplicatedStorage.Config.HotStreakConfig)
 local IndexConfig = require(ReplicatedStorage.Config.IndexConfig)
+local FreeGiftConfig = require(ReplicatedStorage.Config.FreeGiftConfig)
 local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
 local PetRarity = require(ReplicatedStorage.PetRarity)
@@ -22,6 +23,7 @@ local WalkSpeedConfig = require(ReplicatedStorage.Config.WalkSpeedConfig)
 local WeatherConfig = require(ReplicatedStorage.Config.WeatherConfig)
 local HatchOdds = require(ReplicatedStorage.HatchOdds)
 local PedestalSlots = require(ReplicatedStorage.PedestalSlots)
+local PlaytimeRewardConfig = require(ReplicatedStorage.Config.PlaytimeRewardConfig)
 local BaseLevels = require(ReplicatedStorage.Utils.BaseLevels)
 local EnemyRules = require(ReplicatedStorage.Utils.EnemyRules)
 local GeodeOrder = require(ReplicatedStorage.Utils.GeodeOrder)
@@ -149,8 +151,6 @@ end
 
 local tutorialServices: { [string]: string } = {
 	Main = "TutorialService",
-	Aura = "AuraHintService",
-	Rock = "RockHintService",
 	Cannon = "CannonHintService",
 }
 
@@ -303,6 +303,19 @@ local Commands: { [string]: Types.Handler } = {
 	ClearPotions = function(context: Types.Context, player: Player, _argument: string)
 		context.Services.PotionService:Clear(player)
 		notify(context, player, "potions cleared")
+	end,
+	PlaytimeRewards = function(context: Types.Context, player: Player, argument: string)
+		local minutes = number(context, player, argument, 0, PlaytimeRewardConfig.AdminMaxMinutes)
+		if minutes and context.Services.PlaytimeRewardService:AddMinutes(player, minutes) then
+			local elapsed = context.Services.PlaytimeRewardService:GetElapsed(player)
+			notify(
+				context,
+				player,
+				if minutes <= 0
+					then "playtime rewards reset"
+					else `playtime {elapsed // 60}:{string.format("%02d", elapsed % 60)}`
+			)
+		end
 	end,
 	SetTrainingTier = function(context: Types.Context, player: Player, argument: string)
 		local tier = number(context, player, argument, 1, #TrainingConfig.Stands)
@@ -543,6 +556,9 @@ local Commands: { [string]: Types.Handler } = {
 			end
 		end
 		context.Services.DataService:Set(player, { "Offers", MonetizationConfig.TasteOfferKey }, nil)
+		if key == "All" or tutorialServices[key] == "TutorialService" then
+			context.Services.DataService:Set(player, { "Offers", FreeGiftConfig.OfferKey }, nil)
+		end
 		notify(context, player, `{key} tutorial reset`)
 	end,
 	SimulateOffline = function(context: Types.Context, player: Player, argument: string)

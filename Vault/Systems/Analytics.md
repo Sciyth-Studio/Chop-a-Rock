@@ -27,3 +27,12 @@ Transaction types are Roblox's enum names: Gameplay, Shop, IAP, TimedReward.
 - Server: `RobuxShopFunnelService` keeps a session per player with the last prompted kind and id. Purchased logs only when `PromptProductPurchaseFinished` / `PromptGamePassPurchaseFinished` matches that prompt, so buys from elsewhere (can't-afford packs, starter offer, exclusive stand) don't count. Gifts open `GiftPicker`, which closes the shop, so they're outside the funnel.
 
 Related: [[Robux Shop Plan Approved]], [[Cash Packs]], [[Pedestals]]
+
+## Audit (2026-12-01)
+User: "I need to double-check all my funnels are set up, and add more if necessary." Results:
+- Onboarding: steps 8-9 were logged falsely (see [[Tutorial]] "Onboarding funnel v2", rebuilt to 16 steps). Step 4 TakeAnimalHome always equals step 5 in Animal mode.
+- `CannonHint` custom event: cannons are free unlocks, so stages 1 Save and 2 Buy could never fire. `CannonHint.StageOf` now reads old saved 1/2 as Locked. `AuraHint`, `RockHint` and `FirstMasterChop` are fine.
+- RobuxShop funnel is fine. Double Animals and Lucky Chop prompt through `PurchaseController`, so they count.
+- Economy: every source fires. The `Geode` sink was dead (eggs removed) and was deleted. Cannons cost nothing, so there's no cannon sink.
+- **New one-time custom events:** `AnalyticsConfig.Events` `FreeGiftClaimed` (FreeGiftService) and `BossWin` (BossService, credited win, before the chest). `Analytics.LogFirstEvent` stores `Hints.Event<Name> = 1` so each logs once per profile. `Analytics.LogEvent` is the plain wrapper.
+- **Not built:** `FirstRockBreakHit`. The hook belongs in the `TrainingRockTap` handler in `TrainingService/init.luau` (Rock Break), which another session owned at the time: `Analytics.LogFirstEvent(player, services.DataService, "FirstRockBreakHit")` after a gain > 0, plus an `Events` entry.

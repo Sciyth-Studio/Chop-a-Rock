@@ -55,8 +55,10 @@ local function labelFor(id: string): string
 end
 
 local function destinationFor(step: number): string?
-	if Tutorial.IsTraining(step) or step == Tutorial.Place or step == Tutorial.Open then
+	if Tutorial.IsTraining(step) or step == Tutorial.Place or step == Tutorial.TrainAura then
 		return "Base"
+	elseif step == Tutorial.BuyAura then
+		return TutorialConfig.AuraTeleport
 	end
 	return nil
 end

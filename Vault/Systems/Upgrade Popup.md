@@ -1,7 +1,7 @@
 ---
 description: Card under the teleport bar when an upgrade is ready (aura, training stand, base level, new cannon) with the price and a Shop/Go button that teleports you there; replaces the Upgrade Alerts toast. Built 2026-11-30, drafts.
 type: system
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 # Upgrade Popup
 
@@ -14,11 +14,11 @@ Take from it: header title and red X, the item's tile on the left, "You can now 
 | Kind | When | Title | Name | Button |
 |---|---|---|---|---|
 | Aura | next aura affordable | New Aura Unlocked! | aura name, `Red` style, icon tinted in the aura colour | Shop → `Teleport("Aura")` |
-| Training | next stand affordable | New Stand Unlocked! | "<Stand> Stand", `Strength` style, muscle icon | Go → `Teleport("Base")` |
-| Base | next base level affordable | Base Upgrade Ready! | "Base Level N", `Green` style, paw icon | Go → `Teleport("Base")` |
+| Training | next stand affordable | New Stand Unlocked! | "<Stand> Stand", `Strength` style, muscle icon | Go → `Teleport("TrainingUpgrade")` |
+| Base | next base level affordable | Base Upgrade Ready! | "Base Level N", `Green` style, paw icon | Go → `Teleport("BaseUpgrade")` |
 | Cannon | a new cannon unlocks | New Cannon Unlocked! | cannon name, `Orange` style, cannon icon in its colour, price "Free" | Shop → `Teleport("Cannon")` |
 
-- Teleporting onto the Aura or Cannon pad opens that shop (`ShopPad`). Training and base land at `BaseSpawn` by the signs.
+- Teleporting onto the Aura or Cannon pad opens that shop (`ShopPad`). Since 2026-12-01 (user: "The upgrade base should put you in front of the upgrade sign") Training and Base land 6 studs in front of their own plot's `TrainingUpgradeSign` / `BaseUpgradeSign`, facing it: `TeleportConfig.SignLandings` (id → sign tag), `SignBoardName` "Board" (the SurfaceGui is on its Front face, so front = Board LookVector), `SignStandStuds` 6, ground found by a downward ray. These ids are not in `Destinations`, so no teleport bar button; if the sign isn't found it falls back to `BaseSpawn`.
 - Same trigger rule as [[Upgrade Alerts]]: once per upgrade level per session. The red ! billboards stay, and base upgrades got one over your `BaseUpgradeSign` too.
 - One card at a time, queued. A newer card of the same kind replaces a queued one. The timer runs `ShowSeconds` (8), then the next card shows. The X skips to the next card. Shop/Go clears the queue.
 - **Held** (not shown, the timer waits) while the tutorial or any hint runs (`TutorialController:IsHinting`; the hint's dim layer sits over the card and eats clicks) and while `ChopBar` or `EnemyFight` is open (boss fights use `ChopBar`). A card that is showing when a hold starts goes back to the front of the queue. Not `BossBar` or `GuardianBar`: those screens are always open.

@@ -29,7 +29,7 @@ end
 
 function CannonHint.StageOf(data: any): number
 	local stage = hints(data)[settings.Key]
-	return if type(stage) == "number" then stage else CannonHint.Locked
+	return if type(stage) == "number" and stage >= CannonHint.Fire then stage else CannonHint.Locked
 end
 
 function CannonHint.FurthestOf(data: any): number

@@ -21,6 +21,7 @@ local VFXEmit = require(ReplicatedStorage.VFX.Emit) :: any
 
 local Effects = {}
 
+local waitingToCollide: { [BasePart]: true } = setmetatable({}, { __mode = "k" }) :: any
 local shakeSteps = 10
 local shakeStepSeconds = 0.03
 local shakeStuds = 0.5
@@ -353,6 +354,7 @@ local function spawnChunks(position: Vector3, size: Vector3, look: ChunkLook, ch
 		chunk.Anchored = false
 		chunk.CanCollide = true
 		chunk.CanQuery = false
+		chunk.CollisionGroup = ChopConfig.DebrisCollisionGroup
 		chunk.Color = look.Color
 		chunk.Material = look.Material
 		chunk.MaterialVariant = look.MaterialVariant
@@ -380,7 +382,19 @@ local function lookOf(part: BasePart): ChunkLook
 	return { Color = part.Color, Material = part.Material, MaterialVariant = part.MaterialVariant }
 end
 
+local function asDebris(root: Instance)
+	if root:IsA("BasePart") then
+		root.CollisionGroup = ChopConfig.DebrisCollisionGroup
+	end
+	for _, descendant in root:GetDescendants() do
+		if descendant:IsA("BasePart") then
+			descendant.CollisionGroup = ChopConfig.DebrisCollisionGroup
+		end
+	end
+end
+
 local function hide(part: BasePart)
+	waitingToCollide[part] = nil
 	part.Transparency = 1
 	part.CanCollide = false
 	for _, descendant in part:GetDescendants() do
@@ -410,6 +424,7 @@ local function splitRock(part: BasePart, piecesSeconds: number, prepared: LiveSp
 		model = SplitModel.Spawn(part, splitPush)
 	end
 	if model then
+		asDebris(model)
 		task.delay(piecesSeconds, function()
 			if model.Parent then
 				model:Destroy()
@@ -432,6 +447,7 @@ local function splitRock(part: BasePart, piecesSeconds: number, prepared: LiveSp
 		half.Anchored = false
 		half.CanCollide = true
 		half.CanQuery = false
+		half.CollisionGroup = ChopConfig.DebrisCollisionGroup
 		half.Color = part.Color
 		half.Material = part.Material
 		half.MaterialVariant = part.MaterialVariant
@@ -453,6 +469,22 @@ local function splitRock(part: BasePart, piecesSeconds: number, prepared: LiveSp
 	end)
 end
 
+local function collideWhenClear(part: BasePart)
+	local params = OverlapParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	waitingToCollide[part] = true
+	while part.Parent and waitingToCollide[part] do
+		local character = Players.LocalPlayer.Character
+		params.FilterDescendantsInstances = if character then { character } else {}
+		if not character or #workspace:GetPartsInPart(part, params) == 0 then
+			part.CanCollide = true
+			break
+		end
+		task.wait(RockSpawnConfig.ClearCheckSeconds)
+	end
+	waitingToCollide[part] = nil
+end
+
 function Effects.Rise(part: BasePart, target: CFrame, onRisen: () -> (), isQuiet: boolean?)
 	local bottom = target.Position - Vector3.new(0, part.Size.Y / 2, 0)
 	local anchor = anchorAt(bottom, RockSpawnConfig.DustLifetimeSeconds)
@@ -466,11 +498,16 @@ function Effects.Rise(part: BasePart, target: CFrame, onRisen: () -> (), isQuiet
 		playSound(RockSpawnConfig.RiseSoundKey, anchor, nil, RockSpawnConfig.RiseSoundStartSeconds)
 	end
 	local info = TweenInfo.new(RockSpawnConfig.RiseSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local canCollide = part.CanCollide
+	part.CanCollide = false
 	local tween = TweenService:Create(part, info, { CFrame = target })
 	tween.Completed:Once(function()
 		if part.Parent then
 			part.CFrame = target
 			onRisen()
+			if canCollide then
+				task.spawn(collideWhenClear, part)
+			end
 		end
 	end)
 	tween:Play()
@@ -486,6 +523,8 @@ function Effects.Sink(part: BasePart, seconds: number, onSunk: () -> ())
 		RockSpawnConfig.DustLifetimeSeconds
 	)
 	playSound(RockSpawnConfig.RiseSoundKey, anchor, nil, RockSpawnConfig.RiseSoundStartSeconds)
+	waitingToCollide[part] = nil
+	part.CanCollide = false
 	local target = part.CFrame - Vector3.new(0, part.Size.Y + RockSpawnConfig.RiseDepthPaddingStuds, 0)
 	local info = TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 	local tween = TweenService:Create(part, info, { CFrame = target })

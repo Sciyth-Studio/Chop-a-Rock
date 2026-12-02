@@ -7,6 +7,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local AnalyticsConfig = require(ReplicatedStorage.Config.AnalyticsConfig)
 local BlockJudge = require(ServerScriptService.Utils.BlockJudge)
 local BlockRoundConfig = require(ReplicatedStorage.Config.BlockRoundConfig)
+local CannonConfig = require(ReplicatedStorage.Config.CannonConfig)
 local ChopConfig = require(ReplicatedStorage.Config.ChopConfig)
 local ChopTiming = require(ServerScriptService.Utils.ChopTiming)
 local ChopQuality = require(ReplicatedStorage.ChopQuality)
@@ -17,9 +18,11 @@ local RockConfig = require(ReplicatedStorage.Config.RockConfig)
 local RockSpawnConfig = require(ReplicatedStorage.Config.RockSpawnConfig)
 local GoldenRockConfig = require(ReplicatedStorage.Config.GoldenRockConfig)
 local Signal = require(ReplicatedStorage.Packages.Signal)
+local TeleportConfig = require(ReplicatedStorage.Config.TeleportConfig)
 local Trove = require(ReplicatedStorage.Packages.Trove)
 local Tutorial = require(ReplicatedStorage.Tutorial)
 local ZoneRings = require(ReplicatedStorage.Utils.ZoneRings)
+local ZoneScale = require(ReplicatedStorage.Utils.ZoneScale)
 local FirstMaster = require(script.FirstMaster)
 local Session = require(script.Session)
 local SpawnPoints = require(script.SpawnPoints)
@@ -521,6 +524,35 @@ local function onPlayerRemoving(player: Player)
 	onLeave(player)
 end
 
+local function reserveLandings()
+	local folder = workspace:FindFirstChild(TeleportConfig.PointsFolderName)
+	if not folder then
+		return
+	end
+	local names: { string } = {}
+	for _, destination in TeleportConfig.Destinations do
+		if destination.Id == TeleportConfig.LaunchId and destination.Marker ~= "" then
+			table.insert(names, destination.Marker)
+		end
+	end
+	for _, cannon in CannonConfig.Cannons do
+		table.insert(names, cannon.Marker)
+	end
+	for _, name in names do
+		local marker = folder:FindFirstChild(name)
+		if not marker or not marker:IsA("BasePart") then
+			continue
+		end
+		for zone in RockSpawnConfig.Zones do
+			reserved[`Landing/{name}/{zone}`] = {
+				Zone = zone,
+				Position = marker.Position,
+				Radius = RockSpawnConfig.LandingClearanceStuds * ZoneScale.Of(zone),
+			}
+		end
+	end
+end
+
 function RockService.Init(_self: any, registry: { [string]: any })
 	services = registry
 end
@@ -538,6 +570,7 @@ function RockService.Start(_self: any)
 			table.insert(areas, tagged)
 		end
 	end
+	reserveLandings()
 	rings = ZoneRings.Read()
 	ZoneRings.Hide()
 	trove:Add(task.spawn(function()

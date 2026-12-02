@@ -10,6 +10,7 @@ local NumberFormat = require(ReplicatedStorage.Utils.NumberFormat)
 local PetConfig = require(ReplicatedStorage.Config.PetConfig)
 local PetModifier = require(ReplicatedStorage.PetModifier)
 local PetSize = require(ReplicatedStorage.PetSize)
+local PetSizeConfig = require(ReplicatedStorage.Config.PetSizeConfig)
 local RarityConfig = require(ReplicatedStorage.Config.RarityConfig)
 local RarityRibbon = require(ReplicatedStorage.Utils.RarityRibbon)
 local StarterEggConfig = require(ReplicatedStorage.Config.StarterEggConfig)
@@ -246,7 +247,7 @@ function Scene.ShowPet(scene: Types.Scene, hatch: Types.Hatch): Types.ShownPet?
 	local toward = if camera then camera.CFrame.Position - position else scene.Origin.LookVector
 	local flat = Vector3.new(toward.X, 0, toward.Z)
 	local facing = if flat.Magnitude > 0.1 then CFrame.lookAt(position, position + flat) else scene.Origin
-	local scale = model:GetScale() * PetSize.Scale(hatch.Size)
+	local scale = PetSize.Fit(model, model:GetScale(), hatch.Size, PetSizeConfig.Caps.Reveal)
 	model:ScaleTo(scale)
 	model:PivotTo(facing)
 	local box, size = model:GetBoundingBox()

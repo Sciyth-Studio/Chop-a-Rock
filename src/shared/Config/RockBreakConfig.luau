@@ -46,7 +46,7 @@ export type RockBreakSettings = {
 }
 
 local RockBreakConfig: RockBreakSettings = {
-	BonusRepsPerMultiplier = 0.5,
+	BonusRepsPerMultiplier = 0.34,
 	FirstSpawnSeconds = 0.8,
 	SpawnIntervalSeconds = 1.224,
 	SpawnJitterSeconds = 0.3,
@@ -63,18 +63,8 @@ local RockBreakConfig: RockBreakSettings = {
 	MaxIds = 65000,
 	Kinds = {
 		{
-			Multiplier = 1,
-			Weight = 55,
-			Image = "rbxassetid://90984703285068",
-			SizeShortSide = 0.22,
-			LifetimeSeconds = 2.2,
-			Tint = Color3.fromRGB(255, 255, 255),
-			ShardColor = Color3.fromRGB(150, 150, 150),
-			Sparkles = false,
-		},
-		{
 			Multiplier = 2,
-			Weight = 30,
+			Weight = 70,
 			Image = "rbxassetid://140187033320422",
 			SizeShortSide = 0.18,
 			LifetimeSeconds = 1.8,
@@ -84,7 +74,7 @@ local RockBreakConfig: RockBreakSettings = {
 		},
 		{
 			Multiplier = 3,
-			Weight = 10,
+			Weight = 20,
 			Image = "rbxassetid://108483391147092",
 			SizeShortSide = 0.15,
 			LifetimeSeconds = 1.5,
@@ -94,7 +84,7 @@ local RockBreakConfig: RockBreakSettings = {
 		},
 		{
 			Multiplier = 5,
-			Weight = 5,
+			Weight = 10,
 			Image = "rbxassetid://90984703285068",
 			SizeShortSide = 0.12,
 			LifetimeSeconds = 1.2,

@@ -17,7 +17,7 @@ export type Stage = {
 local GuardianBarConfig = {
 	ScreenName = "GuardianBar",
 	TitleFormat = "%s Guardian",
-	TimerFormat = "Free eggs! %d:%02d",
+	TimerFormat = "Knocked out! %d:%02d",
 	Stages = {
 		{
 			Above = 0.5,

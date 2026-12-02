@@ -23,8 +23,11 @@ local reasons = {
 	[Tutorial.Chop] = "Chop first!",
 	[Tutorial.GetGeode] = if Tutorial.IsAnimalMode() then "Pet first!" else "Egg first!",
 	[Tutorial.Place] = "Place first!",
-	[Tutorial.Open] = "Open first!",
-	[Tutorial.Final] = "Almost!",
+	[Tutorial.Earn] = TutorialConfig.ClosedPadText,
+	[Tutorial.BuyAura] = TutorialConfig.ClosedPadText,
+	[Tutorial.Gift] = TutorialConfig.ClosedPadText,
+	[Tutorial.TrainAura] = TutorialConfig.ClosedPadText,
+	[Tutorial.Boulder] = TutorialConfig.ClosedPadText,
 }
 
 function Locks.new(parent: Instance): State

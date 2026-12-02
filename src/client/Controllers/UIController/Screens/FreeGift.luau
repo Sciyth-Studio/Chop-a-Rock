@@ -6,7 +6,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local FreeGiftConfig = require(ReplicatedStorage.Config.FreeGiftConfig)
 local MonetizationConfig = require(ReplicatedStorage.Config.MonetizationConfig)
 local RobuxShopConfig = require(ReplicatedStorage.Config.RobuxShopConfig)
-local CashPack = require(ReplicatedStorage.Utils.CashPack)
 local LocalSound = require(ReplicatedStorage.Utils.LocalSound)
 local NumberFormat = require(ReplicatedStorage.Utils.NumberFormat)
 local ViewportScale = require(ReplicatedStorage.Utils.ViewportScale)
@@ -109,10 +108,11 @@ function FreeGift.new(context: Types.Context, gui: ScreenGui): Types.Screen
 
 	local function refresh()
 		if inner then
-			local strength = dataController:Get({ "PeakStrength" })
-			local cash =
-				CashPack.GeodeValue(FreeGiftConfig.Geodes, if type(strength) == "number" then strength else 0)
-			ShopCards.SetText(inner, "Reward", string.format(texts.Reward, "$" .. NumberFormat.Commas(cash)))
+			ShopCards.SetText(
+				inner,
+				"Reward",
+				string.format(texts.Reward, "$" .. NumberFormat.Commas(FreeGiftConfig.Cash))
+			)
 		end
 		if isClaimed() then
 			ShopCards.SetButton(claim, texts.Claimed, RobuxShopConfig.OwnedColors)

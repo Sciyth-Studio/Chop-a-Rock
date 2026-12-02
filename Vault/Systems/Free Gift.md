@@ -34,3 +34,8 @@ The user asked (2026-10-28) for a "Free Gift! Limited time!" screen like the ref
 Related: [[Shop Pads]], [[Cash Packs]], [[Menu Panel Style]]
 
 - 2026-11-05: the pad glow is toned down: `ShopPad` Transparency 0.65 (was 0.35) and a `GlowOpacity` 0.5 attribute that the `ShopPad` component multiplies into the wall beams' opacity (any pad can use it).
+
+## Fixed reward (2026-12-01)
+User: "free gift still appears to scale infinitely when it should stop after zone 1." The reward was `CashPack.GeodeValue(3, PeakStrength)`, 3x the geode price of the zone your strength unlocks, so a Golem Ruins player was shown $439,100,963,668,623,360,000 (3 x $1.46e20). Geode prices still exist in `GeodeConfig` after [[Remove Eggs]], but only cash packs read them now. The gift is now a fixed `FreeGiftConfig.Cash = 1500` (draft): the zone 1 amount (Forest $500 x 3), used by both `FreeGiftService` and the panel. For scale, it's 10 Silver Auras, just under a Gold Aura ($2,400).
+- A claim logs the custom event `FreeGiftClaimed` once ([[Analytics]]).
+- Since 2026-12-01 the gift is also the last tutorial step ([[Tutorial]]). Admin Reset Tutorial (Main or All) clears `Offers.FreeGift` so the step shows on a replay.

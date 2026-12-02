@@ -1,9 +1,11 @@
 --!strict
 
 local AnalyticsService = game:GetService("AnalyticsService")
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local AuraHint = require(ReplicatedStorage.AuraHint)
+local CannonHint = require(ReplicatedStorage.CannonHint)
+local FreeGiftConfig = require(ReplicatedStorage.Config.FreeGiftConfig)
 local PedestalSlots = require(ReplicatedStorage.PedestalSlots)
 local Signal = require(ReplicatedStorage.Packages.Signal)
 local Trove = require(ReplicatedStorage.Packages.Trove)
@@ -17,7 +19,7 @@ local TutorialService = {
 
 local trove = Trove.new()
 local services: { [string]: any } = {}
-local finishing: { [Player]: boolean } = {}
+local maxSkips = Tutorial.Done
 
 local function logFunnel(player: Player, step: number)
 	local name = Tutorial.FunnelName(step)
@@ -43,6 +45,10 @@ local function logFurthest(player: Player, data: any, upTo: number)
 	services.DataService:Set(player, { "Tutorial", "Furthest" }, upTo)
 end
 
+local function isTrainingStep(step: number): boolean
+	return step == Tutorial.Train or step == Tutorial.TrainAura
+end
+
 local function setStep(player: Player, step: number)
 	local data = services.DataService:GetData(player)
 	if not data or data.Tutorial.Step == step then
@@ -54,7 +60,7 @@ local function setStep(player: Player, step: number)
 	if step > previous then
 		logFurthest(player, data, math.min(step, Tutorial.Done))
 	end
-	if Tutorial.IsTraining(previous) and not Tutorial.IsTraining(step) then
+	if isTrainingStep(previous) and not isTrainingStep(step) then
 		services.TrainingService:Stop(player)
 	end
 	print(`[TutorialService] {player.Name} step {previous} -> {step}`)
@@ -64,61 +70,85 @@ local function setStep(player: Player, step: number)
 	end
 end
 
-local function padCount(data: any): number
-	local total = 0
-	for _ in data.HatchPads do
-		total += 1
-	end
-	return total
+local function hasClaimedGift(data: any): boolean
+	return type(data.Offers) == "table" and data.Offers[FreeGiftConfig.OfferKey] == true
 end
 
-local function bagCount(data: any): number
-	local total = 0
-	for _, count in data.Geodes do
-		total += count
-	end
-	return total
-end
-
-local function decide(player: Player, data: any, step: number): number
-	local hasPet = next(data.Pets) ~= nil
-	if step == Tutorial.Final then
-		return step
-	end
-	if hasPet then
-		if services.GeodeService:IsRevealing(player) then
-			return step
+local function giftPad(): BasePart?
+	for _, pad in CollectionService:GetTagged("ShopPad") do
+		if pad:IsA("BasePart") and pad:GetAttribute("Screen") == TutorialConfig.FreeGiftScreen then
+			return pad
 		end
-		return if next(PedestalSlots.Placed(data.Pets)) ~= nil then Tutorial.Final else Tutorial.Open
 	end
-	if padCount(data) > 0 then
-		return Tutorial.Open
+	return nil
+end
+
+local function isOnGiftPad(player: Player): boolean
+	local pad = giftPad()
+	local character = player.Character
+	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+	if not pad or not root or not root:IsA("BasePart") then
+		return false
 	end
-	if bagCount(data) > 0 then
-		return Tutorial.Place
-	end
-	if step == Tutorial.Place or step == Tutorial.Open then
-		return Tutorial.GetGeode
-	end
+	local offset = pad.CFrame:PointToObjectSpace(root.Position)
+	local padding = TutorialConfig.FreeGiftPadPaddingStuds
+	return offset.Y >= 0
+		and offset.Y <= TutorialConfig.FreeGiftPadHeightStuds
+		and math.abs(offset.X) <= pad.Size.X / 2 + padding
+		and math.abs(offset.Z) <= pad.Size.Z / 2 + padding
+end
+
+local function strength(data: any): number
+	return if type(data.Strength) == "number" then data.Strength else 0
+end
+
+local function decideOnce(player: Player, data: any, step: number): number
 	local taps = data.Tutorial.Taps or 0
 	if step == Tutorial.Train then
-		return if data.Strength >= TutorialConfig.TrainGoal and taps > 0 then Tutorial.Chop else step
+		return if strength(data) >= TutorialConfig.TrainGoal and taps > 0 then Tutorial.Chop else step
 	elseif step == Tutorial.Chop then
-		return if Tutorial.RocksBroken(data) >= TutorialConfig.FirstChopRocks then Tutorial.GetGeode else step
+		return if Tutorial.RocksBroken(data) >= TutorialConfig.FirstChopRocks or Tutorial.HasPet(data)
+			then Tutorial.GetGeode
+			else step
+	elseif step == Tutorial.GetGeode then
+		if not Tutorial.HasPet(data) or services.GeodeService:IsRevealing(player) then
+			return step
+		end
+		return Tutorial.Place
+	elseif step == Tutorial.Place then
+		if not Tutorial.HasPet(data) then
+			return Tutorial.GetGeode
+		end
+		return if next(PedestalSlots.Placed(data.Pets)) ~= nil then Tutorial.Earn else step
+	elseif step == Tutorial.Earn then
+		return if Tutorial.HasAura(data) or (data.Cash or 0) >= Tutorial.AuraPrice
+			then Tutorial.BuyAura
+			else step
+	elseif step == Tutorial.BuyAura then
+		return if Tutorial.HasAura(data) then Tutorial.Gift else step
+	elseif step == Tutorial.Gift then
+		return if hasClaimedGift(data) or isOnGiftPad(player) then Tutorial.TrainAura else step
+	elseif step == Tutorial.TrainAura then
+		return if strength(data) >= Tutorial.BoulderStrength then Tutorial.Boulder else step
+	elseif step == Tutorial.Boulder then
+		return if Tutorial.RocksBroken(data, TutorialConfig.BoulderRockKey) > 0 then Tutorial.Done else step
 	end
 	return step
 end
 
-local function petKinds(data: any): number
-	local index = data.Index
-	local pets = if type(index) == "table" then index.Pets else nil
-	local total = 0
-	if type(pets) == "table" then
-		for _ in pets do
-			total += 1
+local function decide(player: Player, data: any, step: number): number
+	local current = step
+	for _ = 1, maxSkips do
+		local nextStep = decideOnce(player, data, current)
+		if nextStep == current or nextStep == Tutorial.Done then
+			return nextStep
 		end
+		if nextStep < current then
+			return nextStep
+		end
+		current = nextStep
 	end
-	return total
+	return current
 end
 
 local function milestone(data: any): number
@@ -127,28 +157,14 @@ local function milestone(data: any): number
 		return Tutorial.Played60Min
 	elseif playtime >= TutorialConfig.Played30MinSeconds then
 		return Tutorial.Played30Min
+	elseif (data.BaseLevel or 1) >= TutorialConfig.FirstBaseUpgradeLevel then
+		return Tutorial.FirstBaseUpgrade
+	elseif CannonHint.StageOf(data) == CannonHint.Done then
+		return Tutorial.DesertReached
 	elseif (data.TrainingTier or 1) >= TutorialConfig.SecondStandTier then
 		return Tutorial.SecondStand
-	elseif petKinds(data) >= TutorialConfig.SecondPetCount then
-		return Tutorial.SecondPet
-	elseif (data.AuraTier or 1) >= TutorialConfig.AuraHint.Tier then
-		return if AuraHint.StageOf(data) == AuraHint.Done then Tutorial.AuraTrained else Tutorial.AuraBought
 	end
 	return Tutorial.Done
-end
-
-local function finish(player: Player)
-	if finishing[player] then
-		return
-	end
-	finishing[player] = true
-	task.delay(TutorialConfig.FinalHoldSeconds, function()
-		finishing[player] = nil
-		local data = services.DataService:GetData(player)
-		if data and data.Tutorial.Step == Tutorial.Final then
-			setStep(player, Tutorial.Done)
-		end
-	end)
 end
 
 local function check(player: Player)
@@ -166,9 +182,6 @@ local function check(player: Player)
 	if nextStep ~= step then
 		setStep(player, nextStep)
 	end
-	if nextStep == Tutorial.Final then
-		finish(player)
-	end
 end
 
 local function onTrained(player: Player)
@@ -184,7 +197,6 @@ function TutorialService.Reset(_self: any, player: Player)
 	if not services.DataService:GetData(player) then
 		return
 	end
-	finishing[player] = nil
 	setStep(player, Tutorial.Train)
 	services.DataService:Set(player, { "Tutorial", "Taps" }, 0)
 	check(player)
@@ -197,12 +209,8 @@ end
 function TutorialService.Start(_self: any)
 	trove:Add(services.TrainingService.Trained:Connect(onTrained))
 	trove:Add(services.DataService.PlayerLoaded:Connect(function(player: Player)
-		finishing[player] = nil
 		check(player)
 	end))
-	trove:Connect(Players.PlayerRemoving, function(player: Player)
-		finishing[player] = nil
-	end)
 	trove:Add(task.spawn(function()
 		while true do
 			task.wait(TutorialConfig.CheckSeconds)
@@ -215,7 +223,6 @@ end
 
 function TutorialService.Destroy(_self: any)
 	trove:Destroy()
-	table.clear(finishing)
 end
 
 return TutorialService

@@ -1,5 +1,5 @@
 ---
-description: Rock Break (2026-11-14) - training minigame that replaced Board Slice; rocks pop up on screen while you train, tap/click/controller-press them for bonus strength (x1/x2/x3/x5); EV set to perfect Board Slice (x1.69 training); server-authoritative; built, not playtested.
+description: Rock Break (2026-11-14) - training minigame that replaced Board Slice; rocks pop up on screen while you train, tap/click/controller-press them for bonus strength (x2/x3/x5; x1 removed 2026-12-01); EV set to perfect Board Slice (x1.69 training); server-authoritative; built, not playtested.
 type: system
 ---
 # Rock Break (2026-11-14)
@@ -8,12 +8,13 @@ Replaces [[Training Minigame Board Slice]] (user 2026-11-12 decided to replace i
 
 ## The maths
 - Board Slice perfect play, from `TrainingMinigameConfig` and `Minigame.luau`: a wave every 1.3 s of 1-3 pieces (uniform), 12% bomb per piece, the last piece never a bomb if the wave has no board yet. Boards per wave: 1, 1.7744, 2.6417 for 1/2/3 pieces, mean 1.8054. 1.8054 / 1.3 = 1.389 boards/s × 0.5 rep = **0.694 bonus reps/s, so x1.694 training** (matches the Balance Model's x1.69).
-- Rock Break: each rock pays `Multiplier × BonusRepsPerMultiplier` (0.5) reps of strength (stand per-rep × aura × passes, same carry as idle reps). Weights x1 55 / x2 30 / x3 10 / x5 5 → mean multiplier 1.70 → 0.85 reps per rock. One rock every `SpawnIntervalSeconds` 1.224 s (± 0.3 s uniform jitter, mean unchanged) → 0.85 / 1.224 = 0.6944 reps/s = **x1.694**, same as perfect Board Slice.
+- Rock Break: each rock pays `Multiplier × BonusRepsPerMultiplier` (0.34) reps of strength (stand per-rep × aura × passes, same carry as idle reps). Weights x2 70 / x3 20 / x5 10 → mean multiplier 2.5 → 0.85 reps per rock. One rock every `SpawnIntervalSeconds` 1.224 s (± 0.3 s uniform jitter, mean unchanged) → 0.85 / 1.224 = 0.6944 reps/s = **x1.694**, same as perfect Board Slice.
+- 2026-12-01: x1 rock removed (user: "Having a 1x rock appear during training doesn't really make sense"). User picked "same pace" over "fewer rocks": the interval stayed 1.224 s and `BonusRepsPerMultiplier` went 0.5 → 0.34 to hold the EV. Before: x1 55 / x2 30 / x3 10 / x5 5 at 0.5 reps. Odds are drafts.
 - `MaxAliveRocks` 4 never binds (at most ~2 rocks live at once), so it doesn't lower the EV. If you change lifetimes or the interval, recheck that.
 
 ## Look (picked by the user 2026-11-14, Claude's recommendation)
 Rock card icons from `ItemIconConfig.Rock`. Bigger number = smaller and quicker:
-- x1 Basic rock, 0.22 of the screen short side, 2.2 s
+- (x1 Basic rock, 0.22, 2.2 s: removed 2026-12-01)
 - x2 Second rock, 0.18, 1.8 s
 - x3 Third rock, 0.15, 1.5 s
 - x5 Basic rock tinted gold, 0.12, 1.2 s, spinning gold sparkle behind it, label in `Gold` style (others `Chrome`)
