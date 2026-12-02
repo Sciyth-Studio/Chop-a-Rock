@@ -42,7 +42,7 @@ Built 2026-10-27 from Hud's Guide To Roblox Success, an Obsidian vault in `Downl
 
 ## 6. Launch budget and run
 Click-by-click guide, researched 2026-12-01: [[Running Ads]]. The order it found: Kids and Select fee, then a qualify campaign, then the Plays run, because a new game reaches only 16+ players until it qualifies.
-- [ ] **Your call: budget.** Buy ad credits in USD (1 USD = 1 credit), never with Robux. About 16 credits/day for 7–14 days ($112–$224), Plays objective, broad targeting, don't pause. Add 1,000 Robux to clear the age gate at 250 HEP (100 HEP is announced for November).
+- [ ] **Your call: budget.** Buy ad credits in USD (1 USD = 1 credit), never with Robux. About 16 credits/day for 7–14 days ($112–$224), Plays objective, broad targeting, don't pause. Add 1,000 Robux to clear the age gate at 100 HEP (confirmed 2026-12-02).
 - [ ] Ignore the first 24–48 h of data. Judge a thumbnail after ~10k impressions and cut anything under ~2–3% CTR.
 - [ ] Ship small updates every day or two during the ad run, mostly fixes to whichever funnel step loses the most players.
 - [ ] Stop or taper the ads once home-recommendation impressions pass ad impressions. If there are no home recs after ~2 weeks, change the game, not the budget.

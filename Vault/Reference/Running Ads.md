@@ -1,7 +1,7 @@
 ---
 description: Step-by-step guide (researched 2026-12-01) to running Roblox Ads Manager campaigns for Chop Rocks For Animals, from no setup to a live campaign and the first two weeks, with what's confirmed, what isn't, and what the user must decide.
 type: reference
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 # Running Ads
 
@@ -14,7 +14,7 @@ A new game is **only shown to age-checked players aged 16+** until it passes the
 2. Run a small **Qualify for Kids and Select** campaign until the game hits the Highly Engaged Player (HEP) threshold.
 3. Then run the main **Plays** campaign: about 16 credits a day for 7 to 14 days.
 
-**HEP threshold, unconfirmed.** The numbers conflict. The Kids and Select doc (2026-12-01) says "100 unique plays by highly engaged age-checked users within a 60-day window". The RDC26 roundup (Sept 2026) said 250 would drop to 100 "this November". A July DevForum update still said 500 to enter, 25 to stay in. Trust the live number on **Creator Hub > game > Publish Settings > Manage Audience**.
+**HEP threshold: 100** (confirmed by the user 2026-12-02): 100 unique plays by highly engaged age-checked users within a 60-day window. Older sources said 250 or 500; they're out of date.
 
 A **highly engaged player** has some account age, has played our game, and has bought something anywhere on Roblox in the last 60 days. That's why it costs more per play than a plain Plays campaign.
 
@@ -78,7 +78,6 @@ Roblox's built-in thumbnail testing, separate from ads. **Creator Hub > game > H
 5. **Kids and Select fee:** pay 1,000 Robux, or use a 2+ month old Premium subscription if you have one.
 
 ## Unconfirmed / check on screen
-- The HEP threshold (100 vs 250 vs 500) and its 60-day window: read Manage Audience.
 - 1 credit = $1, and 263 Robux per credit.
 - Whether the Kids and Select campaign stops on its own at the threshold.
 - Whether a 16+-only game's Plays ads reach under-16 users before eligibility. The docs don't say. The Oct 2026 post says sponsored tiles now show to users 13 and under, but only for games those users can see.
